@@ -51,7 +51,7 @@ try{ var t=localStorage.getItem("fb3_theme"); if(t==="light"||t==="dark") docume
 /* ================= TOKENS =================
    Gramado à noite (escuro) / giz sobre papel (claro).
    Cada idioma tem uma cor fixa em todo o app: PT sálvia, 中文 ouro, EN azul-céu,
-   ES rosa, IT lavanda, FR laranja, TR turquesa. */
+   ES rosa, IT lavanda, FR laranja, TR turquesa, US lima, HE magenta. */
 :root{
   color-scheme:dark;
   --bg:#0b1d13; --bg-glass:rgba(11,29,19,.86);
@@ -59,13 +59,14 @@ try{ var t=localStorage.getItem("fb3_theme"); if(t==="light"||t==="dark") docume
   --ink:#eef3e8; --dim:#a9c1b2;
   --line:rgba(238,243,232,.15); --line-strong:rgba(238,243,232,.3);
   --pt:#a9c1b2; --zh:#f4c95d; --en:#8cc8ff;
-  --es:#ff9fb2; --it:#bba9ff; --fr:#ffb47a; --tr:#5fe0c8;
+  --es:#ff9fb2; --it:#bba9ff; --fr:#ffb47a; --tr:#5fe0c8; --us:#b8e35f; --he:#f08cff;
   --go:#46d98a; --on-go:#05180d;
   --chalk:#eef3e8; --on-chalk:#0b1d13;
   --warn:#ff9a8a;
   --fav:#f4c95d;
   --font-ui:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --font-display:"Barlow Condensed","Barlow",system-ui,sans-serif;
+  --font-he:"Noto Sans Hebrew","Arial Hebrew","Segoe UI",Arial,system-ui,sans-serif;
   --font-zh:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
   --hh:150px; --w:640px;
 }
@@ -76,7 +77,7 @@ try{ var t=localStorage.getItem("fb3_theme"); if(t==="light"||t==="dark") docume
   --ink:#0f2a1b; --dim:#4b6b58;
   --line:rgba(15,42,27,.16); --line-strong:rgba(15,42,27,.34);
   --pt:#4b6b58; --zh:#8a5d00; --en:#0f5c99;
-  --es:#b0304f; --it:#5b3fc4; --fr:#a84f00; --tr:#00796b;
+  --es:#b0304f; --it:#5b3fc4; --fr:#a84f00; --tr:#00796b; --us:#4f7a00; --he:#9a1fb3;
   --go:#0f7a45; --on-go:#ffffff;
   --chalk:#0f2a1b; --on-chalk:#eef2e6;
   --warn:#b3321f;
@@ -90,7 +91,7 @@ try{ var t=localStorage.getItem("fb3_theme"); if(t==="light"||t==="dark") docume
     --ink:#0f2a1b; --dim:#4b6b58;
     --line:rgba(15,42,27,.16); --line-strong:rgba(15,42,27,.34);
     --pt:#4b6b58; --zh:#8a5d00; --en:#0f5c99;
-    --es:#b0304f; --it:#5b3fc4; --fr:#a84f00; --tr:#00796b;
+    --es:#b0304f; --it:#5b3fc4; --fr:#a84f00; --tr:#00796b; --us:#4f7a00; --he:#9a1fb3;
     --go:#0f7a45; --on-go:#ffffff;
     --chalk:#0f2a1b; --on-chalk:#eef2e6;
     --warn:#b3321f;
@@ -124,7 +125,7 @@ svg{display:block}
 .brand-t b{font:800 1.6rem/1 var(--font-display);letter-spacing:.005em}
 .legend{display:flex;gap:8px;font:600 .72rem/1.2 var(--font-ui);margin-top:3px}
 .legend .p{color:var(--pt)} .legend .z{color:var(--zh)} .legend .e{color:var(--en)}
-.legend .s{color:var(--es)} .legend .i{color:var(--it)} .legend .f{color:var(--fr)} .legend .t{color:var(--tr)}
+.legend .s{color:var(--es)} .legend .i{color:var(--it)} .legend .f{color:var(--fr)} .legend .t{color:var(--tr)} .legend .u{color:var(--us)} .legend .h{color:var(--he)}
 .bar-actions{display:flex;align-items:center;gap:8px}
 .pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;
   border:0;background:var(--chalk);color:var(--on-chalk);font-weight:600;font-size:.88rem}
@@ -182,18 +183,23 @@ section{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350p
   border:1px solid var(--go);background:transparent;color:var(--go);font-weight:600;font-size:.82rem}
 .playall:active{background:var(--go);color:var(--on-go)}
 
-.card{position:relative;display:grid;align-content:start;gap:2px;margin:0;padding:14px 14px 12px;
+.card{container-type:inline-size;position:relative;display:grid;align-content:start;gap:2px;margin:0;padding:14px 14px 12px;
   background:var(--surface);border:1px solid var(--line);border-radius:16px;
   scroll-margin-top:calc(var(--hh) + 14px);scroll-margin-bottom:120px;
   transition:border-color .18s,box-shadow .18s}
 .card.playing{border-color:var(--go);box-shadow:0 0 0 1px var(--go),0 10px 30px -14px var(--go)}
 .zh{font:600 1.9rem/1.2 var(--font-zh);padding-right:46px;word-break:keep-all;overflow-wrap:anywhere}
 .py{font:600 1rem/1.3 var(--font-ui);color:var(--zh)}
-.pt,.en,.es,.it,.fr,.tr{margin:0;font-size:1rem;line-height:1.35}
-.pt{color:var(--pt)} .en{color:var(--en)} .es{color:var(--es)} .it{color:var(--it)} .fr{color:var(--fr)} .tr{color:var(--tr)}
-.pt b,.en b,.es b,.it b,.fr b,.tr b{display:inline-block;width:1.7rem;font:600 .72rem/1 var(--font-ui);letter-spacing:.04em;opacity:.8}
+.pt,.en,.us,.es,.it,.fr,.tr{margin:0;font-size:1rem;line-height:1.35}
+.pt{color:var(--pt)} .en{color:var(--en)} .es{color:var(--es)} .it{color:var(--it)} .fr{color:var(--fr)} .tr{color:var(--tr)} .us{color:var(--us)}
+.pt b,.en b,.us b,.es b,.it b,.fr b,.tr b,.he b{display:inline-block;width:1.7rem;font:600 .72rem/1 var(--font-ui);letter-spacing:.04em;opacity:.8}
 body.hide-zh .zh,body.hide-py .py,body.hide-pt .pt,body.hide-en .en,
-body.hide-es .es,body.hide-it .it,body.hide-fr .fr,body.hide-tr .tr{display:none}
+body.hide-es .es,body.hide-it .it,body.hide-fr .fr,body.hide-tr .tr,body.hide-us .us,body.hide-he .he{display:none}
+.he{display:grid;gap:0}
+.hl{margin:0;display:flex;align-items:baseline}
+.he b{color:var(--he)}
+.hx{font:600 1.22rem/1.45 var(--font-he);color:var(--he)}
+.hr{margin:0 0 0 1.7rem;font-size:.92rem;line-height:1.3;color:var(--he);opacity:.9;font-style:italic}
 
 .star{position:absolute;top:4px;right:4px;width:46px;height:46px;border:0;background:transparent;
   color:var(--dim);display:grid;place-items:center;border-radius:50%}
@@ -202,11 +208,12 @@ body.hide-es .es,body.hide-it .it,body.hide-fr .fr,body.hide-tr .tr{display:none
 .star[aria-pressed="true"] svg{fill:currentColor;transform:scale(1.06)}
 .star:active svg{transform:scale(.85)}
 
-.play{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.play{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}
 .lb{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:44px;min-width:0;padding:0;border-radius:11px;
   border:1px solid var(--line);background:var(--raise);font-weight:600;font-size:.78rem}
 .lb[data-k="zh"]{color:var(--zh)} .lb[data-k="en"]{color:var(--en)} .lb[data-k="pt"]{color:var(--pt)}
-.lb[data-k="es"]{color:var(--es)} .lb[data-k="it"]{color:var(--it)} .lb[data-k="fr"]{color:var(--fr)} .lb[data-k="tr"]{color:var(--tr)}
+.lb[data-k="es"]{color:var(--es)} .lb[data-k="it"]{color:var(--it)} .lb[data-k="fr"]{color:var(--fr)} .lb[data-k="tr"]{color:var(--tr)} .lb[data-k="us"]{color:var(--us)} .lb[data-k="he"]{color:var(--he)}
+@container (min-width:420px){ .play{grid-template-columns:repeat(9,1fr);gap:4px} }
 .lb:active{transform:scale(.97)}
 .lb .ico{display:grid;place-items:center;width:14px;height:14px}
 .lb .eq{display:none;align-items:flex-end;gap:2px;height:14px}
@@ -343,7 +350,7 @@ select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);ba
         <img src="favicon.svg" alt="" width="36" height="36">
         <span class="brand-t">
           <b>Football Trilíngue</b>
-          <span class="legend"><span class="p">PT</span><span class="z">中文</span><span class="e">EN</span><span class="s">ES</span><span class="i">IT</span><span class="f">FR</span><span class="t">TR</span></span>
+          <span class="legend"><span class="p">PT</span><span class="z">中文</span><span class="e">UK</span><span class="u">US</span><span class="s">ES</span><span class="i">IT</span><span class="f">FR</span><span class="t">TR</span><span class="h">HE</span></span>
         </span>
       </h1>
       <span id="net">Offline</span>
@@ -389,11 +396,13 @@ select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);ba
         <button class="chip" data-hide="zh" aria-pressed="true">中文</button>
         <button class="chip" data-hide="py" aria-pressed="true">Pinyin</button>
         <button class="chip" data-hide="pt" aria-pressed="true">Português</button>
-        <button class="chip" data-hide="en" aria-pressed="true">English</button>
+        <button class="chip" data-hide="en" aria-pressed="true">English UK</button>
+        <button class="chip" data-hide="us" aria-pressed="true">English US</button>
         <button class="chip" data-hide="es" aria-pressed="true">Español</button>
         <button class="chip" data-hide="it" aria-pressed="true">Italiano</button>
         <button class="chip" data-hide="fr" aria-pressed="true">Français</button>
         <button class="chip" data-hide="tr" aria-pressed="true">Türkçe</button>
+        <button class="chip" data-hide="he" aria-pressed="true">עברית</button>
       </div>
       <p class="note">Esconda um idioma para treinar de memória e toque nos botões para conferir.</p>
     </fieldset>
@@ -411,12 +420,14 @@ select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);ba
       <legend>O botão “Tocar seção” reproduz</legend>
       <div class="chips" id="seq">
         <button class="chip" data-k="zh" aria-pressed="false">中文</button>
-        <button class="chip" data-k="en" aria-pressed="false">English</button>
+        <button class="chip" data-k="en" aria-pressed="false">English UK</button>
+        <button class="chip" data-k="us" aria-pressed="false">English US</button>
         <button class="chip" data-k="pt" aria-pressed="false">Português</button>
         <button class="chip" data-k="es" aria-pressed="false">Español</button>
         <button class="chip" data-k="it" aria-pressed="false">Italiano</button>
         <button class="chip" data-k="fr" aria-pressed="false">Français</button>
         <button class="chip" data-k="tr" aria-pressed="false">Türkçe</button>
+        <button class="chip" data-k="he" aria-pressed="false">עברית</button>
       </div>
       <p class="note">Toque nos idiomas na ordem em que quer ouvir. Ordem atual: <b id="seqNote"></b></p>
     </fieldset>
@@ -434,7 +445,7 @@ select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);ba
       <legend>Vozes encontradas</legend>
       <ul class="voices" id="voices"></ul>
       <p class="note" id="voiceLangs"></p>
-      <p class="note">Sem internet, só funcionam vozes instaladas no aparelho. No Android: Configurações › Gerenciamento geral › Idioma › Saída de texto para voz. Baixe os pacotes de chinês, inglês (Reino Unido), português (Brasil), espanhol, italiano, francês e turco.</p>
+      <p class="note">Sem internet, só funcionam vozes instaladas no aparelho. No Android: Configurações › Gerenciamento geral › Idioma › Saída de texto para voz. Baixe os pacotes de chinês, inglês (Reino Unido), português (Brasil), inglês americano, espanhol, italiano, francês, turco e hebraico.</p>
     </fieldset>
 
     <fieldset>
@@ -449,7 +460,7 @@ select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);ba
 
 <script>
 /* =====================================================================
-   DADOS — formato: [中文, pinyin, português, English (UK), español, italiano, français, türkçe]
+   DADOS — formato: [中文, pinyin, português, English (UK), español, italiano, français, türkçe, English US, עברית, transliteração]
    Para incluir termos, basta adicionar linhas nas seções.
    Itens com "/" ou "(…)" são lidos sem os parênteses; a "/" vira pausa.
    Os favoritos usam o texto em chinês como chave: não altere o chinês
@@ -459,402 +470,402 @@ const DATA = [
 
 /* ---------------- VOCABULÁRIO ---------------- */
 { g:"Vocabulário", id:"pos", titulo:"Posições", itens:[
-  ["守门员","shǒuményuán","Goleiro","Goalkeeper (keeper)","Portero / arquero","Portiere","Gardien de but","Kaleci"],
-  ["后卫","hòuwèi","Zagueiro / defensor","Defender","Defensa","Difensore","Défenseur","Defans"],
-  ["中后卫","zhōnghòuwèi","Zagueiro central","Centre-back","Defensa central","Difensore centrale","Défenseur central","Stoper"],
-  ["边后卫","biānhòuwèi","Lateral","Full-back","Lateral","Terzino","Latéral","Bek"],
-  ["后腰","hòuyāo","Volante","Defensive midfielder","Pivote / mediocentro defensivo","Mediano","Milieu défensif","Defansif orta saha"],
-  ["中场","zhōngchǎng","Meio-campo / meia","Midfield / midfielder","Mediocampo / centrocampista","Centrocampo / centrocampista","Milieu de terrain","Orta saha"],
-  ["前腰","qiányāo","Meia armador / camisa 10","Attacking midfielder (number ten)","Mediapunta (el diez)","Trequartista (il dieci)","Meneur de jeu (le numéro dix)","Ofansif orta saha (10 numara)"],
-  ["边锋","biānfēng","Ponta","Winger","Extremo","Esterno offensivo / ala","Ailier","Kanat"],
-  ["前锋","qiánfēng","Atacante","Striker","Delantero","Attaccante","Attaquant","Forvet"]
+  ["守门员","shǒuményuán","Goleiro","Goalkeeper (keeper)","Portero / arquero","Portiere","Gardien de but","Kaleci","Goalkeeper (goalie)","שוער","Sho'er"],
+  ["后卫","hòuwèi","Zagueiro / defensor","Defender","Defensa","Difensore","Défenseur","Defans","Defender","מגן","Magen"],
+  ["中后卫","zhōnghòuwèi","Zagueiro central","Centre-back","Defensa central","Difensore centrale","Défenseur central","Stoper","Center back","בלם","Balam"],
+  ["边后卫","biānhòuwèi","Lateral","Full-back","Lateral","Terzino","Latéral","Bek","Fullback","מגן צד","Magen tsad"],
+  ["后腰","hòuyāo","Volante","Defensive midfielder","Pivote / mediocentro defensivo","Mediano","Milieu défensif","Defansif orta saha","Defensive midfielder","קשר אחורי","Kasher akhori"],
+  ["中场","zhōngchǎng","Meio-campo / meia","Midfield / midfielder","Mediocampo / centrocampista","Centrocampo / centrocampista","Milieu de terrain","Orta saha","Midfield / midfielder","קישור / קשר","Kishur / kasher"],
+  ["前腰","qiányāo","Meia armador / camisa 10","Attacking midfielder (number ten)","Mediapunta (el diez)","Trequartista (il dieci)","Meneur de jeu (le numéro dix)","Ofansif orta saha (10 numara)","Attacking midfielder (the number ten)","קשר התקפי (מספר עשר)","Kasher hatkafi (mispar eser)"],
+  ["边锋","biānfēng","Ponta","Winger","Extremo","Esterno offensivo / ala","Ailier","Kanat","Winger","כנף","Kanaf"],
+  ["前锋","qiánfēng","Atacante","Striker","Delantero","Attaccante","Attaquant","Forvet","Forward / striker","חלוץ","Khalutz"]
 ]},
 { id:"pes", titulo:"Pessoas e funções", itens:[
-  ["球员","qiúyuán","Jogador","Player","Jugador","Giocatore","Joueur","Oyuncu"],
-  ["队长","duìzhǎng","Capitão","Captain","Capitán","Capitano","Capitaine","Kaptan"],
-  ["教练","jiàoliàn","Técnico","Manager / coach","Entrenador","Allenatore","Entraîneur","Teknik direktör / antrenör"],
-  ["裁判","cáipàn","Árbitro","Referee (ref)","Árbitro","Arbitro","Arbitre","Hakem"],
-  ["替补","tìbǔ","Reserva","Substitute (sub)","Suplente","Riserva","Remplaçant","Yedek oyuncu"]
+  ["球员","qiúyuán","Jogador","Player","Jugador","Giocatore","Joueur","Oyuncu","Player","שחקן","Sakhkan"],
+  ["队长","duìzhǎng","Capitão","Captain","Capitán","Capitano","Capitaine","Kaptan","Captain","קפטן","Kaptan"],
+  ["教练","jiàoliàn","Técnico","Manager / coach","Entrenador","Allenatore","Entraîneur","Teknik direktör / antrenör","Coach","מאמן","Me'amen"],
+  ["裁判","cáipàn","Árbitro","Referee (ref)","Árbitro","Arbitro","Arbitre","Hakem","Referee (ref)","שופט","Shofet"],
+  ["替补","tìbǔ","Reserva","Substitute (sub)","Suplente","Riserva","Remplaçant","Yedek oyuncu","Substitute (sub)","מחליף","Makhlif"]
 ]},
 { id:"aco", titulo:"Ações em campo", itens:[
-  ["传球","chuánqiú","Passe","Pass","Pase","Passaggio","Passe","Pas"],
-  ["射门","shèmén","Chute","Shot","Disparo / tiro","Tiro","Tir","Şut"],
-  ["进球","jìnqiú","Gol (marcado)","Goal (scored)","Gol (marcado)","Gol (segnato)","But (marqué)","Gol (atılan)"],
-  ["球门","qiúmén","Meta / trave","Goal (the posts)","Portería","Porta","But (la cage)","Kale"],
-  ["盘带","pándài","Drible","Dribble","Regate","Dribbling","Dribble","Dribling"],
-  ["头球","tóuqiú","Cabeceio","Header","Cabezazo","Colpo di testa","Tête","Kafa vuruşu"],
-  ["抢断","qiǎngduàn","Desarme","Tackle","Entrada / robo de balón","Contrasto","Tacle","Top kapma"],
-  ["传中","chuánzhōng","Cruzamento","Cross","Centro","Cross","Centre","Orta"],
-  ["扑救","pūjiù","Defesa (do goleiro)","Save","Parada","Parata","Arrêt","Kurtarış"],
-  ["角球","jiǎoqiú","Escanteio","Corner","Córner / saque de esquina","Calcio d'angolo","Corner","Korner"],
-  ["犯规","fànguī","Falta","Foul","Falta","Fallo","Faute","Faul"],
-  ["点球","diǎnqiú","Pênalti","Penalty","Penalti","Rigore","Penalty","Penaltı"],
-  ["越位","yuèwèi","Impedimento","Offside","Fuera de juego","Fuorigioco","Hors-jeu","Ofsayt"],
-  ["黄牌","huángpái","Cartão amarelo","Yellow card","Tarjeta amarilla","Cartellino giallo","Carton jaune","Sarı kart"],
-  ["红牌","hóngpái","Cartão vermelho","Red card","Tarjeta roja","Cartellino rosso","Carton rouge","Kırmızı kart"]
+  ["传球","chuánqiú","Passe","Pass","Pase","Passaggio","Passe","Pas","Pass","מסירה","Mesira"],
+  ["射门","shèmén","Chute","Shot","Disparo / tiro","Tiro","Tir","Şut","Shot","בעיטה","Be'ita"],
+  ["进球","jìnqiú","Gol (marcado)","Goal (scored)","Gol (marcado)","Gol (segnato)","But (marqué)","Gol (atılan)","Goal (scored)","גול","Gol"],
+  ["球门","qiúmén","Meta / trave","Goal (the posts)","Portería","Porta","But (la cage)","Kale","Goal (the posts)","שער","Sha'ar"],
+  ["盘带","pándài","Drible","Dribble","Regate","Dribbling","Dribble","Dribling","Dribble","כדרור","Kidrur"],
+  ["头球","tóuqiú","Cabeceio","Header","Cabezazo","Colpo di testa","Tête","Kafa vuruşu","Header","נגיחה","Negikha"],
+  ["抢断","qiǎngduàn","Desarme","Tackle","Entrada / robo de balón","Contrasto","Tacle","Top kapma","Tackle","תיקול","Tikul"],
+  ["传中","chuánzhōng","Cruzamento","Cross","Centro","Cross","Centre","Orta","Cross","הגבהה","Hagbaha"],
+  ["扑救","pūjiù","Defesa (do goleiro)","Save","Parada","Parata","Arrêt","Kurtarış","Save","הצלה","Hatsala"],
+  ["角球","jiǎoqiú","Escanteio","Corner","Córner / saque de esquina","Calcio d'angolo","Corner","Korner","Corner kick","קרן","Keren"],
+  ["犯规","fànguī","Falta","Foul","Falta","Fallo","Faute","Faul","Foul","עבירה","Avera"],
+  ["点球","diǎnqiú","Pênalti","Penalty","Penalti","Rigore","Penalty","Penaltı","Penalty kick (PK)","פנדל","Pendel"],
+  ["越位","yuèwèi","Impedimento","Offside","Fuera de juego","Fuorigioco","Hors-jeu","Ofsayt","Offside","נבדל","Nivdal"],
+  ["黄牌","huángpái","Cartão amarelo","Yellow card","Tarjeta amarilla","Cartellino giallo","Carton jaune","Sarı kart","Yellow card","כרטיס צהוב","Kartis tsahov"],
+  ["红牌","hóngpái","Cartão vermelho","Red card","Tarjeta roja","Cartellino rosso","Carton rouge","Kırmızı kart","Red card","כרטיס אדום","Kartis adom"]
 ]},
 { id:"tat", titulo:"Tática", itens:[
-  ["阵型","zhènxíng","Formação","Formation","Formación / esquema","Modulo","Formation / schéma","Diziliş"],
-  ["四四二","sì sì èr","4-4-2","Four-four-two","Cuatro-cuatro-dos","Quattro-quattro-due","Quatre-quatre-deux","Dört-dört-iki"],
-  ["防守","fángshǒu","Defesa","Defence","Defensa","Difesa","Défense","Savunma"],
-  ["进攻","jìngōng","Ataque","Attack","Ataque","Attacco","Attaque","Hücum"],
-  ["反击","fǎnjī","Contra-ataque","Counter-attack","Contraataque","Contropiede","Contre-attaque","Kontratak"],
-  ["高位逼抢","gāowèi bīqiǎng","Pressão alta","High press","Presión alta","Pressing alto","Pressing haut","Yüksek pres"],
-  ["控球","kòngqiú","Posse de bola","Possession","Posesión","Possesso palla","Possession","Topa sahip olma"],
-  ["压迫","yāpò","Pressão","Pressing","Presión","Pressing","Pressing","Pres"]
+  ["阵型","zhènxíng","Formação","Formation","Formación / esquema","Modulo","Formation / schéma","Diziliş","Formation","מערך","Ma'arakh"],
+  ["四四二","sì sì èr","4-4-2","Four-four-two","Cuatro-cuatro-dos","Quattro-quattro-due","Quatre-quatre-deux","Dört-dört-iki","Four-four-two","ארבע ארבע שתיים","Arba arba shtayim"],
+  ["防守","fángshǒu","Defesa","Defence","Defensa","Difesa","Défense","Savunma","Defense","הגנה","Haganah"],
+  ["进攻","jìngōng","Ataque","Attack","Ataque","Attacco","Attaque","Hücum","Offense / attack","התקפה","Hatkafa"],
+  ["反击","fǎnjī","Contra-ataque","Counter-attack","Contraataque","Contropiede","Contre-attaque","Kontratak","Counterattack","מתפרצת","Mitpartset"],
+  ["高位逼抢","gāowèi bīqiǎng","Pressão alta","High press","Presión alta","Pressing alto","Pressing haut","Yüksek pres","High press","לחץ גבוה","Lakhats gavoha"],
+  ["控球","kòngqiú","Posse de bola","Possession","Posesión","Possesso palla","Possession","Topa sahip olma","Possession","החזקת כדור","Akhzakat kadur"],
+  ["压迫","yāpò","Pressão","Pressing","Presión","Pressing","Pressing","Pres","Pressure / pressing","לחץ","Lakhats"]
 ]},
 { id:"campo", titulo:"Campo e direções", itens:[
-  ["球场","qiúchǎng","Campo","Pitch","Campo / cancha","Campo","Terrain","Saha"],
-  ["禁区","jìnqū","Grande área","Penalty area (the box)","Área grande / área","Area di rigore","Surface de réparation","Ceza sahası"],
-  ["左边","zuǒbiān","Esquerda","Left","Izquierda","Sinistra","Gauche","Sol"],
-  ["右边","yòubiān","Direita","Right","Derecha","Destra","Droite","Sağ"],
-  ["中路","zhōnglù","Meio / pelo centro","Centre / through the middle","Por el centro","Per il centro","Par le centre","Merkezden"],
-  ["边路","biānlù","Lado do campo / corredor","Wing / flank","Banda","Fascia","Aile","Kanat"],
-  ["前场","qiánchǎng","Campo de ataque","Attacking half","Campo rival / mitad ofensiva","Metà campo offensiva","Camp adverse","Rakip yarı saha"],
-  ["后场","hòuchǎng","Campo de defesa","Own half","Campo propio","Propria metà campo","Son propre camp","Kendi yarı sahamız"],
-  ["中线","zhōngxiàn","Linha do meio-campo","Halfway line","Línea de medio campo","Linea di metà campo","Ligne médiane","Orta çizgi"],
-  ["底线","dǐxiàn","Linha de fundo","Byline / goal line","Línea de fondo","Linea di fondo","Ligne de fond","Auta çıkış çizgisi / kale çizgisi"],
-  ["边线","biānxiàn","Linha lateral","Touchline","Línea de banda","Linea laterale","Ligne de touche","Yan çizgi"],
-  ["门前","ménqián","Em frente ao gol","In front of goal","Delante de la portería","Davanti alla porta","Devant le but","Kale önü"],
-  ["空档","kòngdàng","Espaço livre","Space / gap","Espacio libre","Spazio libero","Espace libre","Boş alan"]
+  ["球场","qiúchǎng","Campo","Pitch","Campo / cancha","Campo","Terrain","Saha","Field","מגרש","Migrash"],
+  ["禁区","jìnqū","Grande área","Penalty area (the box)","Área grande / área","Area di rigore","Surface de réparation","Ceza sahası","Penalty area (the box)","רחבה","Rakhava"],
+  ["左边","zuǒbiān","Esquerda","Left","Izquierda","Sinistra","Gauche","Sol","Left","שמאל","Smol"],
+  ["右边","yòubiān","Direita","Right","Derecha","Destra","Droite","Sağ","Right","ימין","Yamin"],
+  ["中路","zhōnglù","Meio / pelo centro","Centre / through the middle","Por el centro","Per il centro","Par le centre","Merkezden","Center / through the middle","מרכז / דרך האמצע","Merkaz / derekh ha-emtsa"],
+  ["边路","biānlù","Lado do campo / corredor","Wing / flank","Banda","Fascia","Aile","Kanat","Wing / flank","אגף","Agaf"],
+  ["前场","qiánchǎng","Campo de ataque","Attacking half","Campo rival / mitad ofensiva","Metà campo offensiva","Camp adverse","Rakip yarı saha","Attacking half","החצי ההתקפי","Ha-khetsi ha-hatkafi"],
+  ["后场","hòuchǎng","Campo de defesa","Own half","Campo propio","Propria metà campo","Son propre camp","Kendi yarı sahamız","Defensive half","החצי שלנו","Ha-khetsi shelanu"],
+  ["中线","zhōngxiàn","Linha do meio-campo","Halfway line","Línea de medio campo","Linea di metà campo","Ligne médiane","Orta çizgi","Midfield line / halfway line","קו האמצע","Kav ha-emtsa"],
+  ["底线","dǐxiàn","Linha de fundo","Byline / goal line","Línea de fondo","Linea di fondo","Ligne de fond","Auta çıkış çizgisi / kale çizgisi","End line / goal line","קו הסיום","Kav ha-siyum"],
+  ["边线","biānxiàn","Linha lateral","Touchline","Línea de banda","Linea laterale","Ligne de touche","Yan çizgi","Sideline","קו הצד","Kav ha-tsad"],
+  ["门前","ménqián","Em frente ao gol","In front of goal","Delante de la portería","Davanti alla porta","Devant le but","Kale önü","In front of goal","מול השער","Mul ha-sha'ar"],
+  ["空档","kòngdàng","Espaço livre","Space / gap","Espacio libre","Spazio libero","Espace libre","Boş alan","Space / gap","מקום פנוי","Makom panuy"]
 ]},
 { id:"equip", titulo:"Equipamento", itens:[
-  ["足球","zúqiú","Bola / futebol","Football","Balón / fútbol","Pallone / calcio","Ballon / football","Futbol topu"],
-  ["球衣","qiúyī","Camisa / uniforme","Shirt / kit","Camiseta / equipación","Maglia","Maillot","Forma"],
-  ["足球鞋","zúqiúxié","Chuteira","Football boots","Botas de fútbol","Scarpini","Chaussures de foot","Krampon"],
-  ["护腿板","hùtuǐbǎn","Caneleira","Shin pads","Espinilleras","Parastinchi","Protège-tibias","Tekmelik"],
-  ["守门员手套","shǒuményuán shǒutào","Luvas de goleiro","Goalkeeper gloves","Guantes de portero","Guanti da portiere","Gants de gardien","Kaleci eldiveni"],
-  ["球袜","qiúwà","Meiões","Socks","Medias / calcetines","Calzettoni","Chaussettes","Çorap"],
-  ["球网","qiúwǎng","Rede","Net","Red","Rete","Filet","Ağ"],
-  ["哨子","shàozi","Apito","Whistle","Silbato / pito","Fischietto","Sifflet","Düdük"]
+  ["足球","zúqiú","Bola / futebol","Football","Balón / fútbol","Pallone / calcio","Ballon / football","Futbol topu","Soccer ball / soccer","כדור / כדורגל","Kadur / kaduregel"],
+  ["球衣","qiúyī","Camisa / uniforme","Shirt / kit","Camiseta / equipación","Maglia","Maillot","Forma","Jersey / uniform","חולצה / מדים","Khultsa / madim"],
+  ["足球鞋","zúqiúxié","Chuteira","Football boots","Botas de fútbol","Scarpini","Chaussures de foot","Krampon","Cleats / soccer shoes","נעלי כדורגל","Na'alei kaduregel"],
+  ["护腿板","hùtuǐbǎn","Caneleira","Shin pads","Espinilleras","Parastinchi","Protège-tibias","Tekmelik","Shin guards","מגני שוקיים","Maginei shokayim"],
+  ["守门员手套","shǒuményuán shǒutào","Luvas de goleiro","Goalkeeper gloves","Guantes de portero","Guanti da portiere","Gants de gardien","Kaleci eldiveni","Goalie gloves","כפפות שוער","Kfafot sho'er"],
+  ["球袜","qiúwà","Meiões","Socks","Medias / calcetines","Calzettoni","Chaussettes","Çorap","Socks","גרביים","Garbayim"],
+  ["球网","qiúwǎng","Rede","Net","Red","Rete","Filet","Ağ","Net","רשת","Reshet"],
+  ["哨子","shàozi","Apito","Whistle","Silbato / pito","Fischietto","Sifflet","Düdük","Whistle","משרוקית","Mishrokit"]
 ]},
 { id:"partida", titulo:"Partida e tempo", itens:[
-  ["开球","kāiqiú","Pontapé inicial","Kick-off","Saque inicial","Calcio d'inizio","Coup d'envoi","Başlama vuruşu"],
-  ["上半场","shàngbànchǎng","Primeiro tempo","First half","Primera parte / primer tiempo","Primo tempo","Première mi-temps","İlk yarı"],
-  ["下半场","xiàbànchǎng","Segundo tempo","Second half","Segunda parte / segundo tiempo","Secondo tempo","Deuxième mi-temps","İkinci yarı"],
-  ["中场休息","zhōngchǎng xiūxi","Intervalo","Half-time","Descanso / medio tiempo","Intervallo","Mi-temps","Devre arası"],
-  ["补时","bǔshí","Acréscimos","Stoppage time","Tiempo añadido / descuento","Tempo di recupero","Temps additionnel","Uzatma süresi (ek süre)"],
-  ["加时赛","jiāshísài","Prorrogação","Extra time","Prórroga","Tempi supplementari","Prolongations","Uzatmalar"],
-  ["点球大战","diǎnqiú dàzhàn","Disputa de pênaltis","Penalty shootout","Tanda de penaltis","Calci di rigore","Tirs au but","Penaltı atışları"],
-  ["终场哨声","zhōngchǎng shàoshēng","Apito final","Full-time whistle","Pitido final","Fischio finale","Coup de sifflet final","Maç sonu düdüğü"],
-  ["任意球","rènyìqiú","Tiro livre / falta","Free kick","Tiro libre / falta","Calcio di punizione","Coup franc","Serbest vuruş"],
-  ["界外球","jièwàiqiú","Lateral (arremesso)","Throw-in","Saque de banda","Rimessa laterale","Touche","Taç atışı"],
-  ["球门球","qiúményqiú","Tiro de meta","Goal kick","Saque de puerta","Rinvio dal fondo","Coup de pied de but (six mètres)","Kale vuruşu"],
-  ["比分","bǐfēn","Placar","Score","Marcador / resultado","Risultato","Score","Skor"],
-  ["平局","píngjú","Empate","Draw","Empate","Pareggio","Match nul","Beraberlik"],
-  ["赢了","yíng le","Ganhou / vencemos","Won","Ganó / ganamos","Ha vinto / abbiamo vinto","A gagné / on a gagné","Kazandı / kazandık"],
-  ["输了","shū le","Perdeu / perdemos","Lost","Perdió / perdimos","Ha perso / abbiamo perso","A perdu / on a perdu","Kaybetti / kaybettik"]
+  ["开球","kāiqiú","Pontapé inicial","Kick-off","Saque inicial","Calcio d'inizio","Coup d'envoi","Başlama vuruşu","Kickoff","בעיטת פתיחה","Be'itat ptikha"],
+  ["上半场","shàngbànchǎng","Primeiro tempo","First half","Primera parte / primer tiempo","Primo tempo","Première mi-temps","İlk yarı","First half","המחצית הראשונה","Ha-makhatsit ha-rishona"],
+  ["下半场","xiàbànchǎng","Segundo tempo","Second half","Segunda parte / segundo tiempo","Secondo tempo","Deuxième mi-temps","İkinci yarı","Second half","המחצית השנייה","Ha-makhatsit ha-shniya"],
+  ["中场休息","zhōngchǎng xiūxi","Intervalo","Half-time","Descanso / medio tiempo","Intervallo","Mi-temps","Devre arası","Halftime","הפסקה","Hafsaka"],
+  ["补时","bǔshí","Acréscimos","Stoppage time","Tiempo añadido / descuento","Tempo di recupero","Temps additionnel","Uzatma süresi (ek süre)","Stoppage time / added time","תוספת זמן","Tosefet zman"],
+  ["加时赛","jiāshísài","Prorrogação","Extra time","Prórroga","Tempi supplementari","Prolongations","Uzatmalar","Extra time / overtime","הארכה","Ha'arakha"],
+  ["点球大战","diǎnqiú dàzhàn","Disputa de pênaltis","Penalty shootout","Tanda de penaltis","Calci di rigore","Tirs au but","Penaltı atışları","Penalty shootout / PKs","דו-קרב פנדלים","Du-krav pendalim"],
+  ["终场哨声","zhōngchǎng shàoshēng","Apito final","Full-time whistle","Pitido final","Fischio finale","Coup de sifflet final","Maç sonu düdüğü","Final whistle","שריקת סיום","Shrikat siyum"],
+  ["任意球","rènyìqiú","Tiro livre / falta","Free kick","Tiro libre / falta","Calcio di punizione","Coup franc","Serbest vuruş","Free kick","בעיטה חופשית","Be'ita khofshit"],
+  ["界外球","jièwàiqiú","Lateral (arremesso)","Throw-in","Saque de banda","Rimessa laterale","Touche","Taç atışı","Throw-in","זריקת אאוט","Zrikat aut"],
+  ["球门球","qiúményqiú","Tiro de meta","Goal kick","Saque de puerta","Rinvio dal fondo","Coup de pied de but (six mètres)","Kale vuruşu","Goal kick","בעיטת שער","Be'itat sha'ar"],
+  ["比分","bǐfēn","Placar","Score","Marcador / resultado","Risultato","Score","Skor","Score","תוצאה","Totsa'a"],
+  ["平局","píngjú","Empate","Draw","Empate","Pareggio","Match nul","Beraberlik","Tie / draw","תיקו","Tiko"],
+  ["赢了","yíng le","Ganhou / vencemos","Won","Ganó / ganamos","Ha vinto / abbiamo vinto","A gagné / on a gagné","Kazandı / kazandık","Won","ניצח / ניצחנו","Nitsakh / nitsakhnu"],
+  ["输了","shū le","Perdeu / perdemos","Lost","Perdió / perdimos","Ha perso / abbiamo perso","A perdu / on a perdu","Kaybetti / kaybettik","Lost","הפסיד / הפסדנו","Hifsid / hifsadnu"]
 ]},
 
 /* ---------------- VOCABULÁRIO — extras ---------------- */
 { id:"num", titulo:"Números", itens:[
-  ["一","yī","Um","One","Uno","Uno","Un","Bir"],
-  ["二","èr","Dois","Two","Dos","Due","Deux","İki"],
-  ["三","sān","Três","Three","Tres","Tre","Trois","Üç"],
-  ["四","sì","Quatro","Four","Cuatro","Quattro","Quatre","Dört"],
-  ["五","wǔ","Cinco","Five","Cinco","Cinque","Cinq","Beş"],
-  ["六","liù","Seis","Six","Seis","Sei","Six","Altı"],
-  ["七","qī","Sete","Seven","Siete","Sette","Sept","Yedi"],
-  ["八","bā","Oito","Eight","Ocho","Otto","Huit","Sekiz"],
-  ["九","jiǔ","Nove","Nine","Nueve","Nove","Neuf","Dokuz"],
-  ["十","shí","Dez","Ten","Diez","Dieci","Dix","On"],
-  ["十一","shíyī","Onze","Eleven","Once","Undici","Onze","On bir"],
-  ["零","líng","Zero","Nil / zero","Cero","Zero","Zéro","Sıfır"]
+  ["一","yī","Um","One","Uno","Uno","Un","Bir","One","אחד","Ekhad"],
+  ["二","èr","Dois","Two","Dos","Due","Deux","İki","Two","שתיים","Shtayim"],
+  ["三","sān","Três","Three","Tres","Tre","Trois","Üç","Three","שלוש","Shalosh"],
+  ["四","sì","Quatro","Four","Cuatro","Quattro","Quatre","Dört","Four","ארבע","Arba"],
+  ["五","wǔ","Cinco","Five","Cinco","Cinque","Cinq","Beş","Five","חמש","Khamesh"],
+  ["六","liù","Seis","Six","Seis","Sei","Six","Altı","Six","שש","Shesh"],
+  ["七","qī","Sete","Seven","Siete","Sette","Sept","Yedi","Seven","שבע","Sheva"],
+  ["八","bā","Oito","Eight","Ocho","Otto","Huit","Sekiz","Eight","שמונה","Shmone"],
+  ["九","jiǔ","Nove","Nine","Nueve","Nove","Neuf","Dokuz","Nine","תשע","Tesha"],
+  ["十","shí","Dez","Ten","Diez","Dieci","Dix","On","Ten","עשר","Eser"],
+  ["十一","shíyī","Onze","Eleven","Once","Undici","Onze","On bir","Eleven","אחת עשרה","Akhat esre"],
+  ["零","líng","Zero","Nil / zero","Cero","Zero","Zéro","Sıfır","Zero","אפס","Efes"]
 ]},
 { id:"corpo", titulo:"Corpo e lesões", itens:[
-  ["腿","tuǐ","Perna","Leg","Pierna","Gamba","Jambe","Bacak"],
-  ["大腿","dàtuǐ","Coxa","Thigh","Muslo","Coscia","Cuisse","Uyluk"],
-  ["小腿","xiǎotuǐ","Panturrilha","Calf","Gemelo / pantorrilla","Polpaccio","Mollet","Baldır"],
-  ["膝盖","xīgài","Joelho","Knee","Rodilla","Ginocchio","Genou","Diz"],
-  ["脚踝","jiǎohuái","Tornozelo","Ankle","Tobillo","Caviglia","Cheville","Ayak bileği"],
-  ["脚","jiǎo","Pé","Foot","Pie","Piede","Pied","Ayak"],
-  ["腰","yāo","Lombar / cintura","Lower back","Zona lumbar","Zona lombare","Bas du dos","Bel"],
-  ["肩膀","jiānbǎng","Ombro","Shoulder","Hombro","Spalla","Épaule","Omuz"],
-  ["手","shǒu","Mão","Hand","Mano","Mano","Main","El"],
-  ["头","tóu","Cabeça","Head","Cabeza","Testa","Tête","Baş"],
-  ["抽筋","chōujīn","Cãibra","Cramp","Calambre","Crampo","Crampe","Kramp"],
-  ["扭伤","niǔshāng","Torção","Sprain","Esguince","Distorsione","Entorse","Burkulma"],
-  ["肌肉拉伤","jīròu lāshāng","Estiramento muscular","Pulled muscle","Tirón muscular","Stiramento muscolare","Claquage","Kas zorlanması"],
-  ["骨折","gǔzhé","Fratura","Fracture","Fractura","Frattura","Fracture","Kırık"],
-  ["冰敷","bīngfū","Compressa de gelo","Ice pack","Hielo","Ghiaccio","Glace","Buz"]
+  ["腿","tuǐ","Perna","Leg","Pierna","Gamba","Jambe","Bacak","Leg","רגל","Regel"],
+  ["大腿","dàtuǐ","Coxa","Thigh","Muslo","Coscia","Cuisse","Uyluk","Thigh","ירך","Yerekh"],
+  ["小腿","xiǎotuǐ","Panturrilha","Calf","Gemelo / pantorrilla","Polpaccio","Mollet","Baldır","Calf","שריר התאומים","Shrir ha-te'omim"],
+  ["膝盖","xīgài","Joelho","Knee","Rodilla","Ginocchio","Genou","Diz","Knee","ברך","Berekh"],
+  ["脚踝","jiǎohuái","Tornozelo","Ankle","Tobillo","Caviglia","Cheville","Ayak bileği","Ankle","קרסול","Karsol"],
+  ["脚","jiǎo","Pé","Foot","Pie","Piede","Pied","Ayak","Foot","כף רגל","Kaf regel"],
+  ["腰","yāo","Lombar / cintura","Lower back","Zona lumbar","Zona lombare","Bas du dos","Bel","Lower back","גב תחתון","Gav takhton"],
+  ["肩膀","jiānbǎng","Ombro","Shoulder","Hombro","Spalla","Épaule","Omuz","Shoulder","כתף","Katef"],
+  ["手","shǒu","Mão","Hand","Mano","Mano","Main","El","Hand","יד","Yad"],
+  ["头","tóu","Cabeça","Head","Cabeza","Testa","Tête","Baş","Head","ראש","Rosh"],
+  ["抽筋","chōujīn","Cãibra","Cramp","Calambre","Crampo","Crampe","Kramp","Cramp","התכווצות שריר","Hitkavtsut shrir"],
+  ["扭伤","niǔshāng","Torção","Sprain","Esguince","Distorsione","Entorse","Burkulma","Sprain","נקע","Neka"],
+  ["肌肉拉伤","jīròu lāshāng","Estiramento muscular","Pulled muscle","Tirón muscular","Stiramento muscolare","Claquage","Kas zorlanması","Pulled muscle","קרע בשריר","Kera ba-shrir"],
+  ["骨折","gǔzhé","Fratura","Fracture","Fractura","Frattura","Fracture","Kırık","Fracture","שבר","Shever"],
+  ["冰敷","bīngfū","Compressa de gelo","Ice pack","Hielo","Ghiaccio","Glace","Buz","Ice pack","קומפרס קרח","Kompres kerakh"]
 ]},
 
 /* ---------------- FRASES (da mais para a menos importante) ---------------- */
 { g:"Frases do jogador — da mais para a menos importante", id:"f1", titulo:"① Essenciais em campo (críticas)", itens:[
-  ["我的球!","Wǒ de qiú!","É minha! (evita choque)","Mine!","¡Mía!","Mia!","À moi !","Bende!"],
-  ["后面有人!","Hòumiàn yǒu rén!","Tem marcação nas suas costas!","Man on!","¡Tienes uno detrás!","Hai uno alle spalle!","Attention, derrière toi !","Arkanda biri var!"],
-  ["传给我!","Chuán gěi wǒ!","Passa pra mim!","Pass it to me! / Give it here!","¡Pásamela! / ¡Dámela!","Passamela! / Dai qua!","Passe-la-moi ! / Donne !","Pas ver! / Bana ver!"],
-  ["没人盯我!","Méi rén dīng wǒ!","Estou livre!","I'm free! / Unmarked!","¡Estoy desmarcado!","Sono smarcato!","Je suis démarqué !","Yalnızım! (markajsızım)"],
-  ["你有时间!","Nǐ yǒu shíjiān!","Você tem tempo! (ninguém na marcação)","You've got time!","¡Tienes tiempo!","Hai tempo!","Tu as le temps !","Vaktin var!"],
-  ["补位!","Bǔwèi!","Cobre!","Cover!","¡Cubre!","Copri!","Couvre !","Kapat! (boşluğu doldur)"],
-  ["盯人!","Dīng rén!","Marca o homem!","Pick him up! / Mark up!","¡Marca a tu hombre!","Prendi il tuo uomo!","Marque ton homme !","Adamını tut!"],
-  ["回防!","Huífáng!","Volta pra defender!","Get back! / Track back!","¡Repliega!","Rientra!","Repli !","Geri dön!"],
-  ["解围!","Jiěwéi!","Afasta! (rebate pra longe)","Clear it!","¡Despeja!","Spazza!","Dégage !","Uzaklaştır!"],
-  ["射门!","Shèmén!","Chuta!","Shoot!","¡Dispara!","Tira!","Tire !","Vur!"],
-  ["小心!","Xiǎoxīn!","Cuidado!","Careful! / Watch out!","¡Cuidado!","Attenzione!","Attention !","Dikkat!"],
-  ["我来!","Wǒ lái!","Deixa comigo!","I've got it!","¡Voy yo!","Ci penso io!","Je l'ai !","Bende, ben alıyorum!"],
-  ["让过去!","Ràng guòqù!","Deixa passar!","Leave it! / Let it run!","¡Déjala pasar!","Lasciala!","Laisse-la passer !","Bırak geçsin!"],
-  ["转身!","Zhuǎnshēn!","Gira! (vira com a bola)","Turn!","¡Date la vuelta!","Girati!","Retourne-toi !","Dön!"],
-  ["跟上!","Gēn shàng!","Acompanha!","Stay with him! / Get tight!","¡Pégate a él!","Stagli addosso!","Reste sur lui !","Yapış ona!"],
-  ["抢第二落点!","Qiǎng dì'èr luòdiǎn!","Vai na segunda bola!","Second ball!","¡Segunda jugada!","Seconda palla!","Deuxième ballon !","İkinci topa!"],
-  ["补射!","Bǔshè!","Aproveita o rebote!","Follow it up!","¡Al rechace!","Sulla ribattuta!","Sur le rebond !","Dönen topa!"],
-  ["上!","Shàng!","Sobe! / Vai!","Get up there!","¡Sube!","Sali!","Monte !","Çık! / Yüksel!"]
+  ["我的球!","Wǒ de qiú!","É minha! (evita choque)","Mine!","¡Mía!","Mia!","À moi !","Bende!","Mine!","שלי!","Sheli!"],
+  ["后面有人!","Hòumiàn yǒu rén!","Tem marcação nas suas costas!","Man on!","¡Tienes uno detrás!","Hai uno alle spalle!","Attention, derrière toi !","Arkanda biri var!","Man on!","יש לך מישהו על הגב!","Yesh lekha mishehu al ha-gav!"],
+  ["传给我!","Chuán gěi wǒ!","Passa pra mim!","Pass it to me! / Give it here!","¡Pásamela! / ¡Dámela!","Passamela! / Dai qua!","Passe-la-moi ! / Donne !","Pas ver! / Bana ver!","Pass it to me! / Give it here!","תן לי!","Ten li!"],
+  ["没人盯我!","Méi rén dīng wǒ!","Estou livre!","I'm free! / Unmarked!","¡Estoy desmarcado!","Sono smarcato!","Je suis démarqué !","Yalnızım! (markajsızım)","I'm open! / Wide open!","אני פנוי!","Ani panuy!"],
+  ["你有时间!","Nǐ yǒu shíjiān!","Você tem tempo! (ninguém na marcação)","You've got time!","¡Tienes tiempo!","Hai tempo!","Tu as le temps !","Vaktin var!","You've got time!","יש לך זמן!","Yesh lekha zman!"],
+  ["补位!","Bǔwèi!","Cobre!","Cover!","¡Cubre!","Copri!","Couvre !","Kapat! (boşluğu doldur)","Cover!","תכסה!","Tekhase!"],
+  ["盯人!","Dīng rén!","Marca o homem!","Pick him up! / Mark up!","¡Marca a tu hombre!","Prendi il tuo uomo!","Marque ton homme !","Adamını tut!","Pick him up! / Mark up!","תשמור על האיש שלך!","Tishmor al ha-ish shelkha!"],
+  ["回防!","Huífáng!","Volta pra defender!","Get back! / Track back!","¡Repliega!","Rientra!","Repli !","Geri dön!","Get back! / Track back!","תחזור אחורה!","Takhzor akhora!"],
+  ["解围!","Jiěwéi!","Afasta! (rebate pra longe)","Clear it!","¡Despeja!","Spazza!","Dégage !","Uzaklaştır!","Clear it!","תרחיק!","Tarkhik!"],
+  ["射门!","Shèmén!","Chuta!","Shoot!","¡Dispara!","Tira!","Tire !","Vur!","Shoot!","תבעט!","Tiv'at!"],
+  ["小心!","Xiǎoxīn!","Cuidado!","Careful! / Watch out!","¡Cuidado!","Attenzione!","Attention !","Dikkat!","Careful! / Watch out!","זהירות!","Zehirut!"],
+  ["我来!","Wǒ lái!","Deixa comigo!","I've got it!","¡Voy yo!","Ci penso io!","Je l'ai !","Bende, ben alıyorum!","I've got it!","אני לוקח!","Ani lokeakh!"],
+  ["让过去!","Ràng guòqù!","Deixa passar!","Leave it! / Let it run!","¡Déjala pasar!","Lasciala!","Laisse-la passer !","Bırak geçsin!","Let it go! / Let it run!","תעזוב!","Ta'azov!"],
+  ["转身!","Zhuǎnshēn!","Gira! (vira com a bola)","Turn!","¡Date la vuelta!","Girati!","Retourne-toi !","Dön!","Turn!","תסתובב!","Tistovev!"],
+  ["跟上!","Gēn shàng!","Acompanha!","Stay with him! / Get tight!","¡Pégate a él!","Stagli addosso!","Reste sur lui !","Yapış ona!","Stay with him! / Stay tight!","תישאר עליו!","Tisha'er alav!"],
+  ["抢第二落点!","Qiǎng dì'èr luòdiǎn!","Vai na segunda bola!","Second ball!","¡Segunda jugada!","Seconda palla!","Deuxième ballon !","İkinci topa!","Second ball!","כדור שני!","Kadur sheni!"],
+  ["补射!","Bǔshè!","Aproveita o rebote!","Follow it up!","¡Al rechace!","Sulla ribattuta!","Sur le rebond !","Dönen topa!","Follow it up! / Rebound!","על הריבאונד!","Al ha-ribaund!"],
+  ["上!","Shàng!","Sobe! / Vai!","Get up there!","¡Sube!","Sali!","Monte !","Çık! / Yüksel!","Get up there! / Step up!","תעלה!","Ta'ale!"]
 ]},
 { id:"f2", titulo:"② Coordenação tática", itens:[
-  ["保持阵型!","Bǎochí zhènxíng!","Mantém a formação!","Keep your shape!","¡Mantén la formación!","Restiamo in posizione!","Restez en place !","Dizilişi koruyun!"],
-  ["注意越位!","Zhùyì yuèwèi!","Atenção ao impedimento!","Watch the offside!","¡Ojo con el fuera de juego!","Attenzione al fuorigioco!","Attention au hors-jeu !","Ofsayta dikkat!"],
-  ["压上!","Yā shàng!","Sobe a linha! / Avança em bloco!","Push up!","¡Sube la línea!","Alza la linea!","Montez la ligne !","Hattı yükseltin!"],
-  ["收缩!","Shōusuō!","Fecha! (compacta o time)","Squeeze in! / Tighten up!","¡Cierra el espacio!","Restiamo compatti!","Resserrez !","Sıkışın!"],
-  ["逼抢!","Bīqiǎng!","Pressiona!","Press!","¡Presiona!","Pressa!","Pressez !","Pres yap!"],
-  ["换边!","Huàn biān!","Inverte o jogo!","Switch it!","¡Cambia el juego!","Cambia gioco!","Renverse le jeu !","Oyunu aç! (karşı kanada)"],
-  ["传脚下!","Chuán jiǎoxià!","Passa no pé!","To feet!","¡Al pie!","Sui piedi!","Dans les pieds !","Ayağıma!"],
-  ["传身后!","Chuán shēnhòu!","Passa nas costas da defesa!","Play it in behind!","¡A la espalda de la defensa!","Dietro la difesa!","Dans le dos de la défense !","Arkaya at!"],
-  ["回传!","Huíchuán!","Devolve! (passe de volta)","Play it back!","¡Devuélvela!","Dai indietro!","En retrait !","Geri pas!"],
-  ["一脚出球!","Yī jiǎo chū qiú!","De primeira!","First time! / One-touch!","¡A un toque!","Di prima!","En une touche !","Tek dokunuş!"],
-  ["二过一!","Èr guò yī!","Tabela! (um-dois)","One-two!","¡Pared!","Uno-due!","Une-deux !","Duvar pası!"],
-  ["拉开!","Lākāi!","Abre! (dá amplitude)","Stretch it! / Spread out!","¡Abre el campo!","Allarga il campo!","Ouvrez le jeu !","Alanı genişletin!"],
-  ["内切!","Nèiqiè!","Corta pra dentro!","Cut inside!","¡Corta hacia dentro!","Accentrati!","Repique à l'intérieur !","İçeri kes!"],
-  ["下底!","Xiàdǐ!","Vai à linha de fundo!","Get to the byline!","¡A la línea de fondo!","Vai sul fondo!","Va sur la ligne de fond !","Çizgiye in!"],
-  ["停球!","Tíng qiú!","Domina!","Take it down! / Control it!","¡Controla!","Stoppa!","Contrôle !","Topu kontrol et!"],
-  ["稳住!","Wěnzhù!","Calma! / Segura!","Steady! / Calm down!","¡Tranquilo! / ¡Con calma!","Calma!","Du calme !","Sakin ol!"],
-  ["快点!","Kuài diǎn!","Rápido!","Hurry up! / Quick!","¡Rápido!","Veloce!","Vite !","Çabuk!"],
-  ["谁盯人?","Shéi dīng rén?","Quem marca quem?","Who's picking up who?","¿Quién marca a quién?","Chi marca chi?","Qui marque qui ?","Kim kimi tutuyor?"]
+  ["保持阵型!","Bǎochí zhènxíng!","Mantém a formação!","Keep your shape!","¡Mantén la formación!","Restiamo in posizione!","Restez en place !","Dizilişi koruyun!","Keep your shape!","תשמרו על המבנה!","Tishmeru al ha-mivne!"],
+  ["注意越位!","Zhùyì yuèwèi!","Atenção ao impedimento!","Watch the offside!","¡Ojo con el fuera de juego!","Attenzione al fuorigioco!","Attention au hors-jeu !","Ofsayta dikkat!","Watch the offside!","שימו לב לנבדל!","Simu lev la-nivdal!"],
+  ["压上!","Yā shàng!","Sobe a linha! / Avança em bloco!","Push up!","¡Sube la línea!","Alza la linea!","Montez la ligne !","Hattı yükseltin!","Push up!","תעלו קו!","Ta'alu kav!"],
+  ["收缩!","Shōusuō!","Fecha! (compacta o time)","Squeeze in! / Tighten up!","¡Cierra el espacio!","Restiamo compatti!","Resserrez !","Sıkışın!","Tighten up! / Compact!","תתכנסו!","Titkansu!"],
+  ["逼抢!","Bīqiǎng!","Pressiona!","Press!","¡Presiona!","Pressa!","Pressez !","Pres yap!","Press!","תלחצו!","Tilkhatsu!"],
+  ["换边!","Huàn biān!","Inverte o jogo!","Switch it!","¡Cambia el juego!","Cambia gioco!","Renverse le jeu !","Oyunu aç! (karşı kanada)","Switch the field!","תעביר לצד השני!","Ta'avir la-tsad ha-sheni!"],
+  ["传脚下!","Chuán jiǎoxià!","Passa no pé!","To feet!","¡Al pie!","Sui piedi!","Dans les pieds !","Ayağıma!","To feet!","לרגל!","La-regel!"],
+  ["传身后!","Chuán shēnhòu!","Passa nas costas da defesa!","Play it in behind!","¡A la espalda de la defensa!","Dietro la difesa!","Dans le dos de la défense !","Arkaya at!","Play it in behind! / Over the top!","מאחורי ההגנה!","Me'akhorei ha-haganah!"],
+  ["回传!","Huíchuán!","Devolve! (passe de volta)","Play it back!","¡Devuélvela!","Dai indietro!","En retrait !","Geri pas!","Back pass! / Play it back!","תחזיר אחורה!","Takhzir akhora!"],
+  ["一脚出球!","Yī jiǎo chū qiú!","De primeira!","First time! / One-touch!","¡A un toque!","Di prima!","En une touche !","Tek dokunuş!","First time! / One-touch!","במגע אחד!","Be-maga ekhad!"],
+  ["二过一!","Èr guò yī!","Tabela! (um-dois)","One-two!","¡Pared!","Uno-due!","Une-deux !","Duvar pası!","Give-and-go! / One-two!","תן-קח!","Ten-kakh!"],
+  ["拉开!","Lākāi!","Abre! (dá amplitude)","Stretch it! / Spread out!","¡Abre el campo!","Allarga il campo!","Ouvrez le jeu !","Alanı genişletin!","Stretch it! / Spread out!","תפתחו את המגרש!","Tiftekhu et ha-migrash!"],
+  ["内切!","Nèiqiè!","Corta pra dentro!","Cut inside!","¡Corta hacia dentro!","Accentrati!","Repique à l'intérieur !","İçeri kes!","Cut inside!","תיכנס פנימה!","Tikanes pnima!"],
+  ["下底!","Xiàdǐ!","Vai à linha de fundo!","Get to the byline!","¡A la línea de fondo!","Vai sul fondo!","Va sur la ligne de fond !","Çizgiye in!","Get to the end line!","לך לקו!","Lekh la-kav!"],
+  ["停球!","Tíng qiú!","Domina!","Take it down! / Control it!","¡Controla!","Stoppa!","Contrôle !","Topu kontrol et!","Take it down! / Control it!","תעצור את הכדור!","Ta'atsor et ha-kadur!"],
+  ["稳住!","Wěnzhù!","Calma! / Segura!","Steady! / Calm down!","¡Tranquilo! / ¡Con calma!","Calma!","Du calme !","Sakin ol!","Steady! / Calm down!","רגוע!","Rago'a!"],
+  ["快点!","Kuài diǎn!","Rápido!","Hurry up! / Quick!","¡Rápido!","Veloce!","Vite !","Çabuk!","Hurry up! / Quick!","מהר!","Maher!"],
+  ["谁盯人?","Shéi dīng rén?","Quem marca quem?","Who's picking up who?","¿Quién marca a quién?","Chi marca chi?","Qui marque qui ?","Kim kimi tutuyor?","Who's marking who?","מי שומר על מי?","Mi shomer al mi?"]
 ]},
 { id:"f3", titulo:"③ Defesa e marcação", itens:[
-  ["盯住十号!","Dīngzhù shí hào!","Marca o 10!","Pick up number ten!","¡Marca al diez!","Marca il dieci!","Marque le dix !","On numarayı tut!"],
-  ["换人盯!","Huàn rén dīng!","Troca de marcação!","Switch!","¡Cambio de marca!","Cambio!","On change !","Adam değiştirin!"],
-  ["别让他转身!","Bié ràng tā zhuǎnshēn!","Não deixa ele virar!","Don't let him turn!","¡No le dejes girarse!","Non farlo girare!","Ne le laisse pas se retourner !","Dönmesine izin verme!"],
-  ["逼他走边路!","Bī tā zǒu biānlù!","Empurra ele pro lado!","Show him wide!","¡Empújalo a la banda!","Mandalo sulla fascia!","Pousse-le vers l'aile !","Onu kanada yönlendir!"],
-  ["别乱抢!","Bié luàn qiǎng!","Não entra de qualquer jeito!","Don't dive in!","¡No entres a lo loco!","Non buttarti dentro!","Ne te jette pas !","Pervasızca girme!"],
-  ["守住中路!","Shǒuzhù zhōnglù!","Fecha o meio!","Protect the middle!","¡Cierra el centro!","Chiudi il centro!","Ferme l'axe !","Merkezi kapat!"],
-  ["往回退!","Wǎng huí tuì!","Recua!","Drop back!","¡Retrocede!","Arretra!","Recule !","Geri çekil!"],
-  ["站好位置!","Zhàn hǎo wèizhì!","Posiciona direito!","Get into position!","¡Colócate bien!","Mettiti in posizione!","Place-toi bien !","Yerini al!"],
-  ["盯住高个子!","Dīngzhù gāogèzi!","Marca o mais alto!","Pick up the tall one!","¡Marca al más alto!","Marca il più alto!","Marque le plus grand !","Uzun boylu olanı tut!"]
+  ["盯住十号!","Dīngzhù shí hào!","Marca o 10!","Pick up number ten!","¡Marca al diez!","Marca il dieci!","Marque le dix !","On numarayı tut!","Pick up number ten!","תשמור על מספר עשר!","Tishmor al mispar eser!"],
+  ["换人盯!","Huàn rén dīng!","Troca de marcação!","Switch!","¡Cambio de marca!","Cambio!","On change !","Adam değiştirin!","Switch!","החלפה!","Khalafa!"],
+  ["别让他转身!","Bié ràng tā zhuǎnshēn!","Não deixa ele virar!","Don't let him turn!","¡No le dejes girarse!","Non farlo girare!","Ne le laisse pas se retourner !","Dönmesine izin verme!","Don't let him turn!","אל תיתן לו להסתובב!","Al titen lo lehistovev!"],
+  ["逼他走边路!","Bī tā zǒu biānlù!","Empurra ele pro lado!","Show him wide!","¡Empújalo a la banda!","Mandalo sulla fascia!","Pousse-le vers l'aile !","Onu kanada yönlendir!","Show him outside! / Force him wide!","תכוון אותו לאגף!","Takhven oto la-agaf!"],
+  ["别乱抢!","Bié luàn qiǎng!","Não entra de qualquer jeito!","Don't dive in!","¡No entres a lo loco!","Non buttarti dentro!","Ne te jette pas !","Pervasızca girme!","Don't lunge in!","אל תיכנס בפזיזות!","Al tikanes be-pezizut!"],
+  ["守住中路!","Shǒuzhù zhōnglù!","Fecha o meio!","Protect the middle!","¡Cierra el centro!","Chiudi il centro!","Ferme l'axe !","Merkezi kapat!","Protect the middle!","תסגור את האמצע!","Tisgor et ha-emtsa!"],
+  ["往回退!","Wǎng huí tuì!","Recua!","Drop back!","¡Retrocede!","Arretra!","Recule !","Geri çekil!","Drop back!","תיסוג!","Tisog!"],
+  ["站好位置!","Zhàn hǎo wèizhì!","Posiciona direito!","Get into position!","¡Colócate bien!","Mettiti in posizione!","Place-toi bien !","Yerini al!","Get into position!","תתמקם נכון!","Titmakem nakhon!"],
+  ["盯住高个子!","Dīngzhù gāogèzi!","Marca o mais alto!","Pick up the tall one!","¡Marca al más alto!","Marca il più alto!","Marque le plus grand !","Uzun boylu olanı tut!","Pick up the tall one!","תשמור על הגבוה!","Tishmor al ha-gavoha!"]
 ]},
 { id:"f4", titulo:"④ Ataque e construção", itens:[
-  ["往前传!","Wǎng qián chuán!","Toca pra frente!","Play it forward!","¡Juega hacia delante!","Gioca in avanti!","Joue vers l'avant !","İleri oyna!"],
-  ["直塞!","Zhísāi!","Enfia a bola! (passe em profundidade)","Through ball!","¡Pase al hueco!","Filtrante!","Passe en profondeur !","Ara pası!"],
-  ["传中!","Chuánzhōng!","Cruza!","Cross it!","¡Centra!","Metti in mezzo!","Centre !","Ortala!"],
-  ["远射!","Yuǎnshè!","Chuta de longe!","Have a go! (shoot from distance)","¡Tira de lejos!","Tira da fuori!","Tire de loin !","Uzaktan vur!"],
-  ["保持控球!","Bǎochí kòngqiú!","Mantém a posse!","Keep the ball!","¡Mantén el balón!","Tieni palla!","Garde le ballon !","Topu koru!"],
-  ["慢慢来!","Mànmàn lái!","Sem pressa!","Take your time!","¡Sin prisa!","Senza fretta!","Prends ton temps !","Acele etme!"],
-  ["过掉他!","Guòdiào tā!","Passa por ele!","Take him on!","¡Regátalo!","Dribblalo!","Dribble-le !","Geç onu!"],
-  ["带球!","Dàiqiú!","Conduz! (vai com a bola)","Run with it!","¡Conduce el balón!","Conduci palla!","Porte le ballon !","Topu sür!"],
-  ["别带了,传!","Bié dài le, chuán!","Chega de driblar, passa!","Stop dribbling, pass it!","¡Deja de regatear, pasa!","Basta dribblare, passa!","Arrête de dribbler, passe !","Dripling yapma, pas ver!"],
-  ["有空档!","Yǒu kòngdàng!","Tem espaço!","There's space!","¡Hay espacio!","C'è spazio!","Il y a de l'espace !","Boşluk var!"],
-  ["打反击!","Dǎ fǎnjī!","Contra-ataque!","On the break!","¡Contraataque!","Contropiede!","Contre-attaque !","Kontratak!"]
+  ["往前传!","Wǎng qián chuán!","Toca pra frente!","Play it forward!","¡Juega hacia delante!","Gioca in avanti!","Joue vers l'avant !","İleri oyna!","Play it forward!","תשחק קדימה!","Tesakhek kadima!"],
+  ["直塞!","Zhísāi!","Enfia a bola! (passe em profundidade)","Through ball!","¡Pase al hueco!","Filtrante!","Passe en profondeur !","Ara pası!","Through ball!","מסירת עומק!","Mesirat omek!"],
+  ["传中!","Chuánzhōng!","Cruza!","Cross it!","¡Centra!","Metti in mezzo!","Centre !","Ortala!","Cross it!","תגביה!","Tagbiha!"],
+  ["远射!","Yuǎnshè!","Chuta de longe!","Have a go! (shoot from distance)","¡Tira de lejos!","Tira da fuori!","Tire de loin !","Uzaktan vur!","Shoot from distance! / Let it fly!","תבעט מרחוק!","Tiv'at merakhok!"],
+  ["保持控球!","Bǎochí kòngqiú!","Mantém a posse!","Keep the ball!","¡Mantén el balón!","Tieni palla!","Garde le ballon !","Topu koru!","Keep possession!","תשמור על הכדור!","Tishmor al ha-kadur!"],
+  ["慢慢来!","Mànmàn lái!","Sem pressa!","Take your time!","¡Sin prisa!","Senza fretta!","Prends ton temps !","Acele etme!","Take your time!","בלי למהר!","Bli lemaher!"],
+  ["过掉他!","Guòdiào tā!","Passa por ele!","Take him on!","¡Regátalo!","Dribblalo!","Dribble-le !","Geç onu!","Take him on!","תעבור אותו!","Ta'avor oto!"],
+  ["带球!","Dàiqiú!","Conduz! (vai com a bola)","Run with it!","¡Conduce el balón!","Conduci palla!","Porte le ballon !","Topu sür!","Run with it!","תתקדם עם הכדור!","Titkadem im ha-kadur!"],
+  ["别带了,传!","Bié dài le, chuán!","Chega de driblar, passa!","Stop dribbling, pass it!","¡Deja de regatear, pasa!","Basta dribblare, passa!","Arrête de dribbler, passe !","Dripling yapma, pas ver!","Stop dribbling, pass it!","מספיק לכדרר, תמסור!","Maspik lekhadrer, timsor!"],
+  ["有空档!","Yǒu kòngdàng!","Tem espaço!","There's space!","¡Hay espacio!","C'è spazio!","Il y a de l'espace !","Boşluk var!","There's space! / Open space!","יש מקום!","Yesh makom!"],
+  ["打反击!","Dǎ fǎnjī!","Contra-ataque!","On the break!","¡Contraataque!","Contropiede!","Contre-attaque !","Kontratak!","Counter! / On the break!","מתפרצת!","Mitpartset!"]
 ]},
 { id:"f5", titulo:"⑤ Bola parada", itens:[
-  ["我们的角球!","Wǒmen de jiǎoqiú!","Nosso escanteio!","Our corner!","¡Es nuestro córner!","Il corner è nostro!","Corner pour nous !","Korner bizim!"],
-  ["近门柱!","Jìn ménzhù!","Primeiro pau!","Near post!","¡Primer palo!","Primo palo!","Premier poteau !","Ön direk!"],
-  ["远门柱!","Yuǎn ménzhù!","Segundo pau!","Far post!","¡Segundo palo!","Secondo palo!","Deuxième poteau !","Arka direk!"],
-  ["排人墙!","Pái rénqiáng!","Forma a barreira!","Make a wall!","¡Barrera!","Barriera!","Le mur !","Duvar!"],
-  ["我来罚!","Wǒ lái fá!","Eu cobro!","I'll take it!","¡Lo tiro yo!","Lo batto io!","Je le tire !","Ben kullanırım!"],
-  ["谁罚点球?","Shéi fá diǎnqiú?","Quem bate o pênalti?","Who's taking the penalty?","¿Quién tira el penalti?","Chi tira il rigore?","Qui tire le penalty ?","Penaltıyı kim atıyor?"],
-  ["快发界外球!","Kuài fā jièwàiqiú!","Cobra o lateral rápido!","Quick throw!","¡Saca rápido de banda!","Rimessa veloce!","Touche rapide !","Hızlı taç at!"],
-  ["我们的界外球!","Wǒmen de jièwàiqiú!","O lateral é nosso!","Our throw-in!","¡Saque de banda nuestro!","Rimessa nostra!","Touche pour nous !","Taç bizim!"]
+  ["我们的角球!","Wǒmen de jiǎoqiú!","Nosso escanteio!","Our corner!","¡Es nuestro córner!","Il corner è nostro!","Corner pour nous !","Korner bizim!","Our corner kick!","הקרן שלנו!","Ha-keren shelanu!"],
+  ["近门柱!","Jìn ménzhù!","Primeiro pau!","Near post!","¡Primer palo!","Primo palo!","Premier poteau !","Ön direk!","Near post!","עמוד קרוב!","Amud karov!"],
+  ["远门柱!","Yuǎn ménzhù!","Segundo pau!","Far post!","¡Segundo palo!","Secondo palo!","Deuxième poteau !","Arka direk!","Far post!","עמוד רחוק!","Amud rakhok!"],
+  ["排人墙!","Pái rénqiáng!","Forma a barreira!","Make a wall!","¡Barrera!","Barriera!","Le mur !","Duvar!","Make a wall!","תבנו חומה!","Tivnu khoma!"],
+  ["我来罚!","Wǒ lái fá!","Eu cobro!","I'll take it!","¡Lo tiro yo!","Lo batto io!","Je le tire !","Ben kullanırım!","I'll take it!","אני בועט!","Ani bo'et!"],
+  ["谁罚点球?","Shéi fá diǎnqiú?","Quem bate o pênalti?","Who's taking the penalty?","¿Quién tira el penalti?","Chi tira il rigore?","Qui tire le penalty ?","Penaltıyı kim atıyor?","Who's taking the penalty kick?","מי בועט בפנדל?","Mi bo'et ba-pendel?"],
+  ["快发界外球!","Kuài fā jièwàiqiú!","Cobra o lateral rápido!","Quick throw!","¡Saca rápido de banda!","Rimessa veloce!","Touche rapide !","Hızlı taç at!","Quick throw-in!","זריקת אאוט מהירה!","Zrikat aut mehira!"],
+  ["我们的界外球!","Wǒmen de jièwàiqiú!","O lateral é nosso!","Our throw-in!","¡Saque de banda nuestro!","Rimessa nostra!","Touche pour nous !","Taç bizim!","Our throw-in!","האאוט שלנו!","Ha-aut shelanu!"]
 ]},
 { id:"f6", titulo:"⑥ Goleiro (comunicação)", itens:[
-  ["门将的球!","Ménjiàng de qiú!","Bola do goleiro!","Keeper's!","¡Del portero!","Del portiere!","Au gardien !","Kalecinin topu!"],
-  ["我出来了!","Wǒ chūlái le!","Estou saindo!","I'm coming!","¡Salgo!","Esco!","Je sors !","Çıkıyorum!"],
-  ["别出来!","Bié chūlái!","Fica aí! (não sai)","Stay there!","¡Quédate ahí!","Resta lì!","Reste là !","Çıkma, orada kal!"],
-  ["守好近门柱!","Shǒuhǎo jìn ménzhù!","Cobre o primeiro pau!","Cover the near post!","¡Cubre el primer palo!","Copri il primo palo!","Couvre le premier poteau !","Ön direği kapat!"],
-  ["回传给门将!","Huíchuán gěi ménjiàng!","Recua pro goleiro!","Play it back to the keeper!","¡Pásasela al portero!","Dai indietro al portiere!","Remets au gardien !","Kaleciye geri ver!"]
+  ["门将的球!","Ménjiàng de qiú!","Bola do goleiro!","Keeper's!","¡Del portero!","Del portiere!","Au gardien !","Kalecinin topu!","Keeper!","של השוער!","Shel ha-sho'er!"],
+  ["我出来了!","Wǒ chūlái le!","Estou saindo!","I'm coming!","¡Salgo!","Esco!","Je sors !","Çıkıyorum!","Keeper's coming!","אני יוצא!","Ani yotse!"],
+  ["别出来!","Bié chūlái!","Fica aí! (não sai)","Stay there!","¡Quédate ahí!","Resta lì!","Reste là !","Çıkma, orada kal!","Stay there!","תישאר שם!","Tisha'er sham!"],
+  ["守好近门柱!","Shǒuhǎo jìn ménzhù!","Cobre o primeiro pau!","Cover the near post!","¡Cubre el primer palo!","Copri il primo palo!","Couvre le premier poteau !","Ön direği kapat!","Cover the near post!","תכסה את העמוד הקרוב!","Tekhase et ha-amud ha-karov!"],
+  ["回传给门将!","Huíchuán gěi ménjiàng!","Recua pro goleiro!","Play it back to the keeper!","¡Pásasela al portero!","Dai indietro al portiere!","Remets au gardien !","Kaleciye geri ver!","Back to the keeper!","תחזיר לשוער!","Takhzir la-sho'er!"]
 ]},
 { id:"f7", titulo:"⑦ Árbitro e incidentes", itens:[
-  ["裁判,他犯规了!","Cáipàn, tā fànguī le!","Juiz, foi falta!","Ref, that's a foul!","¡Árbitro, es falta!","Arbitro, è fallo!","Arbitre, c'est une faute !","Hakem, faul!"],
-  ["手球!","Shǒuqiú!","Mão na bola!","Handball!","¡Mano!","Mano!","Main !","Eliyle oynadı!"],
-  ["越位了吗?","Yuèwèi le ma?","Foi impedimento?","Was that offside?","¿Era fuera de juego?","Era fuorigioco?","C'était hors-jeu ?","Ofsayt mıydı?"],
-  ["球出界了!","Qiú chūjiè le!","A bola saiu!","Ball's out!","¡Balón fuera!","Palla fuori!","Le ballon est sorti !","Top dışarıda!"],
-  ["我受伤了!","Wǒ shòushāng le!","Me machuquei!","I'm injured! / I'm hurt!","¡Estoy lesionado!","Mi sono fatto male!","Je suis blessé !","Sakatlandım!"],
-  ["请叫队医!","Qǐng jiào duìyī!","Chama o médico!","Get the physio!","¡Llamad al fisio!","Chiamate il medico!","Appelez le soigneur !","Doktoru çağırın!"],
-  ["我需要换人。","Wǒ xūyào huànrén.","Preciso ser substituído.","I need to come off.","Tengo que salir.","Devo uscire.","Je dois sortir.","Oyundan çıkmam lazım."]
+  ["裁判,他犯规了!","Cáipàn, tā fànguī le!","Juiz, foi falta!","Ref, that's a foul!","¡Árbitro, es falta!","Arbitro, è fallo!","Arbitre, c'est une faute !","Hakem, faul!","Ref, that's a foul!","שופט, זו עבירה!","Shofet, zo avera!"],
+  ["手球!","Shǒuqiú!","Mão na bola!","Handball!","¡Mano!","Mano!","Main !","Eliyle oynadı!","Handball! / Hand ball!","יד!","Yad!"],
+  ["越位了吗?","Yuèwèi le ma?","Foi impedimento?","Was that offside?","¿Era fuera de juego?","Era fuorigioco?","C'était hors-jeu ?","Ofsayt mıydı?","Was that offside?","זה היה נבדל?","Ze haya nivdal?"],
+  ["球出界了!","Qiú chūjiè le!","A bola saiu!","Ball's out!","¡Balón fuera!","Palla fuori!","Le ballon est sorti !","Top dışarıda!","Out of bounds! / Ball's out!","הכדור בחוץ!","Ha-kadur ba-khuts!"],
+  ["我受伤了!","Wǒ shòushāng le!","Me machuquei!","I'm injured! / I'm hurt!","¡Estoy lesionado!","Mi sono fatto male!","Je suis blessé !","Sakatlandım!","I'm injured! / I'm hurt!","נפצעתי!","Nifgati!"],
+  ["请叫队医!","Qǐng jiào duìyī!","Chama o médico!","Get the physio!","¡Llamad al fisio!","Chiamate il medico!","Appelez le soigneur !","Doktoru çağırın!","Get the trainer!","תקראו לרופא!","Tikre'u la-rofe!"],
+  ["我需要换人。","Wǒ xūyào huànrén.","Preciso ser substituído.","I need to come off.","Tengo que salir.","Devo uscire.","Je dois sortir.","Oyundan çıkmam lazım.","I need to come out. / Sub me out.","אני צריך לצאת.","Ani tsarikh latset."]
 ]},
 { id:"f8", titulo:"⑧ Espírito de equipe", itens:[
-  ["加油!","Jiāyóu!","Força! / Bora!","Come on!","¡Vamos!","Forza!","Allez !","Hadi!"],
-  ["干得好!","Gàn de hǎo!","Bem feito!","Well done!","¡Bien hecho!","Ben fatto!","Bien joué !","Aferin! / Helal!"],
-  ["打得漂亮!","Dǎ de piàoliang!","Jogou bonito!","Well played!","¡Bien jugado!","Bella giocata!","Beau jeu !","Güzel oyun!"],
-  ["别放弃!","Bié fàngqì!","Não desiste!","Don't give up!","¡No te rindas!","Non mollare!","Ne lâche rien !","Pes etme!"],
-  ["对不起!","Duìbuqǐ!","Desculpa!","Sorry!","¡Perdón!","Scusa!","Désolé !","Pardon! / Özür dilerim!"],
-  ["是我的错。","Shì wǒ de cuò.","Foi culpa minha.","My fault.","Fue culpa mía.","È colpa mia.","C'est ma faute.","Benim hatam."],
-  ["没关系!","Méi guānxi!","Sem problema!","No worries!","¡No pasa nada!","Tranquillo!","Pas de souci !","Sorun değil!"],
-  ["谢谢!","Xièxie!","Valeu!","Cheers! / Thanks!","¡Gracias!","Grazie!","Merci !","Teşekkürler!"]
+  ["加油!","Jiāyóu!","Força! / Bora!","Come on!","¡Vamos!","Forza!","Allez !","Hadi!","Let's go! / Come on!","קדימה!","Kadima!"],
+  ["干得好!","Gàn de hǎo!","Bem feito!","Well done!","¡Bien hecho!","Ben fatto!","Bien joué !","Aferin! / Helal!","Well done!","כל הכבוד!","Kol ha-kavod!"],
+  ["打得漂亮!","Dǎ de piàoliang!","Jogou bonito!","Well played!","¡Bien jugado!","Bella giocata!","Beau jeu !","Güzel oyun!","Nice play!","משחק יפה!","Misakhak yafe!"],
+  ["别放弃!","Bié fàngqì!","Não desiste!","Don't give up!","¡No te rindas!","Non mollare!","Ne lâche rien !","Pes etme!","Don't give up!","אל תוותר!","Al tevater!"],
+  ["对不起!","Duìbuqǐ!","Desculpa!","Sorry!","¡Perdón!","Scusa!","Désolé !","Pardon! / Özür dilerim!","Sorry!","סליחה!","Slikha!"],
+  ["是我的错。","Shì wǒ de cuò.","Foi culpa minha.","My fault.","Fue culpa mía.","È colpa mia.","C'est ma faute.","Benim hatam.","My fault.","זו אשמתי.","Zo ashmati."],
+  ["没关系!","Méi guānxi!","Sem problema!","No worries!","¡No pasa nada!","Tranquillo!","Pas de souci !","Sorun değil!","No worries! / No problem!","אין בעיה!","Ein be'aya!"],
+  ["谢谢!","Xièxie!","Valeu!","Cheers! / Thanks!","¡Gracias!","Grazie!","Merci !","Teşekkürler!","Thanks! / Appreciate it!","תודה!","Toda!"]
 ]},
 { id:"f9", titulo:"⑨ Apresentação e treino", itens:[
-  ["我可以加入吗?","Wǒ kěyǐ jiārù ma?","Posso entrar no jogo?","Can I join in?","¿Puedo unirme al partido?","Posso unirmi alla partita?","Je peux me joindre à vous ?","Oyuna katılabilir miyim?"],
-  ["我是新来的。","Wǒ shì xīn lái de.","Sou novo aqui.","I'm new here.","Soy nuevo aquí.","Sono nuovo qui.","Je suis nouveau ici.","Buraya yeniyim."],
-  ["我踢中后卫。","Wǒ tī zhōnghòuwèi.","Jogo de zagueiro.","I play centre-back.","Juego de central.","Gioco difensore centrale.","Je joue défenseur central.","Stoper oynuyorum."],
-  ["我惯用右脚。","Wǒ guànyòng yòu jiǎo.","Sou destro.","I'm right-footed.","Soy diestro.","Sono destro.","Je suis droitier.","Sağ ayaklıyım."],
-  ["几点训练?","Jǐ diǎn xùnliàn?","Que horas é o treino?","What time is training?","¿A qué hora es el entrenamiento?","A che ora è l'allenamento?","À quelle heure est l'entraînement ?","Antrenman saat kaçta?"],
-  ["我需要热身。","Wǒ xūyào rèshēn.","Preciso aquecer.","I need to warm up.","Necesito calentar.","Devo scaldarmi.","J'ai besoin de m'échauffer.","Isınmam lazım."],
-  ["哪里有水?","Nǎlǐ yǒu shuǐ?","Onde tem água?","Where can I get some water?","¿Dónde puedo conseguir agua?","Dove posso prendere dell'acqua?","Où puis-je trouver de l'eau ?","Su nereden alabilirim?"]
+  ["我可以加入吗?","Wǒ kěyǐ jiārù ma?","Posso entrar no jogo?","Can I join in?","¿Puedo unirme al partido?","Posso unirmi alla partita?","Je peux me joindre à vous ?","Oyuna katılabilir miyim?","Can I join in? / Can I play?","אפשר להצטרף?","Efshar lehitstaref?"],
+  ["我是新来的。","Wǒ shì xīn lái de.","Sou novo aqui.","I'm new here.","Soy nuevo aquí.","Sono nuovo qui.","Je suis nouveau ici.","Buraya yeniyim.","I'm new here.","אני חדש כאן.","Ani khadash kan."],
+  ["我踢中后卫。","Wǒ tī zhōnghòuwèi.","Jogo de zagueiro.","I play centre-back.","Juego de central.","Gioco difensore centrale.","Je joue défenseur central.","Stoper oynuyorum.","I play center back.","אני משחק בלם.","Ani mesakhek balam."],
+  ["我惯用右脚。","Wǒ guànyòng yòu jiǎo.","Sou destro.","I'm right-footed.","Soy diestro.","Sono destro.","Je suis droitier.","Sağ ayaklıyım.","I'm right-footed.","אני בועט ברגל ימין.","Ani bo'et be-regel yamin."],
+  ["几点训练?","Jǐ diǎn xùnliàn?","Que horas é o treino?","What time is training?","¿A qué hora es el entrenamiento?","A che ora è l'allenamento?","À quelle heure est l'entraînement ?","Antrenman saat kaçta?","What time is practice?","באיזו שעה האימון?","Be'ezo sha'a ha-imun?"],
+  ["我需要热身。","Wǒ xūyào rèshēn.","Preciso aquecer.","I need to warm up.","Necesito calentar.","Devo scaldarmi.","J'ai besoin de m'échauffer.","Isınmam lazım.","I need to warm up.","אני צריך להתחמם.","Ani tsarikh lehitkhamem."],
+  ["哪里有水?","Nǎlǐ yǒu shuǐ?","Onde tem água?","Where can I get some water?","¿Dónde puedo conseguir agua?","Dove posso prendere dell'acqua?","Où puis-je trouver de l'eau ?","Su nereden alabilirim?","Where can I get some water?","איפה יש מים?","Eifo yesh mayim?"]
 ]},
 { id:"f10", titulo:"⑩ Organizando o jogo e conhecendo gente", itens:[
-  ["你会说英语吗?","Nǐ huì shuō Yīngyǔ ma?","Você fala inglês?","Do you speak English?","¿Hablas inglés?","Parli inglese?","Tu parles anglais ?","İngilizce biliyor musun?"],
-  ["请说慢一点。","Qǐng shuō màn yīdiǎn.","Fala mais devagar, por favor.","Could you speak slower, please?","¿Puedes hablar más despacio, por favor?","Puoi parlare più lentamente, per favore?","Tu peux parler plus lentement, s'il te plaît ?","Biraz yavaş konuşur musun lütfen?"],
-  ["请再说一遍。","Qǐng zài shuō yī biàn.","Pode repetir, por favor?","Could you say that again?","¿Puedes repetirlo, por favor?","Puoi ripeterlo, per favore?","Tu peux répéter, s'il te plaît ?","Tekrar eder misin lütfen?"],
-  ["我的中文不太好。","Wǒ de Zhōngwén bù tài hǎo.","Meu chinês não é muito bom.","My Chinese isn't great.","Mi chino no es muy bueno.","Il mio cinese non è un granché.","Mon chinois n'est pas terrible.","Çincem pek iyi değil."],
-  ["你叫什么名字?","Nǐ jiào shénme míngzi?","Qual é o seu nome?","What's your name?","¿Cómo te llamas?","Come ti chiami?","Comment tu t'appelles ?","Adın ne?"],
-  ["你从哪里来?","Nǐ cóng nǎlǐ lái?","De onde você é?","Where are you from?","¿De dónde eres?","Di dove sei?","Tu viens d'où ?","Nerelisin?"],
-  ["我来自巴西。","Wǒ láizì Bāxī.","Sou do Brasil.","I'm from Brazil.","Soy de Brasil.","Vengo dal Brasile.","Je viens du Brésil.","Brezilyalıyım."],
-  ["很高兴认识你。","Hěn gāoxìng rènshi nǐ.","Prazer em conhecer você.","Nice to meet you.","Encantado de conocerte.","Piacere di conoscerti.","Ravi de te rencontrer.","Tanıştığımıza memnun oldum."],
-  ["我们分成两队吧。","Wǒmen fēnchéng liǎng duì ba.","Vamos dividir em dois times.","Let's split into two teams.","Vamos a hacer dos equipos.","Dividiamoci in due squadre.","Faisons deux équipes.","İki takıma ayrılalım."],
-  ["你在哪一队?","Nǐ zài nǎ yī duì?","Em qual time você está?","Which team are you on?","¿En qué equipo estás?","In che squadra sei?","Tu es dans quelle équipe ?","Hangi takımdasın?"],
-  ["几个人一队?","Jǐ gè rén yī duì?","Quantos por time?","How many a side?","¿Cuántos por equipo?","Quanti per squadra?","Combien par équipe ?","Takımda kaç kişi var?"],
-  ["先进五球的赢。","Xiān jìn wǔ qiú de yíng.","Quem fizer cinco gols primeiro ganha.","First to five wins.","Gana el primero que marque cinco.","Vince chi arriva prima a cinque gol.","Le premier à cinq buts gagne.","İlk beş golü atan kazanır."],
-  ["再踢一场吧?","Zài tī yī chǎng ba?","Mais uma partida?","Fancy another game?","¿Echamos otro partido?","Facciamo un'altra partita?","On refait un match ?","Bir maç daha oynayalım mı?"],
-  ["今天踢得很开心。","Jīntiān tī de hěn kāixīn.","Me diverti muito hoje.","I really enjoyed that.","Hoy me lo he pasado genial jugando.","Mi sono divertito molto oggi.","Je me suis bien amusé aujourd'hui.","Bugün çok eğlendim."],
-  ["明天还踢吗?","Míngtiān hái tī ma?","Vai ter jogo amanhã?","Are you playing tomorrow?","¿Hay partido mañana?","Domani si gioca?","On joue demain ?","Yarın da oynuyor muyuz?"],
-  ["下次见!","Xiàcì jiàn!","Até a próxima!","See you next time!","¡Hasta la próxima!","Alla prossima!","À la prochaine !","Bir sonrakine görüşürüz!"]
+  ["你会说英语吗?","Nǐ huì shuō Yīngyǔ ma?","Você fala inglês?","Do you speak English?","¿Hablas inglés?","Parli inglese?","Tu parles anglais ?","İngilizce biliyor musun?","Do you speak English?","אתה מדבר אנגלית?","Ata medaber anglit?"],
+  ["请说慢一点。","Qǐng shuō màn yīdiǎn.","Fala mais devagar, por favor.","Could you speak slower, please?","¿Puedes hablar más despacio, por favor?","Puoi parlare più lentamente, per favore?","Tu peux parler plus lentement, s'il te plaît ?","Biraz yavaş konuşur musun lütfen?","Could you speak slower, please?","תוכל לדבר לאט יותר, בבקשה?","Tukhal ledaber le'at yoter, bevakasha?"],
+  ["请再说一遍。","Qǐng zài shuō yī biàn.","Pode repetir, por favor?","Could you say that again?","¿Puedes repetirlo, por favor?","Puoi ripeterlo, per favore?","Tu peux répéter, s'il te plaît ?","Tekrar eder misin lütfen?","Could you say that again?","תוכל לחזור על זה, בבקשה?","Tukhal lakhzor al ze, bevakasha?"],
+  ["我的中文不太好。","Wǒ de Zhōngwén bù tài hǎo.","Meu chinês não é muito bom.","My Chinese isn't great.","Mi chino no es muy bueno.","Il mio cinese non è un granché.","Mon chinois n'est pas terrible.","Çincem pek iyi değil.","My Chinese isn't great.","הסינית שלי לא משהו.","Ha-sinit sheli lo mashehu."],
+  ["你叫什么名字?","Nǐ jiào shénme míngzi?","Qual é o seu nome?","What's your name?","¿Cómo te llamas?","Come ti chiami?","Comment tu t'appelles ?","Adın ne?","What's your name?","איך קוראים לך?","Eikh korim lekha?"],
+  ["你从哪里来?","Nǐ cóng nǎlǐ lái?","De onde você é?","Where are you from?","¿De dónde eres?","Di dove sei?","Tu viens d'où ?","Nerelisin?","Where are you from?","מאיפה אתה?","Me'eifo ata?"],
+  ["我来自巴西。","Wǒ láizì Bāxī.","Sou do Brasil.","I'm from Brazil.","Soy de Brasil.","Vengo dal Brasile.","Je viens du Brésil.","Brezilyalıyım.","I'm from Brazil.","אני מברזיל.","Ani mi-brazil."],
+  ["很高兴认识你。","Hěn gāoxìng rènshi nǐ.","Prazer em conhecer você.","Nice to meet you.","Encantado de conocerte.","Piacere di conoscerti.","Ravi de te rencontrer.","Tanıştığımıza memnun oldum.","Nice to meet you.","נעים להכיר.","Na'im lehakir."],
+  ["我们分成两队吧。","Wǒmen fēnchéng liǎng duì ba.","Vamos dividir em dois times.","Let's split into two teams.","Vamos a hacer dos equipos.","Dividiamoci in due squadre.","Faisons deux équipes.","İki takıma ayrılalım.","Let's split into two teams.","בוא נתחלק לשתי קבוצות.","Bo netkhalek lishtei kvutsot."],
+  ["你在哪一队?","Nǐ zài nǎ yī duì?","Em qual time você está?","Which team are you on?","¿En qué equipo estás?","In che squadra sei?","Tu es dans quelle équipe ?","Hangi takımdasın?","Which team are you on?","באיזו קבוצה אתה?","Be'ezo kvutsa ata?"],
+  ["几个人一队?","Jǐ gè rén yī duì?","Quantos por time?","How many a side?","¿Cuántos por equipo?","Quanti per squadra?","Combien par équipe ?","Takımda kaç kişi var?","How many per side?","כמה שחקנים בכל קבוצה?","Kama sakhkanim be-khol kvutsa?"],
+  ["先进五球的赢。","Xiān jìn wǔ qiú de yíng.","Quem fizer cinco gols primeiro ganha.","First to five wins.","Gana el primero que marque cinco.","Vince chi arriva prima a cinque gol.","Le premier à cinq buts gagne.","İlk beş golü atan kazanır.","First to five wins.","מי שמגיע ראשון לחמישה שערים מנצח.","Mi shemagia rishon lekhamisha she'arim menatse'akh."],
+  ["再踢一场吧?","Zài tī yī chǎng ba?","Mais uma partida?","Fancy another game?","¿Echamos otro partido?","Facciamo un'altra partita?","On refait un match ?","Bir maç daha oynayalım mı?","Want to play another game?","עוד משחק?","Od misakhak?"],
+  ["今天踢得很开心。","Jīntiān tī de hěn kāixīn.","Me diverti muito hoje.","I really enjoyed that.","Hoy me lo he pasado genial jugando.","Mi sono divertito molto oggi.","Je me suis bien amusé aujourd'hui.","Bugün çok eğlendim.","That was a lot of fun.","נהניתי מאוד היום.","Nehenati me'od ha-yom."],
+  ["明天还踢吗?","Míngtiān hái tī ma?","Vai ter jogo amanhã?","Are you playing tomorrow?","¿Hay partido mañana?","Domani si gioca?","On joue demain ?","Yarın da oynuyor muyuz?","Are you playing tomorrow?","משחקים מחר?","Mesakhakim makhar?"],
+  ["下次见!","Xiàcì jiàn!","Até a próxima!","See you next time!","¡Hasta la próxima!","Alla prossima!","À la prochaine !","Bir sonrakine görüşürüz!","See you next time!","נתראה בפעם הבאה!","Nitra'e ba-pa'am ha-ba'a!"]
 ]},
 /* ---------------- FRASES — ampliação ---------------- */
 { id:"f11", titulo:"⑪ Tática avançada (o que o jogador diz)", itens:[
-  ["简单传球!","Jiǎndān chuánqiú!","Joga simples!","Keep it simple!","¡Juega fácil!","Gioca semplice!","Joue simple !","Basit oyna!"],
-  ["往边路传!","Wǎng biānlù chuán!","Abre pelo lado!","Play it wide!","¡Ábrela a la banda!","Aprila sull'esterno!","Ouvre sur l'aile !","Kanada oyna!"],
-  ["传给中后卫!","Chuán gěi zhōnghòuwèi!","Toca pro zagueiro!","Back to the centre-back!","¡Al central!","Al difensore centrale!","Au défenseur central !","Stopere ver!"],
-  ["不要急着出球。","Bú yào jí zhe chū qiú.","Sem pressa para passar.","Don't rush the pass.","No te precipites con el pase.","Non avere fretta di passarla.","Ne te précipite pas pour la passer.","Pası vermek için acele etme."],
-  ["看一下周围!","Kàn yīxià zhōuwéi!","Olha em volta!","Check your shoulder!","¡Mira a tu alrededor!","Guardati intorno!","Regarde autour de toi !","Etrafına bak!"],
-  ["保持距离!","Bǎochí jùlí!","Mantém a distância!","Keep your distance!","¡Mantén la distancia!","Mantieni la distanza!","Garde la distance !","Mesafeyi koru!"],
-  ["跑起来,别站着!","Pǎo qǐlái, bié zhàn zhe!","Se mexe, não fica parado!","Move, don't stand still!","¡Muévete, no te quedes parado!","Muoviti, non stare fermo!","Bouge, ne reste pas planté !","Hareket et, durma!"],
-  ["找空位!","Zhǎo kòngwèi!","Procura o espaço!","Find space!","¡Busca el espacio!","Trova lo spazio!","Trouve l'espace !","Boşluğu bul!"],
-  ["我来接应!","Wǒ lái jiēyìng!","Estou na opção!","I'm available!","¡Me ofrezco!","Mi offro!","Je me propose !","Ben seçenek oluyorum!"],
-  ["慢下来,控制节奏。","Màn xiàlái, kòngzhì jiézòu.","Diminui, controla o ritmo.","Slow it down, control the tempo.","Baja el ritmo, controla el juego.","Rallenta, controlla il ritmo.","Ralentis, contrôle le rythme.","Yavaşla, tempoyu kontrol et."],
-  ["加快节奏!","Jiākuài jiézòu!","Acelera o jogo!","Speed it up!","¡Acelera el juego!","Accelera il gioco!","Accélère le jeu !","Tempoyu yükselt!"],
-  ["抢回来!","Qiǎng huílái!","Recupera a bola!","Win it back!","¡Recupérala!","Riconquistala!","Récupère-la !","Geri kazan!"],
-  ["防守时全部回来!","Fángshǒu shí quánbù huílái!","Todo mundo volta para defender!","Everyone back to defend!","¡Todos atrás a defender!","Tutti indietro a difendere!","Tout le monde derrière !","Herkes savunmaya!"]
+  ["简单传球!","Jiǎndān chuánqiú!","Joga simples!","Keep it simple!","¡Juega fácil!","Gioca semplice!","Joue simple !","Basit oyna!","Keep it simple!","תשחק פשוט!","Tesakhek pashut!"],
+  ["往边路传!","Wǎng biānlù chuán!","Abre pelo lado!","Play it wide!","¡Ábrela a la banda!","Aprila sull'esterno!","Ouvre sur l'aile !","Kanada oyna!","Play it wide!","תפתח לאגף!","Tiftakh la-agaf!"],
+  ["传给中后卫!","Chuán gěi zhōnghòuwèi!","Toca pro zagueiro!","Back to the centre-back!","¡Al central!","Al difensore centrale!","Au défenseur central !","Stopere ver!","Back to the center back!","לבלם!","La-balam!"],
+  ["不要急着出球。","Bú yào jí zhe chū qiú.","Sem pressa para passar.","Don't rush the pass.","No te precipites con el pase.","Non avere fretta di passarla.","Ne te précipite pas pour la passer.","Pası vermek için acele etme.","Don't rush the pass.","אל תמהר למסור.","Al tmaher limsor."],
+  ["看一下周围!","Kàn yīxià zhōuwéi!","Olha em volta!","Check your shoulder!","¡Mira a tu alrededor!","Guardati intorno!","Regarde autour de toi !","Etrafına bak!","Check your shoulder!","תסתכל מסביב!","Tistakel misaviv!"],
+  ["保持距离!","Bǎochí jùlí!","Mantém a distância!","Keep your distance!","¡Mantén la distancia!","Mantieni la distanza!","Garde la distance !","Mesafeyi koru!","Keep your distance!","תשמור על מרחק!","Tishmor al merkhak!"],
+  ["跑起来,别站着!","Pǎo qǐlái, bié zhàn zhe!","Se mexe, não fica parado!","Move, don't stand still!","¡Muévete, no te quedes parado!","Muoviti, non stare fermo!","Bouge, ne reste pas planté !","Hareket et, durma!","Move, don't stand still!","תזוז, אל תעמוד!","Tazuz, al ta'amod!"],
+  ["找空位!","Zhǎo kòngwèi!","Procura o espaço!","Find space!","¡Busca el espacio!","Trova lo spazio!","Trouve l'espace !","Boşluğu bul!","Find space!","תחפש מקום!","Takhapes makom!"],
+  ["我来接应!","Wǒ lái jiēyìng!","Estou na opção!","I'm available!","¡Me ofrezco!","Mi offro!","Je me propose !","Ben seçenek oluyorum!","I'm open! / I'm available!","אני זמין!","Ani zamin!"],
+  ["慢下来,控制节奏。","Màn xiàlái, kòngzhì jiézòu.","Diminui, controla o ritmo.","Slow it down, control the tempo.","Baja el ritmo, controla el juego.","Rallenta, controlla il ritmo.","Ralentis, contrôle le rythme.","Yavaşla, tempoyu kontrol et.","Slow it down, control the tempo.","תאט, תשלוט בקצב.","Ta'et, tishlot ba-ketsev."],
+  ["加快节奏!","Jiākuài jiézòu!","Acelera o jogo!","Speed it up!","¡Acelera el juego!","Accelera il gioco!","Accélère le jeu !","Tempoyu yükselt!","Speed it up!","תאיץ את המשחק!","Ta'its et ha-misakhak!"],
+  ["抢回来!","Qiǎng huílái!","Recupera a bola!","Win it back!","¡Recupérala!","Riconquistala!","Récupère-la !","Geri kazan!","Win it back!","תחטוף אותו בחזרה!","Takhtof oto bekhazara!"],
+  ["防守时全部回来!","Fángshǒu shí quánbù huílái!","Todo mundo volta para defender!","Everyone back to defend!","¡Todos atrás a defender!","Tutti indietro a difendere!","Tout le monde derrière !","Herkes savunmaya!","Everyone back to defend!","כולם חוזרים להגנה!","Kulam khozrim la-haganah!"]
 ]},
 { id:"f12", titulo:"⑫ Lesões e jogo limpo", itens:[
-  ["请叫救护车!","Qǐng jiào jiùhùchē!","Chamem uma ambulância!","Call an ambulance!","¡Llamad a una ambulancia!","Chiamate un'ambulanza!","Appelez une ambulance !","Ambulans çağırın!"],
-  ["你没事吧?","Nǐ méishì ba?","Você está bem?","Are you OK?","¿Estás bien?","Tutto bene?","Ça va ?","İyi misin?"],
-  ["哪里疼?","Nǎlǐ téng?","Onde dói?","Where does it hurt?","¿Dónde te duele?","Dove ti fa male?","Où as-tu mal ?","Neren ağrıyor?"],
-  ["我的脚踝扭了。","Wǒ de jiǎohuái niǔ le.","Torci o tornozelo.","I've twisted my ankle.","Me he torcido el tobillo.","Mi sono storto la caviglia.","Je me suis tordu la cheville.","Ayak bileğimi burktum."],
-  ["我抽筋了。","Wǒ chōujīn le.","Estou com cãibra.","I've got cramp.","Me ha dado un calambre.","Mi è venuto un crampo.","J'ai une crampe.","Kramp girdi."],
-  ["我需要冰块。","Wǒ xūyào bīngkuài.","Preciso de gelo.","I need some ice.","Necesito hielo.","Mi serve del ghiaccio.","J'ai besoin de glace.","Buza ihtiyacım var."],
-  ["需要我扶你起来吗?","Xūyào wǒ fú nǐ qǐlái ma?","Quer ajuda para levantar?","Need a hand up?","¿Te ayudo a levantarte?","Vuoi una mano per alzarti?","Je t'aide à te relever ?","Kalkmana yardım edeyim mi?"],
-  ["要不要我送你去医院?","Yào bu yào wǒ sòng nǐ qù yīyuàn?","Quer que eu te leve ao hospital?","Shall I take you to the hospital?","¿Quieres que te lleve al hospital?","Vuoi che ti porti all'ospedale?","Tu veux que je t'emmène à l'hôpital ?","Seni hastaneye götüreyim mi?"],
-  ["慢一点,别伤到人!","Màn yīdiǎn, bié shāng dào rén!","Calma, não machuca ninguém!","Easy, don't hurt anyone!","¡Con calma, que no se lesione nadie!","Piano, non fare male a nessuno!","Doucement, ne blesse personne !","Yavaş ol, kimseyi sakatlama!"],
-  ["请不要铲球。","Qǐng bú yào chǎnqiú.","Sem carrinho, por favor.","No sliding tackles, please.","Sin entradas por abajo, por favor.","Niente scivolate, per favore.","Pas de tacles glissés, s'il vous plaît.","Kayarak müdahale yok, lütfen."],
-  ["不是故意的。","Bú shì gùyì de.","Foi sem querer.","It wasn't on purpose.","Fue sin querer.","Non l'ho fatto apposta.","C'était involontaire.","Kasten yapmadım."],
-  ["冷静一点。","Lěngjìng yīdiǎn.","Calma.","Calm down.","Cálmate.","Calmati.","Calme-toi.","Sakin ol."],
-  ["别吵了,继续踢吧。","Bié chǎo le, jìxù tī ba.","Chega de discutir, vamos jogar.","Let's stop arguing and play on.","Dejemos de discutir y sigamos.","Basta discutere, continuiamo a giocare.","Arrêtons de discuter, on continue.","Tartışmayı bırakalım, oynamaya devam edelim."],
-  ["握个手吧。","Wò ge shǒu ba.","Vamos apertar as mãos.","Let's shake hands.","Démonos la mano.","Diamoci la mano.","Serrons-nous la main.","Tokalaşalım."]
+  ["请叫救护车!","Qǐng jiào jiùhùchē!","Chamem uma ambulância!","Call an ambulance!","¡Llamad a una ambulancia!","Chiamate un'ambulanza!","Appelez une ambulance !","Ambulans çağırın!","Call 911! / Call an ambulance!","תזמינו אמבולנס!","Tazminu ambulans!"],
+  ["你没事吧?","Nǐ méishì ba?","Você está bem?","Are you OK?","¿Estás bien?","Tutto bene?","Ça va ?","İyi misin?","Are you okay?","אתה בסדר?","Ata be-seder?"],
+  ["哪里疼?","Nǎlǐ téng?","Onde dói?","Where does it hurt?","¿Dónde te duele?","Dove ti fa male?","Où as-tu mal ?","Neren ağrıyor?","Where does it hurt?","איפה כואב?","Eifo ko'ev?"],
+  ["我的脚踝扭了。","Wǒ de jiǎohuái niǔ le.","Torci o tornozelo.","I've twisted my ankle.","Me he torcido el tobillo.","Mi sono storto la caviglia.","Je me suis tordu la cheville.","Ayak bileğimi burktum.","I twisted my ankle.","נקעתי את הקרסול.","Nakati et ha-karsol."],
+  ["我抽筋了。","Wǒ chōujīn le.","Estou com cãibra.","I've got cramp.","Me ha dado un calambre.","Mi è venuto un crampo.","J'ai une crampe.","Kramp girdi.","I have a cramp.","יש לי התכווצות.","Yesh li hitkavtsut."],
+  ["我需要冰块。","Wǒ xūyào bīngkuài.","Preciso de gelo.","I need some ice.","Necesito hielo.","Mi serve del ghiaccio.","J'ai besoin de glace.","Buza ihtiyacım var.","I need some ice.","אני צריך קרח.","Ani tsarikh kerakh."],
+  ["需要我扶你起来吗?","Xūyào wǒ fú nǐ qǐlái ma?","Quer ajuda para levantar?","Need a hand up?","¿Te ayudo a levantarte?","Vuoi una mano per alzarti?","Je t'aide à te relever ?","Kalkmana yardım edeyim mi?","Need a hand up?","רוצה עזרה לקום?","Rotse ezra lakum?"],
+  ["要不要我送你去医院?","Yào bu yào wǒ sòng nǐ qù yīyuàn?","Quer que eu te leve ao hospital?","Shall I take you to the hospital?","¿Quieres que te lleve al hospital?","Vuoi che ti porti all'ospedale?","Tu veux que je t'emmène à l'hôpital ?","Seni hastaneye götüreyim mi?","Want me to take you to the hospital?","רוצה שאקח אותך לבית חולים?","Rotse she'ekakh otkha le-veit kholim?"],
+  ["慢一点,别伤到人!","Màn yīdiǎn, bié shāng dào rén!","Calma, não machuca ninguém!","Easy, don't hurt anyone!","¡Con calma, que no se lesione nadie!","Piano, non fare male a nessuno!","Doucement, ne blesse personne !","Yavaş ol, kimseyi sakatlama!","Easy, don't hurt anyone!","לאט, אל תפצע אף אחד!","Le'at, al tiftsa af ekhad!"],
+  ["请不要铲球。","Qǐng bú yào chǎnqiú.","Sem carrinho, por favor.","No sliding tackles, please.","Sin entradas por abajo, por favor.","Niente scivolate, per favore.","Pas de tacles glissés, s'il vous plaît.","Kayarak müdahale yok, lütfen.","No slide tackles, please.","בלי תיקולים מהקרקע, בבקשה.","Bli tikulim me-ha-karka, bevakasha."],
+  ["不是故意的。","Bú shì gùyì de.","Foi sem querer.","It wasn't on purpose.","Fue sin querer.","Non l'ho fatto apposta.","C'était involontaire.","Kasten yapmadım.","It wasn't on purpose.","לא התכוונתי.","Lo hitkavanti."],
+  ["冷静一点。","Lěngjìng yīdiǎn.","Calma.","Calm down.","Cálmate.","Calmati.","Calme-toi.","Sakin ol.","Calm down.","תירגע.","Tirga."],
+  ["别吵了,继续踢吧。","Bié chǎo le, jìxù tī ba.","Chega de discutir, vamos jogar.","Let's stop arguing and play on.","Dejemos de discutir y sigamos.","Basta discutere, continuiamo a giocare.","Arrêtons de discuter, on continue.","Tartışmayı bırakalım, oynamaya devam edelim.","Let's stop arguing and play on.","מספיק להתווכח, בואו נמשיך לשחק.","Maspik lehitvake'akh, bo'u nimshikh lesakhek."],
+  ["握个手吧。","Wò ge shǒu ba.","Vamos apertar as mãos.","Let's shake hands.","Démonos la mano.","Diamoci la mano.","Serrons-nous la main.","Tokalaşalım.","Let's shake hands.","בוא ניתן ידיים.","Bo nitan yadayim."]
 ]},
 { id:"f13", titulo:"⑬ Bola parada — extras", itens:[
-  ["短角球!","Duǎn jiǎoqiú!","Escanteio curto!","Short corner!","¡Córner en corto!","Corner corto!","Corner court !","Kısa korner!"],
-  ["直接射门!","Zhíjiē shèmén!","Bate direto no gol!","Shoot direct!","¡Directo a puerta!","Tira direttamente!","Tire directement !","Direkt vur!"],
-  ["人墙站好!","Rénqiáng zhàn hǎo!","Barreira, posiciona!","Set the wall!","¡Colocad la barrera!","Sistemate la barriera!","Placez le mur !","Duvarı kurun!"],
-  ["往后退,十米!","Wǎng hòu tuì, shí mǐ!","Recuem dez metros!","Back off, ten yards!","¡Retroceded diez metros!","Indietro di dieci metri!","Reculez de dix mètres !","On metre geri çekilin!"],
-  ["我传球,你射门。","Wǒ chuánqiú, nǐ shèmén.","Eu toco, você chuta.","I'll pass, you shoot.","Yo toco y tú tiras.","Io la passo, tu tiri.","Je la passe, tu tires.","Ben pas veririm, sen vur."],
-  ["谁去顶头球?","Shéi qù dǐng tóuqiú?","Quem sobe para cabecear?","Who's going up for the header?","¿Quién remata de cabeza?","Chi va a saltare per il colpo di testa?","Qui monte pour la tête ?","Kafa vuruşuna kim çıkıyor?"],
-  ["球过线了!","Qiú guò xiàn le!","A bola entrou!","It's over the line!","¡Ha entrado!","È entrata!","Elle a franchi la ligne !","Top çizgiyi geçti!"],
-  ["越位陷阱!","Yuèwèi xiànjǐng!","Armadilha de impedimento!","Offside trap!","¡Trampa del fuera de juego!","Trappola del fuorigioco!","Piège du hors-jeu !","Ofsayt tuzağı!"]
+  ["短角球!","Duǎn jiǎoqiú!","Escanteio curto!","Short corner!","¡Córner en corto!","Corner corto!","Corner court !","Kısa korner!","Short corner!","קרן קצרה!","Keren ktsara!"],
+  ["直接射门!","Zhíjiē shèmén!","Bate direto no gol!","Shoot direct!","¡Directo a puerta!","Tira direttamente!","Tire directement !","Direkt vur!","Take it direct!","תבעט ישר!","Tiv'at yashar!"],
+  ["人墙站好!","Rénqiáng zhàn hǎo!","Barreira, posiciona!","Set the wall!","¡Colocad la barrera!","Sistemate la barriera!","Placez le mur !","Duvarı kurun!","Set the wall!","תקימו חומה!","Takimu khoma!"],
+  ["往后退,十米!","Wǎng hòu tuì, shí mǐ!","Recuem dez metros!","Back off, ten yards!","¡Retroceded diez metros!","Indietro di dieci metri!","Reculez de dix mètres !","On metre geri çekilin!","Back ten yards!","אחורה, עשרה מטרים!","Akhora, asara metrim!"],
+  ["我传球,你射门。","Wǒ chuánqiú, nǐ shèmén.","Eu toco, você chuta.","I'll pass, you shoot.","Yo toco y tú tiras.","Io la passo, tu tiri.","Je la passe, tu tires.","Ben pas veririm, sen vur.","I'll pass, you shoot.","אני מוסר, אתה בועט.","Ani moser, ata bo'et."],
+  ["谁去顶头球?","Shéi qù dǐng tóuqiú?","Quem sobe para cabecear?","Who's going up for the header?","¿Quién remata de cabeza?","Chi va a saltare per il colpo di testa?","Qui monte pour la tête ?","Kafa vuruşuna kim çıkıyor?","Who's going up for the header?","מי קופץ לנגיחה?","Mi kofets la-negikha?"],
+  ["球过线了!","Qiú guò xiàn le!","A bola entrou!","It's over the line!","¡Ha entrado!","È entrata!","Elle a franchi la ligne !","Top çizgiyi geçti!","It's over the line!","הכדור עבר את הקו!","Ha-kadur avar et ha-kav!"],
+  ["越位陷阱!","Yuèwèi xiànjǐng!","Armadilha de impedimento!","Offside trap!","¡Trampa del fuera de juego!","Trappola del fuorigioco!","Piège du hors-jeu !","Ofsayt tuzağı!","Offside trap!","מלכודת נבדל!","Malkodet nivdal!"]
 ]},
 { id:"f14", titulo:"⑭ Placar e tempo de jogo", itens:[
-  ["现在几比几?","Xiànzài jǐ bǐ jǐ?","Quanto está o jogo?","What's the score?","¿Cómo va el partido?","Com'è il punteggio?","C'est combien à combien ?","Skor kaç?"],
-  ["还剩几分钟?","Hái shèng jǐ fēnzhōng?","Quantos minutos faltam?","How long is left?","¿Cuánto queda?","Quanto manca?","Combien de temps reste-t-il ?","Ne kadar süre kaldı?"],
-  ["还有五分钟!","Hái yǒu wǔ fēnzhōng!","Faltam cinco minutos!","Five minutes left!","¡Quedan cinco minutos!","Mancano cinque minuti!","Plus que cinq minutes !","Beş dakika kaldı!"],
-  ["下一个进球的赢!","Xià yī gè jìnqiú de yíng!","O próximo gol ganha!","Next goal wins!","¡Gana el próximo gol!","Il prossimo gol vince!","Le prochain but gagne !","Sonraki golü atan kazanır!"],
-  ["一比零,我们领先。","Yī bǐ líng, wǒmen lǐngxiān.","Um a zero, estamos na frente.","One-nil, we're ahead.","Uno a cero, vamos ganando.","Uno a zero, siamo avanti.","Un à zéro, on mène.","Bir sıfır, öndeyiz."],
-  ["打平了!","Dǎ píng le!","Empatamos!","It's level!","¡Hemos empatado!","Abbiamo pareggiato!","On a égalisé !","Beraberliği yakaladık!"],
-  ["我们落后一个球。","Wǒmen luòhòu yī gè qiú.","Estamos perdendo por um gol.","We're one goal down.","Perdemos por un gol.","Siamo sotto di un gol.","On est menés d'un but.","Bir gol gerideyiz."],
-  ["时间到了。","Shíjiān dào le.","O tempo acabou.","Time's up.","Se acabó el tiempo.","Il tempo è scaduto.","Le temps est écoulé.","Süre doldu."]
+  ["现在几比几?","Xiànzài jǐ bǐ jǐ?","Quanto está o jogo?","What's the score?","¿Cómo va el partido?","Com'è il punteggio?","C'est combien à combien ?","Skor kaç?","What's the score?","מה התוצאה?","Ma ha-totsa'a?"],
+  ["还剩几分钟?","Hái shèng jǐ fēnzhōng?","Quantos minutos faltam?","How long is left?","¿Cuánto queda?","Quanto manca?","Combien de temps reste-t-il ?","Ne kadar süre kaldı?","How much time is left?","כמה זמן נשאר?","Kama zman nish'ar?"],
+  ["还有五分钟!","Hái yǒu wǔ fēnzhōng!","Faltam cinco minutos!","Five minutes left!","¡Quedan cinco minutos!","Mancano cinque minuti!","Plus que cinq minutes !","Beş dakika kaldı!","Five minutes left!","נשארו חמש דקות!","Nish'aru khamesh dakot!"],
+  ["下一个进球的赢!","Xià yī gè jìnqiú de yíng!","O próximo gol ganha!","Next goal wins!","¡Gana el próximo gol!","Il prossimo gol vince!","Le prochain but gagne !","Sonraki golü atan kazanır!","Next goal wins!","הגול הבא מנצח!","Ha-gol ha-ba menatse'akh!"],
+  ["一比零,我们领先。","Yī bǐ líng, wǒmen lǐngxiān.","Um a zero, estamos na frente.","One-nil, we're ahead.","Uno a cero, vamos ganando.","Uno a zero, siamo avanti.","Un à zéro, on mène.","Bir sıfır, öndeyiz.","One-nothing, we're ahead.","אחד אפס, אנחנו מובילים.","Ekhad efes, anakhnu movilim."],
+  ["打平了!","Dǎ píng le!","Empatamos!","It's level!","¡Hemos empatado!","Abbiamo pareggiato!","On a égalisé !","Beraberliği yakaladık!","It's tied!","השוונו!","Hishvinu!"],
+  ["我们落后一个球。","Wǒmen luòhòu yī gè qiú.","Estamos perdendo por um gol.","We're one goal down.","Perdemos por un gol.","Siamo sotto di un gol.","On est menés d'un but.","Bir gol gerideyiz.","We're one goal down.","אנחנו מפגרים בשער.","Anakhnu mefagrim be-sha'ar."],
+  ["时间到了。","Shíjiān dào le.","O tempo acabou.","Time's up.","Se acabó el tiempo.","Il tempo è scaduto.","Le temps est écoulé.","Süre doldu.","Time's up.","נגמר הזמן.","Nigmar ha-zman."]
 ]},
 { id:"f15", titulo:"⑮ Regras da casa (jogo sem árbitro)", itens:[
-  ["没有裁判,我们自己判。","Méiyǒu cáipàn, wǒmen zìjǐ pàn.","Sem árbitro, a gente decide.","No referee, we call our own fouls.","Sin árbitro, lo decidimos entre nosotros.","Niente arbitro, decidiamo noi.","Pas d'arbitre, on arbitre nous-mêmes.","Hakem yok, kendimiz karar veririz."],
-  ["这个球算吗?","Zhège qiú suàn ma?","Esse gol vale?","Does that goal count?","¿Vale ese gol?","Quel gol vale?","Ce but est valable ?","Bu gol geçerli mi?"],
-  ["有越位吗?","Yǒu yuèwèi ma?","Tem impedimento?","Is there offside?","¿Hay fuera de juego?","C'è il fuorigioco?","Il y a le hors-jeu ?","Ofsayt var mı?"],
-  ["允许铲球吗?","Yǔnxǔ chǎnqiú ma?","Pode fazer carrinho?","Are slide tackles allowed?","¿Se permiten las entradas por abajo?","Sono permesse le scivolate?","Les tacles glissés sont autorisés ?","Kayarak müdahale serbest mi?"],
-  ["谁守门?","Shéi shǒumén?","Quem fica no gol?","Who's in goal?","¿Quién se pone de portero?","Chi va in porta?","Qui va dans les buts ?","Kalede kim var?"],
-  ["轮流守门。","Lúnliú shǒumén.","Vamos revezar no gol.","Let's rotate in goal.","Nos turnamos en la portería.","Facciamo a turno in porta.","On tourne dans les buts.","Sırayla kaleye geçelim."],
-  ["几个球算赢?","Jǐ gè qiú suàn yíng?","Quantos gols para ganhar?","How many goals to win?","¿A cuántos goles se gana?","A quanti gol si vince?","On joue en combien de buts ?","Kaç golde bitiyor?"],
-  ["赢的一队留下。","Yíng de yī duì liúxià.","Quem ganha fica.","Winners stay on.","Los que ganan se quedan.","Chi vince resta in campo.","Les gagnants restent.","Kazanan takım sahada kalır."],
-  ["界外球用脚踢还是用手扔?","Jièwàiqiú yòng jiǎo tī háishi yòng shǒu rēng?","O lateral é com o pé ou com a mão?","Throw-in or kick-in?","¿Saque de banda con la mano o con el pie?","Rimessa con le mani o con i piedi?","Touche à la main ou au pied ?","Taç atışı elle mi ayakla mı?"],
-  ["谁先发球?","Shéi xiān fāqiú?","Quem começa com a bola?","Who kicks off?","¿Quién saca?","Chi batte il calcio d'inizio?","Qui engage ?","Başlama vuruşunu kim yapıyor?"],
-  ["抛硬币决定。","Pāo yìngbì juédìng.","Cara ou coroa para decidir.","Toss a coin.","A cara o cruz.","Testa o croce.","À pile ou face.","Yazı tura atalım."],
-  ["重来一次。","Chónglái yī cì.","Vamos repetir a jogada.","Let's replay it.","Repitámoslo.","Rigiochiamola.","On rejoue l'action.","Tekrar oynayalım."]
+  ["没有裁判,我们自己判。","Méiyǒu cáipàn, wǒmen zìjǐ pàn.","Sem árbitro, a gente decide.","No referee, we call our own fouls.","Sin árbitro, lo decidimos entre nosotros.","Niente arbitro, decidiamo noi.","Pas d'arbitre, on arbitre nous-mêmes.","Hakem yok, kendimiz karar veririz.","No referee, we call our own fouls.","אין שופט, אנחנו שופטים בעצמנו.","Ein shofet, anakhnu shoftim be-atsmenu."],
+  ["这个球算吗?","Zhège qiú suàn ma?","Esse gol vale?","Does that goal count?","¿Vale ese gol?","Quel gol vale?","Ce but est valable ?","Bu gol geçerli mi?","Does that goal count?","הגול הזה תקף?","Ha-gol ha-ze tokef?"],
+  ["有越位吗?","Yǒu yuèwèi ma?","Tem impedimento?","Is there offside?","¿Hay fuera de juego?","C'è il fuorigioco?","Il y a le hors-jeu ?","Ofsayt var mı?","Is there offside?","יש נבדל?","Yesh nivdal?"],
+  ["允许铲球吗?","Yǔnxǔ chǎnqiú ma?","Pode fazer carrinho?","Are slide tackles allowed?","¿Se permiten las entradas por abajo?","Sono permesse le scivolate?","Les tacles glissés sont autorisés ?","Kayarak müdahale serbest mi?","Are slide tackles allowed?","מותר תיקול מהקרקע?","Mutar tikul me-ha-karka?"],
+  ["谁守门?","Shéi shǒumén?","Quem fica no gol?","Who's in goal?","¿Quién se pone de portero?","Chi va in porta?","Qui va dans les buts ?","Kalede kim var?","Who's in goal?","מי בשער?","Mi ba-sha'ar?"],
+  ["轮流守门。","Lúnliú shǒumén.","Vamos revezar no gol.","Let's rotate in goal.","Nos turnamos en la portería.","Facciamo a turno in porta.","On tourne dans les buts.","Sırayla kaleye geçelim.","Let's rotate in goal.","בואו נתחלף בשער.","Bo'u nitkhalef ba-sha'ar."],
+  ["几个球算赢?","Jǐ gè qiú suàn yíng?","Quantos gols para ganhar?","How many goals to win?","¿A cuántos goles se gana?","A quanti gol si vince?","On joue en combien de buts ?","Kaç golde bitiyor?","How many goals to win?","עד כמה גולים משחקים?","Ad kama golim mesakhakim?"],
+  ["赢的一队留下。","Yíng de yī duì liúxià.","Quem ganha fica.","Winners stay on.","Los que ganan se quedan.","Chi vince resta in campo.","Les gagnants restent.","Kazanan takım sahada kalır.","Winners stay.","המנצחים נשארים.","Ha-menatskhim nish'arim."],
+  ["界外球用脚踢还是用手扔?","Jièwàiqiú yòng jiǎo tī háishi yòng shǒu rēng?","O lateral é com o pé ou com a mão?","Throw-in or kick-in?","¿Saque de banda con la mano o con el pie?","Rimessa con le mani o con i piedi?","Touche à la main ou au pied ?","Taç atışı elle mi ayakla mı?","Throw-in or kick-in?","זריקה ביד או בעיטה ברגל?","Zrika be-yad o be'ita be-regel?"],
+  ["谁先发球?","Shéi xiān fāqiú?","Quem começa com a bola?","Who kicks off?","¿Quién saca?","Chi batte il calcio d'inizio?","Qui engage ?","Başlama vuruşunu kim yapıyor?","Who gets the kickoff?","מי מתחיל?","Mi matkhil?"],
+  ["抛硬币决定。","Pāo yìngbì juédìng.","Cara ou coroa para decidir.","Toss a coin.","A cara o cruz.","Testa o croce.","À pile ou face.","Yazı tura atalım.","Flip a coin.","נטיל מטבע.","Natil matbe'a."],
+  ["重来一次。","Chónglái yī cì.","Vamos repetir a jogada.","Let's replay it.","Repitámoslo.","Rigiochiamola.","On rejoue l'action.","Tekrar oynayalım.","Let's replay it. / Do-over.","בוא נחזור על המהלך.","Bo nakhzor al ha-mahalakh."]
 ]},
 { id:"f16", titulo:"⑯ Combinando dia, hora e lugar", itens:[
-  ["在哪里踢?","Zài nǎlǐ tī?","Onde vamos jogar?","Where are we playing?","¿Dónde jugamos?","Dove giochiamo?","On joue où ?","Nerede oynuyoruz?"],
-  ["几点开始?","Jǐ diǎn kāishǐ?","A que horas começa?","What time does it start?","¿A qué hora empieza?","A che ora comincia?","À quelle heure ça commence ?","Saat kaçta başlıyor?"],
-  ["谁带球?","Shéi dài qiú?","Quem traz a bola?","Who's bringing the ball?","¿Quién trae el balón?","Chi porta il pallone?","Qui apporte le ballon ?","Topu kim getiriyor?"],
-  ["还缺一个人。","Hái quē yī gè rén.","Falta mais um jogador.","We need one more player.","Falta un jugador.","Manca un giocatore.","Il manque un joueur.","Bir oyuncu eksik."],
-  ["可以带朋友来吗?","Kěyǐ dài péngyou lái ma?","Posso levar um amigo?","Can I bring a friend?","¿Puedo traer a un amigo?","Posso portare un amico?","Je peux amener un ami ?","Bir arkadaşımı getirebilir miyim?"],
-  ["场地多少钱?","Chǎngdì duōshao qián?","Quanto custa o campo?","How much is the pitch?","¿Cuánto cuesta el campo?","Quanto costa il campo?","Combien coûte le terrain ?","Saha ne kadar?"],
-  ["我们分摊费用。","Wǒmen fēntān fèiyong.","Vamos dividir o custo.","We'll split the cost.","Dividimos el gasto.","Dividiamo la spesa.","On partage les frais.","Masrafı paylaşırız."],
-  ["我晚到十分钟。","Wǒ wǎn dào shí fēnzhōng.","Vou chegar dez minutos atrasado.","I'll be ten minutes late.","Llego diez minutos tarde.","Arrivo con dieci minuti di ritardo.","J'arrive avec dix minutes de retard.","On dakika geç kalacağım."],
-  ["我来不了。","Wǒ lái bu liǎo.","Não vou conseguir ir.","I can't make it.","No puedo ir.","Non riesco a venire.","Je ne peux pas venir.","Gelemeyeceğim."],
-  ["下雨了,还踢吗?","Xià yǔ le, hái tī ma?","Está chovendo, vamos jogar mesmo assim?","It's raining, are we still playing?","Está lloviendo, ¿seguimos jugando?","Piove, giochiamo lo stesso?","Il pleut, on joue quand même ?","Yağmur yağıyor, yine de oynuyor muyuz?"],
-  ["球场开门了吗?","Qiúchǎng kāimén le ma?","O campo já está aberto?","Is the pitch open yet?","¿Ya está abierto el campo?","Il campo è già aperto?","Le terrain est déjà ouvert ?","Saha açık mı?"],
-  ["更衣室在哪里?","Gēngyīshì zài nǎlǐ?","Onde fica o vestiário?","Where's the changing room?","¿Dónde están los vestuarios?","Dov'è lo spogliatoio?","Où sont les vestiaires ?","Soyunma odası nerede?"],
-  ["我们拍个照吧。","Wǒmen pāi ge zhào ba.","Vamos tirar uma foto.","Let's take a photo.","Hagamos una foto.","Facciamo una foto.","Prenons une photo.","Fotoğraf çekelim."],
-  ["我们建个微信群吧。","Wǒmen jiàn ge Wēixìn qún ba.","Vamos criar um grupo no WeChat.","Let's make a WeChat group.","Hagamos un grupo de WeChat.","Facciamo un gruppo WeChat.","Faisons un groupe WeChat.","Bir WeChat grubu kuralım."]
+  ["在哪里踢?","Zài nǎlǐ tī?","Onde vamos jogar?","Where are we playing?","¿Dónde jugamos?","Dove giochiamo?","On joue où ?","Nerede oynuyoruz?","Where are we playing?","איפה משחקים?","Eifo mesakhakim?"],
+  ["几点开始?","Jǐ diǎn kāishǐ?","A que horas começa?","What time does it start?","¿A qué hora empieza?","A che ora comincia?","À quelle heure ça commence ?","Saat kaçta başlıyor?","What time does it start?","באיזו שעה מתחילים?","Be'ezo sha'a matkhilim?"],
+  ["谁带球?","Shéi dài qiú?","Quem traz a bola?","Who's bringing the ball?","¿Quién trae el balón?","Chi porta il pallone?","Qui apporte le ballon ?","Topu kim getiriyor?","Who's bringing the ball?","מי מביא כדור?","Mi mevi kadur?"],
+  ["还缺一个人。","Hái quē yī gè rén.","Falta mais um jogador.","We need one more player.","Falta un jugador.","Manca un giocatore.","Il manque un joueur.","Bir oyuncu eksik.","We need one more player.","חסר עוד שחקן.","Khaser od sakhkan."],
+  ["可以带朋友来吗?","Kěyǐ dài péngyou lái ma?","Posso levar um amigo?","Can I bring a friend?","¿Puedo traer a un amigo?","Posso portare un amico?","Je peux amener un ami ?","Bir arkadaşımı getirebilir miyim?","Can I bring a friend?","אפשר להביא חבר?","Efshar lehavi khaver?"],
+  ["场地多少钱?","Chǎngdì duōshao qián?","Quanto custa o campo?","How much is the pitch?","¿Cuánto cuesta el campo?","Quanto costa il campo?","Combien coûte le terrain ?","Saha ne kadar?","How much is the field?","כמה עולה המגרש?","Kama oleh ha-migrash?"],
+  ["我们分摊费用。","Wǒmen fēntān fèiyong.","Vamos dividir o custo.","We'll split the cost.","Dividimos el gasto.","Dividiamo la spesa.","On partage les frais.","Masrafı paylaşırız.","We'll split the cost.","נתחלק בעלות.","Netkhalek be-alut."],
+  ["我晚到十分钟。","Wǒ wǎn dào shí fēnzhōng.","Vou chegar dez minutos atrasado.","I'll be ten minutes late.","Llego diez minutos tarde.","Arrivo con dieci minuti di ritardo.","J'arrive avec dix minutes de retard.","On dakika geç kalacağım.","I'll be ten minutes late.","אאחר בעשר דקות.","A'akher be-eser dakot."],
+  ["我来不了。","Wǒ lái bu liǎo.","Não vou conseguir ir.","I can't make it.","No puedo ir.","Non riesco a venire.","Je ne peux pas venir.","Gelemeyeceğim.","I can't make it.","לא אוכל להגיע.","Lo ukhal lehagi'a."],
+  ["下雨了,还踢吗?","Xià yǔ le, hái tī ma?","Está chovendo, vamos jogar mesmo assim?","It's raining, are we still playing?","Está lloviendo, ¿seguimos jugando?","Piove, giochiamo lo stesso?","Il pleut, on joue quand même ?","Yağmur yağıyor, yine de oynuyor muyuz?","It's raining, are we still playing?","יורד גשם, עדיין משחקים?","Yored geshem, adayin mesakhakim?"],
+  ["球场开门了吗?","Qiúchǎng kāimén le ma?","O campo já está aberto?","Is the pitch open yet?","¿Ya está abierto el campo?","Il campo è già aperto?","Le terrain est déjà ouvert ?","Saha açık mı?","Is the field open yet?","המגרש כבר פתוח?","Ha-migrash kvar patu'akh?"],
+  ["更衣室在哪里?","Gēngyīshì zài nǎlǐ?","Onde fica o vestiário?","Where's the changing room?","¿Dónde están los vestuarios?","Dov'è lo spogliatoio?","Où sont les vestiaires ?","Soyunma odası nerede?","Where's the locker room?","איפה חדר ההלבשה?","Eifo kheder ha-halbasha?"],
+  ["我们拍个照吧。","Wǒmen pāi ge zhào ba.","Vamos tirar uma foto.","Let's take a photo.","Hagamos una foto.","Facciamo una foto.","Prenons une photo.","Fotoğraf çekelim.","Let's take a picture.","בואו נצטלם.","Bo'u nitstalem."],
+  ["我们建个微信群吧。","Wǒmen jiàn ge Wēixìn qún ba.","Vamos criar um grupo no WeChat.","Let's make a WeChat group.","Hagamos un grupo de WeChat.","Facciamo un gruppo WeChat.","Faisons un groupe WeChat.","Bir WeChat grubu kuralım.","Let's make a WeChat group.","בואו נפתח קבוצה בוויצ'אט.","Bo'u niftakh kvutsa be-WeChat."]
 ]},
 { id:"f17", titulo:"⑰ Treino e aquecimento", itens:[
-  ["我们先热身吧。","Wǒmen xiān rèshēn ba.","Vamos aquecer primeiro.","Let's warm up first.","Vamos a calentar primero.","Prima riscaldiamoci.","Commençons par nous échauffer.","Önce ısınalım."],
-  ["慢跑两圈。","Màn pǎo liǎng quān.","Duas voltas de trote leve.","Jog two laps.","Dos vueltas trotando.","Due giri di corsa leggera.","Deux tours en petites foulées.","İki tur hafif koşun."],
-  ["拉伸一下。","Lāshēn yīxià.","Vamos alongar.","Stretch.","Estirad.","Fate stretching.","Étirez-vous.","Esneme hareketleri yapın."],
-  ["两人一组传球。","Liǎng rén yī zǔ chuánqiú.","Passe em duplas.","Pass in pairs.","Pasad por parejas.","Passaggi a coppie.","Passes par deux.","İkişerli pas yapın."],
-  ["排成一列。","Pái chéng yī liè.","Fiquem em fila.","Line up.","Poneos en fila.","Mettetevi in fila.","Mettez-vous en file.","Sıraya girin."],
-  ["分组练习。","Fēnzǔ liànxí.","Dividam-se em grupos.","Split into groups.","Dividíos en grupos.","Dividetevi in gruppi.","Répartissez-vous en groupes.","Gruplara ayrılın."],
-  ["穿上背心。","Chuān shàng bèixīn.","Vistam os coletes.","Put the bibs on.","Ponéos los petos.","Mettete le pettorine.","Enfilez les chasubles.","Yelekleri giyin."],
-  ["再来一次。","Zài lái yī cì.","Mais uma vez.","One more time.","Una vez más.","Ancora una volta.","Encore une fois.","Bir kez daha."],
-  ["做得很好,继续!","Zuò de hěn hǎo, jìxù!","Muito bem, continuem!","Good, keep going!","¡Muy bien, seguid!","Bravi, continuate!","Très bien, continuez !","Çok iyi, devam edin!"],
-  ["休息一分钟。","Xiūxi yī fēnzhōng.","Descansem um minuto.","One minute rest.","Un minuto de descanso.","Un minuto di pausa.","Une minute de pause.","Bir dakika dinlenin."],
-  ["喝点水。","Hē diǎn shuǐ.","Bebam água.","Have some water.","Bebed agua.","Bevete dell'acqua.","Buvez de l'eau.","Su için."],
-  ["小场比赛。","Xiǎochǎng bǐsài.","Jogo reduzido.","Small-sided game.","Partido reducido.","Partitella a ranghi ridotti.","Jeu réduit.","Küçük alan maçı."],
-  ["今天练什么?","Jīntiān liàn shénme?","O que vamos treinar hoje?","What are we working on today?","¿Qué entrenamos hoy?","Cosa alleniamo oggi?","On travaille quoi aujourd'hui ?","Bugün neyi çalışıyoruz?"],
-  ["可以示范一下吗?","Kěyǐ shìfàn yīxià ma?","Pode mostrar como se faz?","Can you show me how?","¿Me lo enseñas?","Puoi farmelo vedere?","Tu peux me montrer ?","Bana gösterir misin?"]
+  ["我们先热身吧。","Wǒmen xiān rèshēn ba.","Vamos aquecer primeiro.","Let's warm up first.","Vamos a calentar primero.","Prima riscaldiamoci.","Commençons par nous échauffer.","Önce ısınalım.","Let's warm up first.","בואו נתחמם קודם.","Bo'u nitkhamem kodem."],
+  ["慢跑两圈。","Màn pǎo liǎng quān.","Duas voltas de trote leve.","Jog two laps.","Dos vueltas trotando.","Due giri di corsa leggera.","Deux tours en petites foulées.","İki tur hafif koşun.","Jog two laps.","שני סיבובים בריצה קלה.","Shnei sivuvim be-ritsa kala."],
+  ["拉伸一下。","Lāshēn yīxià.","Vamos alongar.","Stretch.","Estirad.","Fate stretching.","Étirez-vous.","Esneme hareketleri yapın.","Stretch.","תמתחו.","Timtekhu."],
+  ["两人一组传球。","Liǎng rén yī zǔ chuánqiú.","Passe em duplas.","Pass in pairs.","Pasad por parejas.","Passaggi a coppie.","Passes par deux.","İkişerli pas yapın.","Pass in pairs.","מסירות בזוגות.","Mesirot be-zugot."],
+  ["排成一列。","Pái chéng yī liè.","Fiquem em fila.","Line up.","Poneos en fila.","Mettetevi in fila.","Mettez-vous en file.","Sıraya girin.","Line up.","תעמדו בשורה.","Ta'amdu be-shura."],
+  ["分组练习。","Fēnzǔ liànxí.","Dividam-se em grupos.","Split into groups.","Dividíos en grupos.","Dividetevi in gruppi.","Répartissez-vous en groupes.","Gruplara ayrılın.","Split into groups.","תתחלקו לקבוצות.","Titkalku le-kvutsot."],
+  ["穿上背心。","Chuān shàng bèixīn.","Vistam os coletes.","Put the bibs on.","Ponéos los petos.","Mettete le pettorine.","Enfilez les chasubles.","Yelekleri giyin.","Put the pinnies on.","תלבשו חולצות סימון.","Tilbeshu khultsot simun."],
+  ["再来一次。","Zài lái yī cì.","Mais uma vez.","One more time.","Una vez más.","Ancora una volta.","Encore une fois.","Bir kez daha.","One more time.","עוד פעם אחת.","Od pa'am akhat."],
+  ["做得很好,继续!","Zuò de hěn hǎo, jìxù!","Muito bem, continuem!","Good, keep going!","¡Muy bien, seguid!","Bravi, continuate!","Très bien, continuez !","Çok iyi, devam edin!","Good, keep going!","יופי, תמשיכו!","Yofi, tamshikhu!"],
+  ["休息一分钟。","Xiūxi yī fēnzhōng.","Descansem um minuto.","One minute rest.","Un minuto de descanso.","Un minuto di pausa.","Une minute de pause.","Bir dakika dinlenin.","One-minute break.","דקה מנוחה.","Daka menukha."],
+  ["喝点水。","Hē diǎn shuǐ.","Bebam água.","Have some water.","Bebed agua.","Bevete dell'acqua.","Buvez de l'eau.","Su için.","Have some water.","תשתו מים.","Tishtu mayim."],
+  ["小场比赛。","Xiǎochǎng bǐsài.","Jogo reduzido.","Small-sided game.","Partido reducido.","Partitella a ranghi ridotti.","Jeu réduit.","Küçük alan maçı.","Small-sided game.","משחק במגרש קטן.","Misakhak be-migrash katan."],
+  ["今天练什么?","Jīntiān liàn shénme?","O que vamos treinar hoje?","What are we working on today?","¿Qué entrenamos hoy?","Cosa alleniamo oggi?","On travaille quoi aujourd'hui ?","Bugün neyi çalışıyoruz?","What are we working on today?","על מה עובדים היום?","Al ma ovdim ha-yom?"],
+  ["可以示范一下吗?","Kěyǐ shìfàn yīxià ma?","Pode mostrar como se faz?","Can you show me how?","¿Me lo enseñas?","Puoi farmelo vedere?","Tu peux me montrer ?","Bana gösterir misin?","Can you show me how?","אתה יכול להראות לי איך?","Ata yakhol lehar'ot li eikh?"]
 ]},
 { id:"f18", titulo:"⑱ Condições físicas e clima", itens:[
-  ["我累了。","Wǒ lèi le.","Estou cansado.","I'm tired.","Estoy cansado.","Sono stanco.","Je suis fatigué.","Yoruldum."],
-  ["我喘不过气。","Wǒ chuǎn bu guò qì.","Estou sem fôlego.","I'm out of breath.","Me falta el aire.","Sono senza fiato.","Je suis essoufflé.","Nefesim kesildi."],
-  ["我需要休息一下。","Wǒ xūyào xiūxi yīxià.","Preciso descansar um pouco.","I need a breather.","Necesito descansar un rato.","Ho bisogno di rifiatare.","J'ai besoin de souffler.","Biraz dinlenmem lazım."],
-  ["太热了!","Tài rè le!","Está muito calor!","It's so hot!","¡Qué calor!","Che caldo!","Il fait trop chaud !","Çok sıcak!"],
-  ["太冷了!","Tài lěng le!","Está muito frio!","It's freezing!","¡Qué frío!","Che freddo!","Il fait trop froid !","Çok soğuk!"],
-  ["地面很滑。","Dìmiàn hěn huá.","O chão está escorregadio.","The ground is slippery.","El suelo está resbaladizo.","Il terreno è scivoloso.","Le terrain est glissant.","Zemin kaygan."],
-  ["草地很湿。","Cǎodì hěn shī.","A grama está molhada.","The grass is wet.","El césped está mojado.","L'erba è bagnata.","La pelouse est mouillée.","Çim ıslak."],
-  ["风很大。","Fēng hěn dà.","Está ventando muito.","It's very windy.","Hace mucho viento.","C'è molto vento.","Il y a beaucoup de vent.","Rüzgâr çok şiddetli."],
-  ["天快黑了。","Tiān kuài hēi le.","Vai escurecer.","It's getting dark.","Está anocheciendo.","Sta facendo buio.","La nuit tombe.","Hava kararıyor."],
-  ["有灯光吗?","Yǒu dēngguāng ma?","Tem iluminação?","Are there floodlights?","¿Hay iluminación?","C'è illuminazione?","Il y a de l'éclairage ?","Aydınlatma var mı?"],
-  ["我的鞋带松了。","Wǒ de xiédài sōng le.","Meu cadarço soltou.","My lace has come undone.","Se me ha desatado el cordón.","Mi si è slacciata la scarpa.","Mon lacet est défait.","Ayakkabı bağcığım çözüldü."],
-  ["我忘带护腿板了。","Wǒ wàng dài hùtuǐbǎn le.","Esqueci as caneleiras.","I forgot my shin pads.","Me he olvidado las espinilleras.","Ho dimenticato i parastinchi.","J'ai oublié mes protège-tibias.","Tekmeliklerimi unuttum."]
+  ["我累了。","Wǒ lèi le.","Estou cansado.","I'm tired.","Estoy cansado.","Sono stanco.","Je suis fatigué.","Yoruldum.","I'm tired.","אני עייף.","Ani ayef."],
+  ["我喘不过气。","Wǒ chuǎn bu guò qì.","Estou sem fôlego.","I'm out of breath.","Me falta el aire.","Sono senza fiato.","Je suis essoufflé.","Nefesim kesildi.","I'm out of breath.","נגמר לי האוויר.","Nigmar li ha-avir."],
+  ["我需要休息一下。","Wǒ xūyào xiūxi yīxià.","Preciso descansar um pouco.","I need a breather.","Necesito descansar un rato.","Ho bisogno di rifiatare.","J'ai besoin de souffler.","Biraz dinlenmem lazım.","I need a breather.","אני צריך לנשום רגע.","Ani tsarikh linshom rega."],
+  ["太热了!","Tài rè le!","Está muito calor!","It's so hot!","¡Qué calor!","Che caldo!","Il fait trop chaud !","Çok sıcak!","It's so hot!","חם מאוד!","Kham me'od!"],
+  ["太冷了!","Tài lěng le!","Está muito frio!","It's freezing!","¡Qué frío!","Che freddo!","Il fait trop froid !","Çok soğuk!","It's freezing!","קר מאוד!","Kar me'od!"],
+  ["地面很滑。","Dìmiàn hěn huá.","O chão está escorregadio.","The ground is slippery.","El suelo está resbaladizo.","Il terreno è scivoloso.","Le terrain est glissant.","Zemin kaygan.","The ground is slippery.","הקרקע חלקלקה.","Ha-karka khalaklaka."],
+  ["草地很湿。","Cǎodì hěn shī.","A grama está molhada.","The grass is wet.","El césped está mojado.","L'erba è bagnata.","La pelouse est mouillée.","Çim ıslak.","The grass is wet.","הדשא רטוב.","Ha-deshe ratuv."],
+  ["风很大。","Fēng hěn dà.","Está ventando muito.","It's very windy.","Hace mucho viento.","C'è molto vento.","Il y a beaucoup de vent.","Rüzgâr çok şiddetli.","It's very windy.","יש הרבה רוח.","Yesh harbe ru'akh."],
+  ["天快黑了。","Tiān kuài hēi le.","Vai escurecer.","It's getting dark.","Está anocheciendo.","Sta facendo buio.","La nuit tombe.","Hava kararıyor.","It's getting dark.","מתחיל להחשיך.","Matkhil lehakhshikh."],
+  ["有灯光吗?","Yǒu dēngguāng ma?","Tem iluminação?","Are there floodlights?","¿Hay iluminación?","C'è illuminazione?","Il y a de l'éclairage ?","Aydınlatma var mı?","Are there lights?","יש תאורה?","Yesh te'ura?"],
+  ["我的鞋带松了。","Wǒ de xiédài sōng le.","Meu cadarço soltou.","My lace has come undone.","Se me ha desatado el cordón.","Mi si è slacciata la scarpa.","Mon lacet est défait.","Ayakkabı bağcığım çözüldü.","My shoelace came untied.","השרוך שלי נפתח.","Ha-sarokh sheli niftakh."],
+  ["我忘带护腿板了。","Wǒ wàng dài hùtuǐbǎn le.","Esqueci as caneleiras.","I forgot my shin pads.","Me he olvidado las espinilleras.","Ho dimenticato i parastinchi.","J'ai oublié mes protège-tibias.","Tekmeliklerimi unuttum.","I forgot my shin guards.","שכחתי את מגני השוקיים.","Shakhakhti et maginei ha-shokayim."]
 ]},
 { id:"f19", titulo:"⑲ Reações, elogios e torcida", itens:[
-  ["漂亮的进球!","Piàoliang de jìnqiú!","Que golaço!","What a goal!","¡Qué golazo!","Che gol!","Quel but !","Ne gol ama!"],
-  ["太棒了!","Tài bàng le!","Sensacional!","Brilliant!","¡Genial!","Fantastico!","Génial !","Müthiş!"],
-  ["差一点!","Chà yīdiǎn!","Quase!","So close!","¡Por poco!","Quasi!","Presque !","Çok az kaldı!"],
-  ["真可惜!","Zhēn kěxī!","Que pena!","Unlucky!","¡Qué lástima!","Peccato!","Dommage !","Yazık oldu!"],
-  ["好门将!","Hǎo ménjiàng!","Que defesa!","Great save!","¡Qué parada!","Che parata!","Quel arrêt !","Harika kurtarış!"],
-  ["好传球!","Hǎo chuánqiú!","Belo passe!","Great pass!","¡Buen pase!","Bel passaggio!","Belle passe !","Güzel pas!"],
-  ["我们能赢!","Wǒmen néng yíng!","Dá para ganhar!","We can win this!","¡Podemos ganar!","Possiamo vincere!","On peut gagner !","Kazanabiliriz!"],
-  ["还有机会!","Hái yǒu jīhuì!","Ainda dá tempo!","We're still in this!","¡Aún hay tiempo!","Siamo ancora in partita!","On est encore dans le match !","Hâlâ şansımız var!"],
-  ["你太强了!","Nǐ tài qiáng le!","Você joga demais!","You're too good!","¡Eres un crack!","Sei troppo forte!","Tu es trop fort !","Çok iyisin!"],
-  ["打得不错,兄弟!","Dǎ de búcuò, xiōngdi!","Jogou bem, parceiro!","Well played, mate!","¡Bien jugado, compañero!","Bella partita, amico!","Bien joué, mon pote !","İyi oynadın, kardeşim!"],
-  ["这场球太精彩了!","Zhè chǎng qiú tài jīngcǎi le!","Que jogo emocionante!","What a game!","¡Qué partidazo!","Che partita!","Quel match !","Ne maç ama!"],
-  ["我们赢了!","Wǒmen yíng le!","Nós ganhamos!","We won!","¡Hemos ganado!","Abbiamo vinto!","On a gagné !","Kazandık!"],
-  ["我们输了,没关系。","Wǒmen shū le, méi guānxi.","Perdemos, tudo bem.","We lost, no worries.","Hemos perdido, no pasa nada.","Abbiamo perso, pazienza.","On a perdu, pas grave.","Kaybettik, sorun değil."],
-  ["下次我们一定赢!","Xiàcì wǒmen yīdìng yíng!","Na próxima a gente ganha!","We'll get you next time!","¡A la próxima ganamos!","La prossima vinciamo noi!","La prochaine fois, c'est nous !","Bir dahaki sefere biz kazanırız!"]
+  ["漂亮的进球!","Piàoliang de jìnqiú!","Que golaço!","What a goal!","¡Qué golazo!","Che gol!","Quel but !","Ne gol ama!","What a goal!","איזה גול!","Eize gol!"],
+  ["太棒了!","Tài bàng le!","Sensacional!","Brilliant!","¡Genial!","Fantastico!","Génial !","Müthiş!","Awesome!","מעולה!","Me'ule!"],
+  ["差一点!","Chà yīdiǎn!","Quase!","So close!","¡Por poco!","Quasi!","Presque !","Çok az kaldı!","So close!","כמעט!","Kim'at!"],
+  ["真可惜!","Zhēn kěxī!","Que pena!","Unlucky!","¡Qué lástima!","Peccato!","Dommage !","Yazık oldu!","Tough luck!","חבל!","Khaval!"],
+  ["好门将!","Hǎo ménjiàng!","Que defesa!","Great save!","¡Qué parada!","Che parata!","Quel arrêt !","Harika kurtarış!","Great save!","הצלה מדהימה!","Hatsala madhima!"],
+  ["好传球!","Hǎo chuánqiú!","Belo passe!","Great pass!","¡Buen pase!","Bel passaggio!","Belle passe !","Güzel pas!","Great pass!","מסירה יפה!","Mesira yafa!"],
+  ["我们能赢!","Wǒmen néng yíng!","Dá para ganhar!","We can win this!","¡Podemos ganar!","Possiamo vincere!","On peut gagner !","Kazanabiliriz!","We can win this!","אנחנו יכולים לנצח!","Anakhnu yekholim lenatse'akh!"],
+  ["还有机会!","Hái yǒu jīhuì!","Ainda dá tempo!","We're still in this!","¡Aún hay tiempo!","Siamo ancora in partita!","On est encore dans le match !","Hâlâ şansımız var!","We're still in this!","עוד לא נגמר!","Od lo nigmar!"],
+  ["你太强了!","Nǐ tài qiáng le!","Você joga demais!","You're too good!","¡Eres un crack!","Sei troppo forte!","Tu es trop fort !","Çok iyisin!","You're too good!","אתה טוב מדי!","Ata tov midai!"],
+  ["打得不错,兄弟!","Dǎ de búcuò, xiōngdi!","Jogou bem, parceiro!","Well played, mate!","¡Bien jugado, compañero!","Bella partita, amico!","Bien joué, mon pote !","İyi oynadın, kardeşim!","Nice game, man!","שיחקת יפה, אחי!","Sikakhta yafe, akhi!"],
+  ["这场球太精彩了!","Zhè chǎng qiú tài jīngcǎi le!","Que jogo emocionante!","What a game!","¡Qué partidazo!","Che partita!","Quel match !","Ne maç ama!","What a game!","איזה משחק!","Eize misakhak!"],
+  ["我们赢了!","Wǒmen yíng le!","Nós ganhamos!","We won!","¡Hemos ganado!","Abbiamo vinto!","On a gagné !","Kazandık!","We won!","ניצחנו!","Nitsakhnu!"],
+  ["我们输了,没关系。","Wǒmen shū le, méi guānxi.","Perdemos, tudo bem.","We lost, no worries.","Hemos perdido, no pasa nada.","Abbiamo perso, pazienza.","On a perdu, pas grave.","Kaybettik, sorun değil.","We lost, no worries.","הפסדנו, זה בסדר.","Hifsadnu, ze be-seder."],
+  ["下次我们一定赢!","Xiàcì wǒmen yīdìng yíng!","Na próxima a gente ganha!","We'll get you next time!","¡A la próxima ganamos!","La prossima vinciamo noi!","La prochaine fois, c'est nous !","Bir dahaki sefere biz kazanırız!","We'll get you next time!","בפעם הבאה אנחנו ננצח!","Ba-pa'am ha-ba'a anakhnu nenatse'akh!"]
 ]},
 { id:"f20", titulo:"⑳ Conversa depois do jogo", itens:[
-  ["你支持哪支球队?","Nǐ zhīchí nǎ zhī qiúduì?","Para que time você torce?","Which team do you support?","¿De qué equipo eres?","Per che squadra tifi?","Tu supportes quelle équipe ?","Hangi takımı tutuyorsun?"],
-  ["我支持巴西队。","Wǒ zhīchí Bāxī duì.","Eu torço pelo Brasil.","I support Brazil.","Voy con Brasil.","Tifo per il Brasile.","Je supporte le Brésil.","Brezilya'yı tutuyorum."],
-  ["你最喜欢的球员是谁?","Nǐ zuì xǐhuan de qiúyuán shì shéi?","Quem é seu jogador favorito?","Who's your favourite player?","¿Cuál es tu jugador favorito?","Chi è il tuo giocatore preferito?","Quel est ton joueur préféré ?","En sevdiğin oyuncu kim?"],
-  ["你看昨天的比赛了吗?","Nǐ kàn zuótiān de bǐsài le ma?","Você viu o jogo de ontem?","Did you watch the match yesterday?","¿Viste el partido de ayer?","Hai visto la partita di ieri?","Tu as regardé le match d'hier ?","Dünkü maçı izledin mi?"],
-  ["谁会赢世界杯?","Shéi huì yíng Shìjièbēi?","Quem vai ganhar a Copa do Mundo?","Who will win the World Cup?","¿Quién ganará el Mundial?","Chi vincerà il Mondiale?","Qui va gagner la Coupe du monde ?","Dünya Kupası'nı kim kazanır?"],
-  ["你踢了多久?","Nǐ tī le duō jiǔ?","Há quanto tempo você joga?","How long have you been playing?","¿Cuánto tiempo llevas jugando?","Da quanto tempo giochi?","Ça fait combien de temps que tu joues ?","Ne zamandır oynuyorsun?"],
-  ["你每周踢几次?","Nǐ měi zhōu tī jǐ cì?","Quantas vezes por semana você joga?","How often do you play?","¿Cuántas veces a la semana juegas?","Quante volte a settimana giochi?","Tu joues combien de fois par semaine ?","Haftada kaç kez oynuyorsun?"],
-  ["我们一起去吃饭吧。","Wǒmen yīqǐ qù chīfàn ba.","Vamos comer juntos.","Let's grab a bite together.","Vamos a comer algo juntos.","Andiamo a mangiare insieme.","Allons manger ensemble.","Birlikte yemeğe gidelim."],
-  ["我请客!","Wǒ qǐngkè!","Hoje eu pago!","My treat!","¡Invito yo!","Offro io!","C'est moi qui invite !","Ben ısmarlıyorum!"],
-  ["可以加你微信吗?","Kěyǐ jiā nǐ Wēixìn ma?","Posso te adicionar no WeChat?","Can I add you on WeChat?","¿Puedo agregarte en WeChat?","Posso aggiungerti su WeChat?","Je peux t'ajouter sur WeChat ?","Seni WeChat'te ekleyebilir miyim?"],
-  ["你有WhatsApp吗?","Nǐ yǒu WhatsApp ma?","Você tem WhatsApp?","Do you have WhatsApp?","¿Tienes WhatsApp?","Hai WhatsApp?","Tu as WhatsApp ?","WhatsApp'ın var mı?"],
-  ["你住在哪里?","Nǐ zhù zài nǎlǐ?","Onde você mora?","Where do you live?","¿Dónde vives?","Dove abiti?","Tu habites où ?","Nerede yaşıyorsun?"],
-  ["你需要搭车吗?","Nǐ xūyào dāchē ma?","Precisa de carona?","Do you need a lift?","¿Necesitas que te lleve?","Ti serve un passaggio?","Tu veux que je te dépose ?","Seni bırakmamı ister misin?"],
-  ["回头见!","Huítóu jiàn!","Até mais!","See you around!","¡Hasta luego!","A dopo!","À plus tard !","Sonra görüşürüz!"]
+  ["你支持哪支球队?","Nǐ zhīchí nǎ zhī qiúduì?","Para que time você torce?","Which team do you support?","¿De qué equipo eres?","Per che squadra tifi?","Tu supportes quelle équipe ?","Hangi takımı tutuyorsun?","Which team do you root for?","איזו קבוצה אתה אוהד?","Eizo kvutsa ata ohed?"],
+  ["我支持巴西队。","Wǒ zhīchí Bāxī duì.","Eu torço pelo Brasil.","I support Brazil.","Voy con Brasil.","Tifo per il Brasile.","Je supporte le Brésil.","Brezilya'yı tutuyorum.","I root for Brazil.","אני אוהד את ברזיל.","Ani ohed et brazil."],
+  ["你最喜欢的球员是谁?","Nǐ zuì xǐhuan de qiúyuán shì shéi?","Quem é seu jogador favorito?","Who's your favourite player?","¿Cuál es tu jugador favorito?","Chi è il tuo giocatore preferito?","Quel est ton joueur préféré ?","En sevdiğin oyuncu kim?","Who's your favorite player?","מי השחקן האהוב עליך?","Mi ha-sakhkan ha-ahuv alekha?"],
+  ["你看昨天的比赛了吗?","Nǐ kàn zuótiān de bǐsài le ma?","Você viu o jogo de ontem?","Did you watch the match yesterday?","¿Viste el partido de ayer?","Hai visto la partita di ieri?","Tu as regardé le match d'hier ?","Dünkü maçı izledin mi?","Did you watch the game yesterday?","ראית את המשחק אתמול?","Ra'ita et ha-misakhak etmol?"],
+  ["谁会赢世界杯?","Shéi huì yíng Shìjièbēi?","Quem vai ganhar a Copa do Mundo?","Who will win the World Cup?","¿Quién ganará el Mundial?","Chi vincerà il Mondiale?","Qui va gagner la Coupe du monde ?","Dünya Kupası'nı kim kazanır?","Who will win the World Cup?","מי ינצח במונדיאל?","Mi yenatse'akh ba-mundial?"],
+  ["你踢了多久?","Nǐ tī le duō jiǔ?","Há quanto tempo você joga?","How long have you been playing?","¿Cuánto tiempo llevas jugando?","Da quanto tempo giochi?","Ça fait combien de temps que tu joues ?","Ne zamandır oynuyorsun?","How long have you been playing?","כמה זמן אתה משחק?","Kama zman ata mesakhek?"],
+  ["你每周踢几次?","Nǐ měi zhōu tī jǐ cì?","Quantas vezes por semana você joga?","How often do you play?","¿Cuántas veces a la semana juegas?","Quante volte a settimana giochi?","Tu joues combien de fois par semaine ?","Haftada kaç kez oynuyorsun?","How often do you play?","כמה פעמים בשבוע אתה משחק?","Kama pe'amim ba-shavu'a ata mesakhek?"],
+  ["我们一起去吃饭吧。","Wǒmen yīqǐ qù chīfàn ba.","Vamos comer juntos.","Let's grab a bite together.","Vamos a comer algo juntos.","Andiamo a mangiare insieme.","Allons manger ensemble.","Birlikte yemeğe gidelim.","Let's grab a bite together.","בוא נאכל משהו ביחד.","Bo nokhal mashehu beyakhad."],
+  ["我请客!","Wǒ qǐngkè!","Hoje eu pago!","My treat!","¡Invito yo!","Offro io!","C'est moi qui invite !","Ben ısmarlıyorum!","My treat!","עליי!","Alai!"],
+  ["可以加你微信吗?","Kěyǐ jiā nǐ Wēixìn ma?","Posso te adicionar no WeChat?","Can I add you on WeChat?","¿Puedo agregarte en WeChat?","Posso aggiungerti su WeChat?","Je peux t'ajouter sur WeChat ?","Seni WeChat'te ekleyebilir miyim?","Can I add you on WeChat?","אפשר להוסיף אותך בוויצ'אט?","Efshar lehosif otkha be-WeChat?"],
+  ["你有WhatsApp吗?","Nǐ yǒu WhatsApp ma?","Você tem WhatsApp?","Do you have WhatsApp?","¿Tienes WhatsApp?","Hai WhatsApp?","Tu as WhatsApp ?","WhatsApp'ın var mı?","Do you have WhatsApp?","יש לך וואטסאפ?","Yesh lekha WhatsApp?"],
+  ["你住在哪里?","Nǐ zhù zài nǎlǐ?","Onde você mora?","Where do you live?","¿Dónde vives?","Dove abiti?","Tu habites où ?","Nerede yaşıyorsun?","Where do you live?","איפה אתה גר?","Eifo ata gar?"],
+  ["你需要搭车吗?","Nǐ xūyào dāchē ma?","Precisa de carona?","Do you need a lift?","¿Necesitas que te lleve?","Ti serve un passaggio?","Tu veux que je te dépose ?","Seni bırakmamı ister misin?","Do you need a ride?","אתה צריך טרמפ?","Ata tsarikh tremp?"],
+  ["回头见!","Huítóu jiàn!","Até mais!","See you around!","¡Hasta luego!","A dopo!","À plus tard !","Sonra görüşürüz!","See you around!","נתראה!","Nitra'e!"]
 ]},
 { id:"nar", titulo:"Narração e placar", itens:[
-  ["球进了!","Qiú jìn le!","Gol!","Goal!","¡Gol!","Gol!","But !","Gol!"],
-  ["好球!","Hǎo qiú!","Belo lance!","Great ball! / Nice one!","¡Gran jugada!","Bel colpo!","Beau geste !","Harika vuruş!"],
-  ["二比一","èr bǐ yī","Dois a um (placar)","Two-one","Dos a uno","Due a uno","Deux à un","İki bir"]
+  ["球进了!","Qiú jìn le!","Gol!","Goal!","¡Gol!","Gol!","But !","Gol!","Goal!","גול!","Gol!"],
+  ["好球!","Hǎo qiú!","Belo lance!","Great ball! / Nice one!","¡Gran jugada!","Bel colpo!","Beau geste !","Harika vuruş!","Nice shot! / Great ball!","כדור יפה!","Kadur yafe!"],
+  ["二比一","èr bǐ yī","Dois a um (placar)","Two-one","Dos a uno","Due a uno","Deux à un","İki bir","Two-one","שתיים אחד","Shtayim ekhad"]
 ]}
 ];
 
@@ -890,7 +901,7 @@ function toast(msg, actionLabel, onAction){
 const synth = window.speechSynthesis;
 const L = { pt:{code:"pt-BR",i:2,nome:"Português (BR)"}, zh:{code:"zh-CN",i:0,nome:"中文 (zh-CN)"}, en:{code:"en-GB",i:3,nome:"English (UK)"},
             es:{code:"es-ES",i:4,nome:"Español (ES)"}, it:{code:"it-IT",i:5,nome:"Italiano"}, fr:{code:"fr-FR",i:6,nome:"Français"},
-            tr:{code:"tr-TR",i:7,nome:"Türkçe"} };
+            tr:{code:"tr-TR",i:7,nome:"Türkçe"}, us:{code:"en-US",i:8,nome:"English (US)"}, he:{code:"he-IL",i:9,nome:"עברית (Hebrew)"} };
 const voices = {};
 let runId = 0;                                   // cada comando novo invalida filas antigas
 let rate = parseFloat(load("speed","0.8")) || 0.8;
@@ -908,7 +919,9 @@ const VM = {
   es:[/^es-ES$/i, /^(es|spa)(-|$)/i, /spanish|espa[nñ]ol|espanhol/i],
   it:[/^it-IT$/i, /^(it|ita)(-|$)/i, /ital/i],
   fr:[/^fr-FR$/i, /^(fr|fra|fre)(-|$)/i, /fran[cç]|french/i],
-  tr:[/^tr-TR$/i, /^(tr|tur)(-|$)/i, /t[uü]rk|turc/i]
+  tr:[/^tr-TR$/i, /^(tr|tur)(-|$)/i, /t[uü]rk|turc/i],
+  us:[/^en-US$/i, /^(en|eng)(-|$)/i, null],
+  he:[/^he-IL$/i, /^(he|iw|heb)(-|$)/i, /hebrew|עברית/i]   // o Android antigo usa "iw" para hebraico
 };
 
 function pickVoices(){
@@ -926,7 +939,7 @@ function pickVoices(){
   renderVoices(vs.length, [...new Set(vs.map(lang))].sort());
 }
 
-const AMOSTRA = {pt:"Boa jogada!", zh:"好球!", en:"Great ball!", es:"¡Buena jugada!", it:"Bella giocata!", fr:"Belle action !", tr:"Güzel oyun!"};
+const AMOSTRA = {pt:"Boa jogada!", zh:"好球!", en:"Great ball!", es:"¡Buena jugada!", it:"Bella giocata!", fr:"Belle action !", tr:"Güzel oyun!", us:"Nice play!", he:"משחק יפה!"};
 async function testVoice(k){
   if(!synth) return;
   if(!voices[k]) toast("Nenhuma voz de " + L[k].nome + " encontrada. Baixe o pacote nas configurações de texto para voz do Android.");
@@ -1049,12 +1062,12 @@ function render(){
       <button class="playall" data-sec="${cat.id}">${svgUse("i-play",12)}Tocar seção</button></div>`;
 
     cat.itens.forEach(d => {
-      const [zh,py,pt,en,es,it,fr,tr] = d;
+      const [zh,py,pt,en,es,it,fr,tr,us,he,hr] = d;
       const el = document.createElement("article");
       el.className = "card";
       el._d = d;
       el.dataset.busca = norm2(d.join(" "));
-      const nomes = {zh:"chinês",en:"inglês",pt:"português",es:"espanhol",it:"italiano",fr:"francês",tr:"turco"};
+      const nomes = {zh:"chinês",en:"inglês britânico",us:"inglês americano",he:"hebraico",pt:"português",es:"espanhol",it:"italiano",fr:"francês",tr:"turco"};
       const botao = (k,rot) => `<button class="lb" data-k="${k}" aria-label="Ouvir em ${nomes[k]}">
         <span class="ico"><span class="tri">${svgUse("i-play",12)}</span><span class="eq"><i></i><i></i><i></i></span></span>${rot}</button>`;
       el.innerHTML = `
@@ -1062,12 +1075,14 @@ function render(){
         <div class="zh" lang="zh-CN">${zh}</div>
         <div class="py">${py}</div>
         <p class="pt"><b>PT</b>${pt}</p>
-        <p class="en"><b>EN</b>${en}</p>
+        <p class="en"><b>UK</b>${en}</p>
+        <p class="us" lang="en-US"><b>US</b>${us}</p>
         <p class="es" lang="es"><b>ES</b>${es}</p>
         <p class="it" lang="it"><b>IT</b>${it}</p>
         <p class="fr" lang="fr"><b>FR</b>${fr}</p>
         <p class="tr" lang="tr"><b>TR</b>${tr}</p>
-        <div class="play">${botao("zh","中文")}${botao("en","EN")}${botao("pt","PT")}${botao("es","ES")}${botao("it","IT")}${botao("fr","FR")}${botao("tr","TR")}</div>`;
+        <div class="he"><p class="hl"><b>HE</b><bdi lang="he" dir="rtl" class="hx">${he}</bdi></p><p class="hr">${hr}</p></div>
+        <div class="play">${botao("zh","中文")}${botao("en","UK")}${botao("us","US")}${botao("pt","PT")}${botao("es","ES")}${botao("it","IT")}${botao("fr","FR")}${botao("tr","TR")}${botao("he","HE")}</div>`;
       el.querySelectorAll(".lb").forEach(b => b.onclick = () => playOne(el, b.dataset.k));
       el.querySelector(".star").onclick = () => toggleFav(el);
       sec.appendChild(el);
@@ -1222,7 +1237,7 @@ paintSpeed();
 
 // Sequência do "Tocar seção": toque nos idiomas na ordem desejada.
 // Compatível com o valor antigo salvo em "mode" (ex.: "pt,zh,en").
-const NOMES = {zh:"中文",en:"English",pt:"Português",es:"Español",it:"Italiano",fr:"Français",tr:"Türkçe"};
+const NOMES = {zh:"中文",en:"English UK",us:"English US",he:"עברית",pt:"Português",es:"Español",it:"Italiano",fr:"Français",tr:"Türkçe"};
 let seq = load("mode","zh,en").split(",").filter(k => NOMES[k]);
 if(!seq.length) seq = ["zh","en"];
 function paintSeq(){
@@ -1280,7 +1295,7 @@ function paintDiag(){
     ["Orientação", o],
     ["Janela", innerWidth + " × " + innerHeight + (innerWidth > innerHeight ? " (horizontal)" : " (vertical)")],
     ["Manifest lido", orientManifest],
-    ["Versão", (document.querySelector("footer")?.dataset.v) || "1.4.0"]
+    ["Versão", (document.querySelector("footer")?.dataset.v) || "1.5.0"]
   ];
   $("#diag").innerHTML = "";
   linhas.forEach(([k,v]) => { const li = document.createElement("li"); const b = document.createElement("b"); b.textContent = k; b.style.fontWeight = 600;
