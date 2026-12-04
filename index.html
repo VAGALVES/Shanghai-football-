@@ -291,17 +291,24 @@ select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);ba
   dialog{margin:auto;border-radius:22px;width:min(100%,620px)}
   .group h2{font-size:2.3rem}
 }
-/* Computador: coluna lateral com as seções + cartões em duas colunas */
-@media (min-width:1100px){
-  :root{--w:1240px}
+/* Computador e tablet deitado: coluna lateral com as seções */
+@media (min-width:900px) and (orientation:landscape), (min-width:1100px){
+  :root{--w:1240px; --sb:216px}
   .top{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}   /* necessário para o nav fixo */
-  nav{position:fixed;top:calc(var(--hh) + 16px);left:max(14px,calc((100vw - var(--w)) / 2));width:218px;bottom:16px;
+  nav{position:fixed;top:calc(var(--hh) + 16px);left:max(14px,calc((100vw - var(--w)) / 2));width:calc(var(--sb) - 24px);bottom:16px;
     flex-direction:column;gap:3px;margin:0;padding:0 6px 0 0;overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;
     scrollbar-width:thin}
   nav a{border:0;border-radius:10px;padding:9px 12px;white-space:normal;line-height:1.25}
   nav a:hover{background:var(--raise)}
   nav a.on:hover{background:var(--chalk)}
-  main .wrap{padding-left:242px}
+  main .wrap{padding-left:var(--sb)}
+  .zh{font-size:2.1rem}
+}
+@media (min-width:900px) and (orientation:landscape) and (max-height:860px){
+  nav a{padding:6px 12px;font-size:.84rem}          /* tablet deitado: lista mais compacta, cabe mais seções sem rolar */
+}
+@media (min-width:1100px){
+  :root{--sb:242px}
   section{grid-template-columns:repeat(2,1fr)}
   .zh{font-size:2.2rem}
 }
