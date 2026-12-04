@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Football Trilíngue</title>
-<meta name="description" content="Vocabulário e frases de futebol em português, chinês e inglês britânico, com áudio. Funciona offline.">
+<meta name="description" content="Vocabulário e frases de futebol em português, chinês, inglês britânico, espanhol, italiano, francês e turco, com áudio. Funciona offline.">
 <meta name="theme-color" id="themeColor" content="#0b1d13">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -50,7 +50,8 @@ try{ var t=localStorage.getItem("fb3_theme"); if(t==="light"||t==="dark") docume
 
 /* ================= TOKENS =================
    Gramado à noite (escuro) / giz sobre papel (claro).
-   Cada idioma tem uma cor fixa em todo o app: PT sálvia, 中文 ouro, EN azul-céu. */
+   Cada idioma tem uma cor fixa em todo o app: PT sálvia, 中文 ouro, EN azul-céu,
+   ES rosa, IT lavanda, FR laranja, TR turquesa. */
 :root{
   color-scheme:dark;
   --bg:#0b1d13; --bg-glass:rgba(11,29,19,.86);
@@ -58,6 +59,7 @@ try{ var t=localStorage.getItem("fb3_theme"); if(t==="light"||t==="dark") docume
   --ink:#eef3e8; --dim:#a9c1b2;
   --line:rgba(238,243,232,.15); --line-strong:rgba(238,243,232,.3);
   --pt:#a9c1b2; --zh:#f4c95d; --en:#8cc8ff;
+  --es:#ff9fb2; --it:#bba9ff; --fr:#ffb47a; --tr:#5fe0c8;
   --go:#46d98a; --on-go:#05180d;
   --chalk:#eef3e8; --on-chalk:#0b1d13;
   --warn:#ff9a8a;
@@ -74,6 +76,7 @@ try{ var t=localStorage.getItem("fb3_theme"); if(t==="light"||t==="dark") docume
   --ink:#0f2a1b; --dim:#4b6b58;
   --line:rgba(15,42,27,.16); --line-strong:rgba(15,42,27,.34);
   --pt:#4b6b58; --zh:#8a5d00; --en:#0f5c99;
+  --es:#b0304f; --it:#5b3fc4; --fr:#a84f00; --tr:#00796b;
   --go:#0f7a45; --on-go:#ffffff;
   --chalk:#0f2a1b; --on-chalk:#eef2e6;
   --warn:#b3321f;
@@ -87,6 +90,7 @@ try{ var t=localStorage.getItem("fb3_theme"); if(t==="light"||t==="dark") docume
     --ink:#0f2a1b; --dim:#4b6b58;
     --line:rgba(15,42,27,.16); --line-strong:rgba(15,42,27,.34);
     --pt:#4b6b58; --zh:#8a5d00; --en:#0f5c99;
+    --es:#b0304f; --it:#5b3fc4; --fr:#a84f00; --tr:#00796b;
     --go:#0f7a45; --on-go:#ffffff;
     --chalk:#0f2a1b; --on-chalk:#eef2e6;
     --warn:#b3321f;
@@ -120,6 +124,7 @@ svg{display:block}
 .brand-t b{font:800 1.6rem/1 var(--font-display);letter-spacing:.005em}
 .legend{display:flex;gap:8px;font:600 .72rem/1.2 var(--font-ui);margin-top:3px}
 .legend .p{color:var(--pt)} .legend .z{color:var(--zh)} .legend .e{color:var(--en)}
+.legend .s{color:var(--es)} .legend .i{color:var(--it)} .legend .f{color:var(--fr)} .legend .t{color:var(--tr)}
 .bar-actions{display:flex;align-items:center;gap:8px}
 .pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;
   border:0;background:var(--chalk);color:var(--on-chalk);font-weight:600;font-size:.88rem}
@@ -184,10 +189,11 @@ section{margin:18px 0 8px;scroll-margin-top:calc(var(--hh) + 10px)}
 .card.playing{border-color:var(--go);box-shadow:0 0 0 1px var(--go),0 10px 30px -14px var(--go)}
 .zh{font:600 1.9rem/1.2 var(--font-zh);padding-right:46px;word-break:keep-all;overflow-wrap:anywhere}
 .py{font:600 1rem/1.3 var(--font-ui);color:var(--zh)}
-.pt,.en{margin:0;font-size:1rem;line-height:1.35}
-.pt{color:var(--pt)} .en{color:var(--en)}
-.pt b,.en b{display:inline-block;width:1.7rem;font:600 .72rem/1 var(--font-ui);letter-spacing:.04em;opacity:.8}
-body.hide-zh .zh,body.hide-py .py,body.hide-pt .pt,body.hide-en .en{display:none}
+.pt,.en,.es,.it,.fr,.tr{margin:0;font-size:1rem;line-height:1.35}
+.pt{color:var(--pt)} .en{color:var(--en)} .es{color:var(--es)} .it{color:var(--it)} .fr{color:var(--fr)} .tr{color:var(--tr)}
+.pt b,.en b,.es b,.it b,.fr b,.tr b{display:inline-block;width:1.7rem;font:600 .72rem/1 var(--font-ui);letter-spacing:.04em;opacity:.8}
+body.hide-zh .zh,body.hide-py .py,body.hide-pt .pt,body.hide-en .en,
+body.hide-es .es,body.hide-it .it,body.hide-fr .fr,body.hide-tr .tr{display:none}
 
 .star{position:absolute;top:4px;right:4px;width:46px;height:46px;border:0;background:transparent;
   color:var(--dim);display:grid;place-items:center;border-radius:50%}
@@ -196,10 +202,11 @@ body.hide-zh .zh,body.hide-py .py,body.hide-pt .pt,body.hide-en .en{display:none
 .star[aria-pressed="true"] svg{fill:currentColor;transform:scale(1.06)}
 .star:active svg{transform:scale(.85)}
 
-.play{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.lb{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;border-radius:12px;
-  border:1px solid var(--line);background:var(--raise);font-weight:600;font-size:.9rem}
+.play{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.lb{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:44px;min-width:0;padding:0;border-radius:11px;
+  border:1px solid var(--line);background:var(--raise);font-weight:600;font-size:.78rem}
 .lb[data-k="zh"]{color:var(--zh)} .lb[data-k="en"]{color:var(--en)} .lb[data-k="pt"]{color:var(--pt)}
+.lb[data-k="es"]{color:var(--es)} .lb[data-k="it"]{color:var(--it)} .lb[data-k="fr"]{color:var(--fr)} .lb[data-k="tr"]{color:var(--tr)}
 .lb:active{transform:scale(.97)}
 .lb .ico{display:grid;place-items:center;width:14px;height:14px}
 .lb .eq{display:none;align-items:flex-end;gap:2px;height:14px}
@@ -242,6 +249,8 @@ legend{padding:0;margin-bottom:8px;font-weight:600;font-size:.92rem}
 .chips,.seg{display:flex;flex-wrap:wrap;gap:8px}
 .chip{height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:600}
 .chip[aria-pressed="true"]{background:var(--chalk);border-color:var(--chalk);color:var(--on-chalk)}
+.chip .n{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:8px;border-radius:50%;
+  background:var(--on-chalk);color:var(--chalk);font-size:.74rem;font-weight:800;vertical-align:1px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .seg button{height:42px;border:0;background:transparent;font-weight:600;border-right:1px solid var(--line)}
 .seg button:last-child{border-right:0}
@@ -286,7 +295,7 @@ select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);ba
         <img src="favicon.svg" alt="" width="36" height="36">
         <span class="brand-t">
           <b>Football Trilíngue</b>
-          <span class="legend"><span class="p">Português</span><span class="z">中文</span><span class="e">English UK</span></span>
+          <span class="legend"><span class="p">PT</span><span class="z">中文</span><span class="e">EN</span><span class="s">ES</span><span class="i">IT</span><span class="f">FR</span><span class="t">TR</span></span>
         </span>
       </h1>
       <span id="net">Offline</span>
@@ -301,7 +310,7 @@ select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);ba
       <label class="search">
         <span class="sr">Buscar frases</span>
         <svg width="18" height="18"><use href="#i-search"/></svg>
-        <input type="search" id="q" placeholder="Buscar: passe, pass, 传球…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <input type="search" id="q" placeholder="Buscar: passe, pass, pase, 传球…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
       </label>
       <button class="favbtn" id="favOnly" aria-pressed="false" aria-label="Mostrar só favoritos">
         <svg width="20" height="20" fill="currentColor"><use href="#i-star"/></svg><span id="favCount">0</span>
@@ -332,6 +341,10 @@ select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);ba
         <button class="chip" data-hide="py" aria-pressed="true">Pinyin</button>
         <button class="chip" data-hide="pt" aria-pressed="true">Português</button>
         <button class="chip" data-hide="en" aria-pressed="true">English</button>
+        <button class="chip" data-hide="es" aria-pressed="true">Español</button>
+        <button class="chip" data-hide="it" aria-pressed="true">Italiano</button>
+        <button class="chip" data-hide="fr" aria-pressed="true">Français</button>
+        <button class="chip" data-hide="tr" aria-pressed="true">Türkçe</button>
       </div>
       <p class="note">Esconda um idioma para treinar de memória e toque nos botões para conferir.</p>
     </fieldset>
@@ -347,13 +360,16 @@ select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);ba
 
     <fieldset>
       <legend>O botão “Tocar seção” reproduz</legend>
-      <select id="mode" aria-label="Idiomas do Tocar seção">
-        <option value="zh">中文</option>
-        <option value="en">English</option>
-        <option value="pt">Português</option>
-        <option value="zh,en">中文 → English</option>
-        <option value="pt,zh,en">Português → 中文 → English</option>
-      </select>
+      <div class="chips" id="seq">
+        <button class="chip" data-k="zh" aria-pressed="false">中文</button>
+        <button class="chip" data-k="en" aria-pressed="false">English</button>
+        <button class="chip" data-k="pt" aria-pressed="false">Português</button>
+        <button class="chip" data-k="es" aria-pressed="false">Español</button>
+        <button class="chip" data-k="it" aria-pressed="false">Italiano</button>
+        <button class="chip" data-k="fr" aria-pressed="false">Français</button>
+        <button class="chip" data-k="tr" aria-pressed="false">Türkçe</button>
+      </div>
+      <p class="note">Toque nos idiomas na ordem em que quer ouvir. Ordem atual: <b id="seqNote"></b></p>
     </fieldset>
 
     <fieldset>
@@ -368,7 +384,7 @@ select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);ba
     <fieldset>
       <legend>Vozes encontradas</legend>
       <ul class="voices" id="voices"></ul>
-      <p class="note">Sem internet, só funcionam vozes instaladas no aparelho. No Android: Configurações › Gerenciamento geral › Idioma › Saída de texto para voz. Baixe os pacotes de chinês, inglês (Reino Unido) e português (Brasil).</p>
+      <p class="note">Sem internet, só funcionam vozes instaladas no aparelho. No Android: Configurações › Gerenciamento geral › Idioma › Saída de texto para voz. Baixe os pacotes de chinês, inglês (Reino Unido), português (Brasil), espanhol, italiano, francês e turco.</p>
     </fieldset>
 
     <button class="done" id="sheetClose">Pronto</button>
@@ -377,7 +393,7 @@ select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);ba
 
 <script>
 /* =====================================================================
-   DADOS — formato: [中文, pinyin, português, English (UK)]
+   DADOS — formato: [中文, pinyin, português, English (UK), español, italiano, français, türkçe]
    Para incluir termos, basta adicionar linhas nas seções.
    Itens com "/" ou "(…)" são lidos sem os parênteses; a "/" vira pausa.
    Os favoritos usam o texto em chinês como chave: não altere o chinês
@@ -387,225 +403,225 @@ const DATA = [
 
 /* ---------------- VOCABULÁRIO ---------------- */
 { g:"Vocabulário", id:"pos", titulo:"Posições", itens:[
-  ["守门员","shǒuményuán","Goleiro","Goalkeeper (keeper)"],
-  ["后卫","hòuwèi","Zagueiro / defensor","Defender"],
-  ["中后卫","zhōnghòuwèi","Zagueiro central","Centre-back"],
-  ["边后卫","biānhòuwèi","Lateral","Full-back"],
-  ["后腰","hòuyāo","Volante","Defensive midfielder"],
-  ["中场","zhōngchǎng","Meio-campo / meia","Midfield / midfielder"],
-  ["前腰","qiányāo","Meia armador / camisa 10","Attacking midfielder (number ten)"],
-  ["边锋","biānfēng","Ponta","Winger"],
-  ["前锋","qiánfēng","Atacante","Striker"]
+  ["守门员","shǒuményuán","Goleiro","Goalkeeper (keeper)","Portero / arquero","Portiere","Gardien de but","Kaleci"],
+  ["后卫","hòuwèi","Zagueiro / defensor","Defender","Defensa","Difensore","Défenseur","Defans"],
+  ["中后卫","zhōnghòuwèi","Zagueiro central","Centre-back","Defensa central","Difensore centrale","Défenseur central","Stoper"],
+  ["边后卫","biānhòuwèi","Lateral","Full-back","Lateral","Terzino","Latéral","Bek"],
+  ["后腰","hòuyāo","Volante","Defensive midfielder","Pivote / mediocentro defensivo","Mediano","Milieu défensif","Defansif orta saha"],
+  ["中场","zhōngchǎng","Meio-campo / meia","Midfield / midfielder","Mediocampo / centrocampista","Centrocampo / centrocampista","Milieu de terrain","Orta saha"],
+  ["前腰","qiányāo","Meia armador / camisa 10","Attacking midfielder (number ten)","Mediapunta (el diez)","Trequartista (il dieci)","Meneur de jeu (le numéro dix)","Ofansif orta saha (10 numara)"],
+  ["边锋","biānfēng","Ponta","Winger","Extremo","Esterno offensivo / ala","Ailier","Kanat"],
+  ["前锋","qiánfēng","Atacante","Striker","Delantero","Attaccante","Attaquant","Forvet"]
 ]},
 { id:"pes", titulo:"Pessoas e funções", itens:[
-  ["球员","qiúyuán","Jogador","Player"],
-  ["队长","duìzhǎng","Capitão","Captain"],
-  ["教练","jiàoliàn","Técnico","Manager / coach"],
-  ["裁判","cáipàn","Árbitro","Referee (ref)"],
-  ["替补","tìbǔ","Reserva","Substitute (sub)"]
+  ["球员","qiúyuán","Jogador","Player","Jugador","Giocatore","Joueur","Oyuncu"],
+  ["队长","duìzhǎng","Capitão","Captain","Capitán","Capitano","Capitaine","Kaptan"],
+  ["教练","jiàoliàn","Técnico","Manager / coach","Entrenador","Allenatore","Entraîneur","Teknik direktör / antrenör"],
+  ["裁判","cáipàn","Árbitro","Referee (ref)","Árbitro","Arbitro","Arbitre","Hakem"],
+  ["替补","tìbǔ","Reserva","Substitute (sub)","Suplente","Riserva","Remplaçant","Yedek oyuncu"]
 ]},
 { id:"aco", titulo:"Ações em campo", itens:[
-  ["传球","chuánqiú","Passe","Pass"],
-  ["射门","shèmén","Chute","Shot"],
-  ["进球","jìnqiú","Gol (marcado)","Goal (scored)"],
-  ["球门","qiúmén","Meta / trave","Goal (the posts)"],
-  ["盘带","pándài","Drible","Dribble"],
-  ["头球","tóuqiú","Cabeceio","Header"],
-  ["抢断","qiǎngduàn","Desarme","Tackle"],
-  ["传中","chuánzhōng","Cruzamento","Cross"],
-  ["扑救","pūjiù","Defesa (do goleiro)","Save"],
-  ["角球","jiǎoqiú","Escanteio","Corner"],
-  ["犯规","fànguī","Falta","Foul"],
-  ["点球","diǎnqiú","Pênalti","Penalty"],
-  ["越位","yuèwèi","Impedimento","Offside"],
-  ["黄牌","huángpái","Cartão amarelo","Yellow card"],
-  ["红牌","hóngpái","Cartão vermelho","Red card"]
+  ["传球","chuánqiú","Passe","Pass","Pase","Passaggio","Passe","Pas"],
+  ["射门","shèmén","Chute","Shot","Disparo / tiro","Tiro","Tir","Şut"],
+  ["进球","jìnqiú","Gol (marcado)","Goal (scored)","Gol (marcado)","Gol (segnato)","But (marqué)","Gol (atılan)"],
+  ["球门","qiúmén","Meta / trave","Goal (the posts)","Portería","Porta","But (la cage)","Kale"],
+  ["盘带","pándài","Drible","Dribble","Regate","Dribbling","Dribble","Dribling"],
+  ["头球","tóuqiú","Cabeceio","Header","Cabezazo","Colpo di testa","Tête","Kafa vuruşu"],
+  ["抢断","qiǎngduàn","Desarme","Tackle","Entrada / robo de balón","Contrasto","Tacle","Top kapma"],
+  ["传中","chuánzhōng","Cruzamento","Cross","Centro","Cross","Centre","Orta"],
+  ["扑救","pūjiù","Defesa (do goleiro)","Save","Parada","Parata","Arrêt","Kurtarış"],
+  ["角球","jiǎoqiú","Escanteio","Corner","Córner / saque de esquina","Calcio d'angolo","Corner","Korner"],
+  ["犯规","fànguī","Falta","Foul","Falta","Fallo","Faute","Faul"],
+  ["点球","diǎnqiú","Pênalti","Penalty","Penalti","Rigore","Penalty","Penaltı"],
+  ["越位","yuèwèi","Impedimento","Offside","Fuera de juego","Fuorigioco","Hors-jeu","Ofsayt"],
+  ["黄牌","huángpái","Cartão amarelo","Yellow card","Tarjeta amarilla","Cartellino giallo","Carton jaune","Sarı kart"],
+  ["红牌","hóngpái","Cartão vermelho","Red card","Tarjeta roja","Cartellino rosso","Carton rouge","Kırmızı kart"]
 ]},
 { id:"tat", titulo:"Tática", itens:[
-  ["阵型","zhènxíng","Formação","Formation"],
-  ["四四二","sì sì èr","4-4-2","Four-four-two"],
-  ["防守","fángshǒu","Defesa","Defence"],
-  ["进攻","jìngōng","Ataque","Attack"],
-  ["反击","fǎnjī","Contra-ataque","Counter-attack"],
-  ["高位逼抢","gāowèi bīqiǎng","Pressão alta","High press"],
-  ["控球","kòngqiú","Posse de bola","Possession"],
-  ["压迫","yāpò","Pressão","Pressing"]
+  ["阵型","zhènxíng","Formação","Formation","Formación / esquema","Modulo","Formation / schéma","Diziliş"],
+  ["四四二","sì sì èr","4-4-2","Four-four-two","Cuatro-cuatro-dos","Quattro-quattro-due","Quatre-quatre-deux","Dört-dört-iki"],
+  ["防守","fángshǒu","Defesa","Defence","Defensa","Difesa","Défense","Savunma"],
+  ["进攻","jìngōng","Ataque","Attack","Ataque","Attacco","Attaque","Hücum"],
+  ["反击","fǎnjī","Contra-ataque","Counter-attack","Contraataque","Contropiede","Contre-attaque","Kontratak"],
+  ["高位逼抢","gāowèi bīqiǎng","Pressão alta","High press","Presión alta","Pressing alto","Pressing haut","Yüksek pres"],
+  ["控球","kòngqiú","Posse de bola","Possession","Posesión","Possesso palla","Possession","Topa sahip olma"],
+  ["压迫","yāpò","Pressão","Pressing","Presión","Pressing","Pressing","Pres"]
 ]},
 { id:"campo", titulo:"Campo e direções", itens:[
-  ["球场","qiúchǎng","Campo","Pitch"],
-  ["禁区","jìnqū","Grande área","Penalty area (the box)"],
-  ["左边","zuǒbiān","Esquerda","Left"],
-  ["右边","yòubiān","Direita","Right"],
-  ["中路","zhōnglù","Meio / pelo centro","Centre / through the middle"],
-  ["边路","biānlù","Lado do campo / corredor","Wing / flank"],
-  ["前场","qiánchǎng","Campo de ataque","Attacking half"],
-  ["后场","hòuchǎng","Campo de defesa","Own half"],
-  ["中线","zhōngxiàn","Linha do meio-campo","Halfway line"],
-  ["底线","dǐxiàn","Linha de fundo","Byline / goal line"],
-  ["边线","biānxiàn","Linha lateral","Touchline"],
-  ["门前","ménqián","Em frente ao gol","In front of goal"],
-  ["空档","kòngdàng","Espaço livre","Space / gap"]
+  ["球场","qiúchǎng","Campo","Pitch","Campo / cancha","Campo","Terrain","Saha"],
+  ["禁区","jìnqū","Grande área","Penalty area (the box)","Área grande / área","Area di rigore","Surface de réparation","Ceza sahası"],
+  ["左边","zuǒbiān","Esquerda","Left","Izquierda","Sinistra","Gauche","Sol"],
+  ["右边","yòubiān","Direita","Right","Derecha","Destra","Droite","Sağ"],
+  ["中路","zhōnglù","Meio / pelo centro","Centre / through the middle","Por el centro","Per il centro","Par le centre","Merkezden"],
+  ["边路","biānlù","Lado do campo / corredor","Wing / flank","Banda","Fascia","Aile","Kanat"],
+  ["前场","qiánchǎng","Campo de ataque","Attacking half","Campo rival / mitad ofensiva","Metà campo offensiva","Camp adverse","Rakip yarı saha"],
+  ["后场","hòuchǎng","Campo de defesa","Own half","Campo propio","Propria metà campo","Son propre camp","Kendi yarı sahamız"],
+  ["中线","zhōngxiàn","Linha do meio-campo","Halfway line","Línea de medio campo","Linea di metà campo","Ligne médiane","Orta çizgi"],
+  ["底线","dǐxiàn","Linha de fundo","Byline / goal line","Línea de fondo","Linea di fondo","Ligne de fond","Auta çıkış çizgisi / kale çizgisi"],
+  ["边线","biānxiàn","Linha lateral","Touchline","Línea de banda","Linea laterale","Ligne de touche","Yan çizgi"],
+  ["门前","ménqián","Em frente ao gol","In front of goal","Delante de la portería","Davanti alla porta","Devant le but","Kale önü"],
+  ["空档","kòngdàng","Espaço livre","Space / gap","Espacio libre","Spazio libero","Espace libre","Boş alan"]
 ]},
 { id:"equip", titulo:"Equipamento", itens:[
-  ["足球","zúqiú","Bola / futebol","Football"],
-  ["球衣","qiúyī","Camisa / uniforme","Shirt / kit"],
-  ["足球鞋","zúqiúxié","Chuteira","Football boots"],
-  ["护腿板","hùtuǐbǎn","Caneleira","Shin pads"],
-  ["守门员手套","shǒuményuán shǒutào","Luvas de goleiro","Goalkeeper gloves"],
-  ["球袜","qiúwà","Meiões","Socks"],
-  ["球网","qiúwǎng","Rede","Net"],
-  ["哨子","shàozi","Apito","Whistle"]
+  ["足球","zúqiú","Bola / futebol","Football","Balón / fútbol","Pallone / calcio","Ballon / football","Futbol topu"],
+  ["球衣","qiúyī","Camisa / uniforme","Shirt / kit","Camiseta / equipación","Maglia","Maillot","Forma"],
+  ["足球鞋","zúqiúxié","Chuteira","Football boots","Botas de fútbol","Scarpini","Chaussures de foot","Krampon"],
+  ["护腿板","hùtuǐbǎn","Caneleira","Shin pads","Espinilleras","Parastinchi","Protège-tibias","Tekmelik"],
+  ["守门员手套","shǒuményuán shǒutào","Luvas de goleiro","Goalkeeper gloves","Guantes de portero","Guanti da portiere","Gants de gardien","Kaleci eldiveni"],
+  ["球袜","qiúwà","Meiões","Socks","Medias / calcetines","Calzettoni","Chaussettes","Çorap"],
+  ["球网","qiúwǎng","Rede","Net","Red","Rete","Filet","Ağ"],
+  ["哨子","shàozi","Apito","Whistle","Silbato / pito","Fischietto","Sifflet","Düdük"]
 ]},
 { id:"partida", titulo:"Partida e tempo", itens:[
-  ["开球","kāiqiú","Pontapé inicial","Kick-off"],
-  ["上半场","shàngbànchǎng","Primeiro tempo","First half"],
-  ["下半场","xiàbànchǎng","Segundo tempo","Second half"],
-  ["中场休息","zhōngchǎng xiūxi","Intervalo","Half-time"],
-  ["补时","bǔshí","Acréscimos","Stoppage time"],
-  ["加时赛","jiāshísài","Prorrogação","Extra time"],
-  ["点球大战","diǎnqiú dàzhàn","Disputa de pênaltis","Penalty shootout"],
-  ["终场哨声","zhōngchǎng shàoshēng","Apito final","Full-time whistle"],
-  ["任意球","rènyìqiú","Tiro livre / falta","Free kick"],
-  ["界外球","jièwàiqiú","Lateral (arremesso)","Throw-in"],
-  ["球门球","qiúményqiú","Tiro de meta","Goal kick"],
-  ["比分","bǐfēn","Placar","Score"],
-  ["平局","píngjú","Empate","Draw"],
-  ["赢了","yíng le","Ganhou / vencemos","Won"],
-  ["输了","shū le","Perdeu / perdemos","Lost"]
+  ["开球","kāiqiú","Pontapé inicial","Kick-off","Saque inicial","Calcio d'inizio","Coup d'envoi","Başlama vuruşu"],
+  ["上半场","shàngbànchǎng","Primeiro tempo","First half","Primera parte / primer tiempo","Primo tempo","Première mi-temps","İlk yarı"],
+  ["下半场","xiàbànchǎng","Segundo tempo","Second half","Segunda parte / segundo tiempo","Secondo tempo","Deuxième mi-temps","İkinci yarı"],
+  ["中场休息","zhōngchǎng xiūxi","Intervalo","Half-time","Descanso / medio tiempo","Intervallo","Mi-temps","Devre arası"],
+  ["补时","bǔshí","Acréscimos","Stoppage time","Tiempo añadido / descuento","Tempo di recupero","Temps additionnel","Uzatma süresi (ek süre)"],
+  ["加时赛","jiāshísài","Prorrogação","Extra time","Prórroga","Tempi supplementari","Prolongations","Uzatmalar"],
+  ["点球大战","diǎnqiú dàzhàn","Disputa de pênaltis","Penalty shootout","Tanda de penaltis","Calci di rigore","Tirs au but","Penaltı atışları"],
+  ["终场哨声","zhōngchǎng shàoshēng","Apito final","Full-time whistle","Pitido final","Fischio finale","Coup de sifflet final","Maç sonu düdüğü"],
+  ["任意球","rènyìqiú","Tiro livre / falta","Free kick","Tiro libre / falta","Calcio di punizione","Coup franc","Serbest vuruş"],
+  ["界外球","jièwàiqiú","Lateral (arremesso)","Throw-in","Saque de banda","Rimessa laterale","Touche","Taç atışı"],
+  ["球门球","qiúményqiú","Tiro de meta","Goal kick","Saque de puerta","Rinvio dal fondo","Coup de pied de but (six mètres)","Kale vuruşu"],
+  ["比分","bǐfēn","Placar","Score","Marcador / resultado","Risultato","Score","Skor"],
+  ["平局","píngjú","Empate","Draw","Empate","Pareggio","Match nul","Beraberlik"],
+  ["赢了","yíng le","Ganhou / vencemos","Won","Ganó / ganamos","Ha vinto / abbiamo vinto","A gagné / on a gagné","Kazandı / kazandık"],
+  ["输了","shū le","Perdeu / perdemos","Lost","Perdió / perdimos","Ha perso / abbiamo perso","A perdu / on a perdu","Kaybetti / kaybettik"]
 ]},
 
 /* ---------------- FRASES (da mais para a menos importante) ---------------- */
 { g:"Frases do jogador — da mais para a menos importante", id:"f1", titulo:"① Essenciais em campo (críticas)", itens:[
-  ["我的球!","Wǒ de qiú!","É minha! (evita choque)","Mine!"],
-  ["后面有人!","Hòumiàn yǒu rén!","Tem marcação nas suas costas!","Man on!"],
-  ["传给我!","Chuán gěi wǒ!","Passa pra mim!","Pass it to me! / Give it here!"],
-  ["没人盯我!","Méi rén dīng wǒ!","Estou livre!","I'm free! / Unmarked!"],
-  ["你有时间!","Nǐ yǒu shíjiān!","Você tem tempo! (ninguém na marcação)","You've got time!"],
-  ["补位!","Bǔwèi!","Cobre!","Cover!"],
-  ["盯人!","Dīng rén!","Marca o homem!","Pick him up! / Mark up!"],
-  ["回防!","Huífáng!","Volta pra defender!","Get back! / Track back!"],
-  ["解围!","Jiěwéi!","Afasta! (rebate pra longe)","Clear it!"],
-  ["射门!","Shèmén!","Chuta!","Shoot!"],
-  ["小心!","Xiǎoxīn!","Cuidado!","Careful! / Watch out!"],
-  ["我来!","Wǒ lái!","Deixa comigo!","I've got it!"],
-  ["让过去!","Ràng guòqù!","Deixa passar!","Leave it! / Let it run!"],
-  ["转身!","Zhuǎnshēn!","Gira! (vira com a bola)","Turn!"],
-  ["跟上!","Gēn shàng!","Acompanha!","Stay with him! / Get tight!"],
-  ["抢第二落点!","Qiǎng dì'èr luòdiǎn!","Vai na segunda bola!","Second ball!"],
-  ["补射!","Bǔshè!","Aproveita o rebote!","Follow it up!"],
-  ["上!","Shàng!","Sobe! / Vai!","Get up there!"]
+  ["我的球!","Wǒ de qiú!","É minha! (evita choque)","Mine!","¡Mía!","Mia!","À moi !","Bende!"],
+  ["后面有人!","Hòumiàn yǒu rén!","Tem marcação nas suas costas!","Man on!","¡Tienes uno detrás!","Hai uno alle spalle!","Attention, derrière toi !","Arkanda biri var!"],
+  ["传给我!","Chuán gěi wǒ!","Passa pra mim!","Pass it to me! / Give it here!","¡Pásamela! / ¡Dámela!","Passamela! / Dai qua!","Passe-la-moi ! / Donne !","Pas ver! / Bana ver!"],
+  ["没人盯我!","Méi rén dīng wǒ!","Estou livre!","I'm free! / Unmarked!","¡Estoy desmarcado!","Sono smarcato!","Je suis démarqué !","Yalnızım! (markajsızım)"],
+  ["你有时间!","Nǐ yǒu shíjiān!","Você tem tempo! (ninguém na marcação)","You've got time!","¡Tienes tiempo!","Hai tempo!","Tu as le temps !","Vaktin var!"],
+  ["补位!","Bǔwèi!","Cobre!","Cover!","¡Cubre!","Copri!","Couvre !","Kapat! (boşluğu doldur)"],
+  ["盯人!","Dīng rén!","Marca o homem!","Pick him up! / Mark up!","¡Marca a tu hombre!","Prendi il tuo uomo!","Marque ton homme !","Adamını tut!"],
+  ["回防!","Huífáng!","Volta pra defender!","Get back! / Track back!","¡Repliega!","Rientra!","Repli !","Geri dön!"],
+  ["解围!","Jiěwéi!","Afasta! (rebate pra longe)","Clear it!","¡Despeja!","Spazza!","Dégage !","Uzaklaştır!"],
+  ["射门!","Shèmén!","Chuta!","Shoot!","¡Dispara!","Tira!","Tire !","Vur!"],
+  ["小心!","Xiǎoxīn!","Cuidado!","Careful! / Watch out!","¡Cuidado!","Attenzione!","Attention !","Dikkat!"],
+  ["我来!","Wǒ lái!","Deixa comigo!","I've got it!","¡Voy yo!","Ci penso io!","Je l'ai !","Bende, ben alıyorum!"],
+  ["让过去!","Ràng guòqù!","Deixa passar!","Leave it! / Let it run!","¡Déjala pasar!","Lasciala!","Laisse-la passer !","Bırak geçsin!"],
+  ["转身!","Zhuǎnshēn!","Gira! (vira com a bola)","Turn!","¡Date la vuelta!","Girati!","Retourne-toi !","Dön!"],
+  ["跟上!","Gēn shàng!","Acompanha!","Stay with him! / Get tight!","¡Pégate a él!","Stagli addosso!","Reste sur lui !","Yapış ona!"],
+  ["抢第二落点!","Qiǎng dì'èr luòdiǎn!","Vai na segunda bola!","Second ball!","¡Segunda jugada!","Seconda palla!","Deuxième ballon !","İkinci topa!"],
+  ["补射!","Bǔshè!","Aproveita o rebote!","Follow it up!","¡Al rechace!","Sulla ribattuta!","Sur le rebond !","Dönen topa!"],
+  ["上!","Shàng!","Sobe! / Vai!","Get up there!","¡Sube!","Sali!","Monte !","Çık! / Yüksel!"]
 ]},
 { id:"f2", titulo:"② Coordenação tática", itens:[
-  ["保持阵型!","Bǎochí zhènxíng!","Mantém a formação!","Keep your shape!"],
-  ["注意越位!","Zhùyì yuèwèi!","Atenção ao impedimento!","Watch the offside!"],
-  ["压上!","Yā shàng!","Sobe a linha! / Avança em bloco!","Push up!"],
-  ["收缩!","Shōusuō!","Fecha! (compacta o time)","Squeeze in! / Tighten up!"],
-  ["逼抢!","Bīqiǎng!","Pressiona!","Press!"],
-  ["换边!","Huàn biān!","Inverte o jogo!","Switch it!"],
-  ["传脚下!","Chuán jiǎoxià!","Passa no pé!","To feet!"],
-  ["传身后!","Chuán shēnhòu!","Passa nas costas da defesa!","Play it in behind!"],
-  ["回传!","Huíchuán!","Devolve! (passe de volta)","Play it back!"],
-  ["一脚出球!","Yī jiǎo chū qiú!","De primeira!","First time! / One-touch!"],
-  ["二过一!","Èr guò yī!","Tabela! (um-dois)","One-two!"],
-  ["拉开!","Lākāi!","Abre! (dá amplitude)","Stretch it! / Spread out!"],
-  ["内切!","Nèiqiè!","Corta pra dentro!","Cut inside!"],
-  ["下底!","Xiàdǐ!","Vai à linha de fundo!","Get to the byline!"],
-  ["停球!","Tíng qiú!","Domina!","Take it down! / Control it!"],
-  ["稳住!","Wěnzhù!","Calma! / Segura!","Steady! / Calm down!"],
-  ["快点!","Kuài diǎn!","Rápido!","Hurry up! / Quick!"],
-  ["谁盯人?","Shéi dīng rén?","Quem marca quem?","Who's picking up who?"]
+  ["保持阵型!","Bǎochí zhènxíng!","Mantém a formação!","Keep your shape!","¡Mantén la formación!","Restiamo in posizione!","Restez en place !","Dizilişi koruyun!"],
+  ["注意越位!","Zhùyì yuèwèi!","Atenção ao impedimento!","Watch the offside!","¡Ojo con el fuera de juego!","Attenzione al fuorigioco!","Attention au hors-jeu !","Ofsayta dikkat!"],
+  ["压上!","Yā shàng!","Sobe a linha! / Avança em bloco!","Push up!","¡Sube la línea!","Alza la linea!","Montez la ligne !","Hattı yükseltin!"],
+  ["收缩!","Shōusuō!","Fecha! (compacta o time)","Squeeze in! / Tighten up!","¡Cierra el espacio!","Restiamo compatti!","Resserrez !","Sıkışın!"],
+  ["逼抢!","Bīqiǎng!","Pressiona!","Press!","¡Presiona!","Pressa!","Pressez !","Pres yap!"],
+  ["换边!","Huàn biān!","Inverte o jogo!","Switch it!","¡Cambia el juego!","Cambia gioco!","Renverse le jeu !","Oyunu aç! (karşı kanada)"],
+  ["传脚下!","Chuán jiǎoxià!","Passa no pé!","To feet!","¡Al pie!","Sui piedi!","Dans les pieds !","Ayağıma!"],
+  ["传身后!","Chuán shēnhòu!","Passa nas costas da defesa!","Play it in behind!","¡A la espalda de la defensa!","Dietro la difesa!","Dans le dos de la défense !","Arkaya at!"],
+  ["回传!","Huíchuán!","Devolve! (passe de volta)","Play it back!","¡Devuélvela!","Dai indietro!","En retrait !","Geri pas!"],
+  ["一脚出球!","Yī jiǎo chū qiú!","De primeira!","First time! / One-touch!","¡A un toque!","Di prima!","En une touche !","Tek dokunuş!"],
+  ["二过一!","Èr guò yī!","Tabela! (um-dois)","One-two!","¡Pared!","Uno-due!","Une-deux !","Duvar pası!"],
+  ["拉开!","Lākāi!","Abre! (dá amplitude)","Stretch it! / Spread out!","¡Abre el campo!","Allarga il campo!","Ouvrez le jeu !","Alanı genişletin!"],
+  ["内切!","Nèiqiè!","Corta pra dentro!","Cut inside!","¡Corta hacia dentro!","Accentrati!","Repique à l'intérieur !","İçeri kes!"],
+  ["下底!","Xiàdǐ!","Vai à linha de fundo!","Get to the byline!","¡A la línea de fondo!","Vai sul fondo!","Va sur la ligne de fond !","Çizgiye in!"],
+  ["停球!","Tíng qiú!","Domina!","Take it down! / Control it!","¡Controla!","Stoppa!","Contrôle !","Topu kontrol et!"],
+  ["稳住!","Wěnzhù!","Calma! / Segura!","Steady! / Calm down!","¡Tranquilo! / ¡Con calma!","Calma!","Du calme !","Sakin ol!"],
+  ["快点!","Kuài diǎn!","Rápido!","Hurry up! / Quick!","¡Rápido!","Veloce!","Vite !","Çabuk!"],
+  ["谁盯人?","Shéi dīng rén?","Quem marca quem?","Who's picking up who?","¿Quién marca a quién?","Chi marca chi?","Qui marque qui ?","Kim kimi tutuyor?"]
 ]},
 { id:"f3", titulo:"③ Defesa e marcação", itens:[
-  ["盯住十号!","Dīngzhù shí hào!","Marca o 10!","Pick up number ten!"],
-  ["换人盯!","Huàn rén dīng!","Troca de marcação!","Switch!"],
-  ["别让他转身!","Bié ràng tā zhuǎnshēn!","Não deixa ele virar!","Don't let him turn!"],
-  ["逼他走边路!","Bī tā zǒu biānlù!","Empurra ele pro lado!","Show him wide!"],
-  ["别乱抢!","Bié luàn qiǎng!","Não entra de qualquer jeito!","Don't dive in!"],
-  ["守住中路!","Shǒuzhù zhōnglù!","Fecha o meio!","Protect the middle!"],
-  ["往回退!","Wǎng huí tuì!","Recua!","Drop back!"],
-  ["站好位置!","Zhàn hǎo wèizhì!","Posiciona direito!","Get into position!"],
-  ["盯住高个子!","Dīngzhù gāogèzi!","Marca o mais alto!","Pick up the tall one!"]
+  ["盯住十号!","Dīngzhù shí hào!","Marca o 10!","Pick up number ten!","¡Marca al diez!","Marca il dieci!","Marque le dix !","On numarayı tut!"],
+  ["换人盯!","Huàn rén dīng!","Troca de marcação!","Switch!","¡Cambio de marca!","Cambio!","On change !","Adam değiştirin!"],
+  ["别让他转身!","Bié ràng tā zhuǎnshēn!","Não deixa ele virar!","Don't let him turn!","¡No le dejes girarse!","Non farlo girare!","Ne le laisse pas se retourner !","Dönmesine izin verme!"],
+  ["逼他走边路!","Bī tā zǒu biānlù!","Empurra ele pro lado!","Show him wide!","¡Empújalo a la banda!","Mandalo sulla fascia!","Pousse-le vers l'aile !","Onu kanada yönlendir!"],
+  ["别乱抢!","Bié luàn qiǎng!","Não entra de qualquer jeito!","Don't dive in!","¡No entres a lo loco!","Non buttarti dentro!","Ne te jette pas !","Pervasızca girme!"],
+  ["守住中路!","Shǒuzhù zhōnglù!","Fecha o meio!","Protect the middle!","¡Cierra el centro!","Chiudi il centro!","Ferme l'axe !","Merkezi kapat!"],
+  ["往回退!","Wǎng huí tuì!","Recua!","Drop back!","¡Retrocede!","Arretra!","Recule !","Geri çekil!"],
+  ["站好位置!","Zhàn hǎo wèizhì!","Posiciona direito!","Get into position!","¡Colócate bien!","Mettiti in posizione!","Place-toi bien !","Yerini al!"],
+  ["盯住高个子!","Dīngzhù gāogèzi!","Marca o mais alto!","Pick up the tall one!","¡Marca al más alto!","Marca il più alto!","Marque le plus grand !","Uzun boylu olanı tut!"]
 ]},
 { id:"f4", titulo:"④ Ataque e construção", itens:[
-  ["往前传!","Wǎng qián chuán!","Toca pra frente!","Play it forward!"],
-  ["直塞!","Zhísāi!","Enfia a bola! (passe em profundidade)","Through ball!"],
-  ["传中!","Chuánzhōng!","Cruza!","Cross it!"],
-  ["远射!","Yuǎnshè!","Chuta de longe!","Have a go! (shoot from distance)"],
-  ["保持控球!","Bǎochí kòngqiú!","Mantém a posse!","Keep the ball!"],
-  ["慢慢来!","Mànmàn lái!","Sem pressa!","Take your time!"],
-  ["过掉他!","Guòdiào tā!","Passa por ele!","Take him on!"],
-  ["带球!","Dàiqiú!","Conduz! (vai com a bola)","Run with it!"],
-  ["别带了,传!","Bié dài le, chuán!","Chega de driblar, passa!","Stop dribbling, pass it!"],
-  ["有空档!","Yǒu kòngdàng!","Tem espaço!","There's space!"],
-  ["打反击!","Dǎ fǎnjī!","Contra-ataque!","On the break!"]
+  ["往前传!","Wǎng qián chuán!","Toca pra frente!","Play it forward!","¡Juega hacia delante!","Gioca in avanti!","Joue vers l'avant !","İleri oyna!"],
+  ["直塞!","Zhísāi!","Enfia a bola! (passe em profundidade)","Through ball!","¡Pase al hueco!","Filtrante!","Passe en profondeur !","Ara pası!"],
+  ["传中!","Chuánzhōng!","Cruza!","Cross it!","¡Centra!","Metti in mezzo!","Centre !","Ortala!"],
+  ["远射!","Yuǎnshè!","Chuta de longe!","Have a go! (shoot from distance)","¡Tira de lejos!","Tira da fuori!","Tire de loin !","Uzaktan vur!"],
+  ["保持控球!","Bǎochí kòngqiú!","Mantém a posse!","Keep the ball!","¡Mantén el balón!","Tieni palla!","Garde le ballon !","Topu koru!"],
+  ["慢慢来!","Mànmàn lái!","Sem pressa!","Take your time!","¡Sin prisa!","Senza fretta!","Prends ton temps !","Acele etme!"],
+  ["过掉他!","Guòdiào tā!","Passa por ele!","Take him on!","¡Regátalo!","Dribblalo!","Dribble-le !","Geç onu!"],
+  ["带球!","Dàiqiú!","Conduz! (vai com a bola)","Run with it!","¡Conduce el balón!","Conduci palla!","Porte le ballon !","Topu sür!"],
+  ["别带了,传!","Bié dài le, chuán!","Chega de driblar, passa!","Stop dribbling, pass it!","¡Deja de regatear, pasa!","Basta dribblare, passa!","Arrête de dribbler, passe !","Dripling yapma, pas ver!"],
+  ["有空档!","Yǒu kòngdàng!","Tem espaço!","There's space!","¡Hay espacio!","C'è spazio!","Il y a de l'espace !","Boşluk var!"],
+  ["打反击!","Dǎ fǎnjī!","Contra-ataque!","On the break!","¡Contraataque!","Contropiede!","Contre-attaque !","Kontratak!"]
 ]},
 { id:"f5", titulo:"⑤ Bola parada", itens:[
-  ["我们的角球!","Wǒmen de jiǎoqiú!","Nosso escanteio!","Our corner!"],
-  ["近门柱!","Jìn ménzhù!","Primeiro pau!","Near post!"],
-  ["远门柱!","Yuǎn ménzhù!","Segundo pau!","Far post!"],
-  ["排人墙!","Pái rénqiáng!","Forma a barreira!","Make a wall!"],
-  ["我来罚!","Wǒ lái fá!","Eu cobro!","I'll take it!"],
-  ["谁罚点球?","Shéi fá diǎnqiú?","Quem bate o pênalti?","Who's taking the penalty?"],
-  ["快发界外球!","Kuài fā jièwàiqiú!","Cobra o lateral rápido!","Quick throw!"],
-  ["我们的界外球!","Wǒmen de jièwàiqiú!","O lateral é nosso!","Our throw-in!"]
+  ["我们的角球!","Wǒmen de jiǎoqiú!","Nosso escanteio!","Our corner!","¡Es nuestro córner!","Il corner è nostro!","Corner pour nous !","Korner bizim!"],
+  ["近门柱!","Jìn ménzhù!","Primeiro pau!","Near post!","¡Primer palo!","Primo palo!","Premier poteau !","Ön direk!"],
+  ["远门柱!","Yuǎn ménzhù!","Segundo pau!","Far post!","¡Segundo palo!","Secondo palo!","Deuxième poteau !","Arka direk!"],
+  ["排人墙!","Pái rénqiáng!","Forma a barreira!","Make a wall!","¡Barrera!","Barriera!","Le mur !","Duvar!"],
+  ["我来罚!","Wǒ lái fá!","Eu cobro!","I'll take it!","¡Lo tiro yo!","Lo batto io!","Je le tire !","Ben kullanırım!"],
+  ["谁罚点球?","Shéi fá diǎnqiú?","Quem bate o pênalti?","Who's taking the penalty?","¿Quién tira el penalti?","Chi tira il rigore?","Qui tire le penalty ?","Penaltıyı kim atıyor?"],
+  ["快发界外球!","Kuài fā jièwàiqiú!","Cobra o lateral rápido!","Quick throw!","¡Saca rápido de banda!","Rimessa veloce!","Touche rapide !","Hızlı taç at!"],
+  ["我们的界外球!","Wǒmen de jièwàiqiú!","O lateral é nosso!","Our throw-in!","¡Saque de banda nuestro!","Rimessa nostra!","Touche pour nous !","Taç bizim!"]
 ]},
 { id:"f6", titulo:"⑥ Goleiro (comunicação)", itens:[
-  ["门将的球!","Ménjiàng de qiú!","Bola do goleiro!","Keeper's!"],
-  ["我出来了!","Wǒ chūlái le!","Estou saindo!","I'm coming!"],
-  ["别出来!","Bié chūlái!","Fica aí! (não sai)","Stay there!"],
-  ["守好近门柱!","Shǒuhǎo jìn ménzhù!","Cobre o primeiro pau!","Cover the near post!"],
-  ["回传给门将!","Huíchuán gěi ménjiàng!","Recua pro goleiro!","Play it back to the keeper!"]
+  ["门将的球!","Ménjiàng de qiú!","Bola do goleiro!","Keeper's!","¡Del portero!","Del portiere!","Au gardien !","Kalecinin topu!"],
+  ["我出来了!","Wǒ chūlái le!","Estou saindo!","I'm coming!","¡Salgo!","Esco!","Je sors !","Çıkıyorum!"],
+  ["别出来!","Bié chūlái!","Fica aí! (não sai)","Stay there!","¡Quédate ahí!","Resta lì!","Reste là !","Çıkma, orada kal!"],
+  ["守好近门柱!","Shǒuhǎo jìn ménzhù!","Cobre o primeiro pau!","Cover the near post!","¡Cubre el primer palo!","Copri il primo palo!","Couvre le premier poteau !","Ön direği kapat!"],
+  ["回传给门将!","Huíchuán gěi ménjiàng!","Recua pro goleiro!","Play it back to the keeper!","¡Pásasela al portero!","Dai indietro al portiere!","Remets au gardien !","Kaleciye geri ver!"]
 ]},
 { id:"f7", titulo:"⑦ Árbitro e incidentes", itens:[
-  ["裁判,他犯规了!","Cáipàn, tā fànguī le!","Juiz, foi falta!","Ref, that's a foul!"],
-  ["手球!","Shǒuqiú!","Mão na bola!","Handball!"],
-  ["越位了吗?","Yuèwèi le ma?","Foi impedimento?","Was that offside?"],
-  ["球出界了!","Qiú chūjiè le!","A bola saiu!","Ball's out!"],
-  ["我受伤了!","Wǒ shòushāng le!","Me machuquei!","I'm injured! / I'm hurt!"],
-  ["请叫队医!","Qǐng jiào duìyī!","Chama o médico!","Get the physio!"],
-  ["我需要换人。","Wǒ xūyào huànrén.","Preciso ser substituído.","I need to come off."]
+  ["裁判,他犯规了!","Cáipàn, tā fànguī le!","Juiz, foi falta!","Ref, that's a foul!","¡Árbitro, es falta!","Arbitro, è fallo!","Arbitre, c'est une faute !","Hakem, faul!"],
+  ["手球!","Shǒuqiú!","Mão na bola!","Handball!","¡Mano!","Mano!","Main !","Eliyle oynadı!"],
+  ["越位了吗?","Yuèwèi le ma?","Foi impedimento?","Was that offside?","¿Era fuera de juego?","Era fuorigioco?","C'était hors-jeu ?","Ofsayt mıydı?"],
+  ["球出界了!","Qiú chūjiè le!","A bola saiu!","Ball's out!","¡Balón fuera!","Palla fuori!","Le ballon est sorti !","Top dışarıda!"],
+  ["我受伤了!","Wǒ shòushāng le!","Me machuquei!","I'm injured! / I'm hurt!","¡Estoy lesionado!","Mi sono fatto male!","Je suis blessé !","Sakatlandım!"],
+  ["请叫队医!","Qǐng jiào duìyī!","Chama o médico!","Get the physio!","¡Llamad al fisio!","Chiamate il medico!","Appelez le soigneur !","Doktoru çağırın!"],
+  ["我需要换人。","Wǒ xūyào huànrén.","Preciso ser substituído.","I need to come off.","Tengo que salir.","Devo uscire.","Je dois sortir.","Oyundan çıkmam lazım."]
 ]},
 { id:"f8", titulo:"⑧ Espírito de equipe", itens:[
-  ["加油!","Jiāyóu!","Força! / Bora!","Come on!"],
-  ["干得好!","Gàn de hǎo!","Bem feito!","Well done!"],
-  ["打得漂亮!","Dǎ de piàoliang!","Jogou bonito!","Well played!"],
-  ["别放弃!","Bié fàngqì!","Não desiste!","Don't give up!"],
-  ["对不起!","Duìbuqǐ!","Desculpa!","Sorry!"],
-  ["是我的错。","Shì wǒ de cuò.","Foi culpa minha.","My fault."],
-  ["没关系!","Méi guānxi!","Sem problema!","No worries!"],
-  ["谢谢!","Xièxie!","Valeu!","Cheers! / Thanks!"]
+  ["加油!","Jiāyóu!","Força! / Bora!","Come on!","¡Vamos!","Forza!","Allez !","Hadi!"],
+  ["干得好!","Gàn de hǎo!","Bem feito!","Well done!","¡Bien hecho!","Ben fatto!","Bien joué !","Aferin! / Helal!"],
+  ["打得漂亮!","Dǎ de piàoliang!","Jogou bonito!","Well played!","¡Bien jugado!","Bella giocata!","Beau jeu !","Güzel oyun!"],
+  ["别放弃!","Bié fàngqì!","Não desiste!","Don't give up!","¡No te rindas!","Non mollare!","Ne lâche rien !","Pes etme!"],
+  ["对不起!","Duìbuqǐ!","Desculpa!","Sorry!","¡Perdón!","Scusa!","Désolé !","Pardon! / Özür dilerim!"],
+  ["是我的错。","Shì wǒ de cuò.","Foi culpa minha.","My fault.","Fue culpa mía.","È colpa mia.","C'est ma faute.","Benim hatam."],
+  ["没关系!","Méi guānxi!","Sem problema!","No worries!","¡No pasa nada!","Tranquillo!","Pas de souci !","Sorun değil!"],
+  ["谢谢!","Xièxie!","Valeu!","Cheers! / Thanks!","¡Gracias!","Grazie!","Merci !","Teşekkürler!"]
 ]},
 { id:"f9", titulo:"⑨ Apresentação e treino", itens:[
-  ["我可以加入吗?","Wǒ kěyǐ jiārù ma?","Posso entrar no jogo?","Can I join in?"],
-  ["我是新来的。","Wǒ shì xīn lái de.","Sou novo aqui.","I'm new here."],
-  ["我踢中后卫。","Wǒ tī zhōnghòuwèi.","Jogo de zagueiro.","I play centre-back."],
-  ["我惯用右脚。","Wǒ guànyòng yòu jiǎo.","Sou destro.","I'm right-footed."],
-  ["几点训练?","Jǐ diǎn xùnliàn?","Que horas é o treino?","What time is training?"],
-  ["我需要热身。","Wǒ xūyào rèshēn.","Preciso aquecer.","I need to warm up."],
-  ["哪里有水?","Nǎlǐ yǒu shuǐ?","Onde tem água?","Where can I get some water?"]
+  ["我可以加入吗?","Wǒ kěyǐ jiārù ma?","Posso entrar no jogo?","Can I join in?","¿Puedo unirme al partido?","Posso unirmi alla partita?","Je peux me joindre à vous ?","Oyuna katılabilir miyim?"],
+  ["我是新来的。","Wǒ shì xīn lái de.","Sou novo aqui.","I'm new here.","Soy nuevo aquí.","Sono nuovo qui.","Je suis nouveau ici.","Buraya yeniyim."],
+  ["我踢中后卫。","Wǒ tī zhōnghòuwèi.","Jogo de zagueiro.","I play centre-back.","Juego de central.","Gioco difensore centrale.","Je joue défenseur central.","Stoper oynuyorum."],
+  ["我惯用右脚。","Wǒ guànyòng yòu jiǎo.","Sou destro.","I'm right-footed.","Soy diestro.","Sono destro.","Je suis droitier.","Sağ ayaklıyım."],
+  ["几点训练?","Jǐ diǎn xùnliàn?","Que horas é o treino?","What time is training?","¿A qué hora es el entrenamiento?","A che ora è l'allenamento?","À quelle heure est l'entraînement ?","Antrenman saat kaçta?"],
+  ["我需要热身。","Wǒ xūyào rèshēn.","Preciso aquecer.","I need to warm up.","Necesito calentar.","Devo scaldarmi.","J'ai besoin de m'échauffer.","Isınmam lazım."],
+  ["哪里有水?","Nǎlǐ yǒu shuǐ?","Onde tem água?","Where can I get some water?","¿Dónde puedo conseguir agua?","Dove posso prendere dell'acqua?","Où puis-je trouver de l'eau ?","Su nereden alabilirim?"]
 ]},
 { id:"f10", titulo:"⑩ Organizando o jogo e conhecendo gente", itens:[
-  ["你会说英语吗?","Nǐ huì shuō Yīngyǔ ma?","Você fala inglês?","Do you speak English?"],
-  ["请说慢一点。","Qǐng shuō màn yīdiǎn.","Fala mais devagar, por favor.","Could you speak slower, please?"],
-  ["请再说一遍。","Qǐng zài shuō yī biàn.","Pode repetir, por favor?","Could you say that again?"],
-  ["我的中文不太好。","Wǒ de Zhōngwén bù tài hǎo.","Meu chinês não é muito bom.","My Chinese isn't great."],
-  ["你叫什么名字?","Nǐ jiào shénme míngzi?","Qual é o seu nome?","What's your name?"],
-  ["你从哪里来?","Nǐ cóng nǎlǐ lái?","De onde você é?","Where are you from?"],
-  ["我来自巴西。","Wǒ láizì Bāxī.","Sou do Brasil.","I'm from Brazil."],
-  ["很高兴认识你。","Hěn gāoxìng rènshi nǐ.","Prazer em conhecer você.","Nice to meet you."],
-  ["我们分成两队吧。","Wǒmen fēnchéng liǎng duì ba.","Vamos dividir em dois times.","Let's split into two teams."],
-  ["你在哪一队?","Nǐ zài nǎ yī duì?","Em qual time você está?","Which team are you on?"],
-  ["几个人一队?","Jǐ gè rén yī duì?","Quantos por time?","How many a side?"],
-  ["先进五球的赢。","Xiān jìn wǔ qiú de yíng.","Quem fizer cinco gols primeiro ganha.","First to five wins."],
-  ["再踢一场吧?","Zài tī yī chǎng ba?","Mais uma partida?","Fancy another game?"],
-  ["今天踢得很开心。","Jīntiān tī de hěn kāixīn.","Me diverti muito hoje.","I really enjoyed that."],
-  ["明天还踢吗?","Míngtiān hái tī ma?","Vai ter jogo amanhã?","Are you playing tomorrow?"],
-  ["下次见!","Xiàcì jiàn!","Até a próxima!","See you next time!"]
+  ["你会说英语吗?","Nǐ huì shuō Yīngyǔ ma?","Você fala inglês?","Do you speak English?","¿Hablas inglés?","Parli inglese?","Tu parles anglais ?","İngilizce biliyor musun?"],
+  ["请说慢一点。","Qǐng shuō màn yīdiǎn.","Fala mais devagar, por favor.","Could you speak slower, please?","¿Puedes hablar más despacio, por favor?","Puoi parlare più lentamente, per favore?","Tu peux parler plus lentement, s'il te plaît ?","Biraz yavaş konuşur musun lütfen?"],
+  ["请再说一遍。","Qǐng zài shuō yī biàn.","Pode repetir, por favor?","Could you say that again?","¿Puedes repetirlo, por favor?","Puoi ripeterlo, per favore?","Tu peux répéter, s'il te plaît ?","Tekrar eder misin lütfen?"],
+  ["我的中文不太好。","Wǒ de Zhōngwén bù tài hǎo.","Meu chinês não é muito bom.","My Chinese isn't great.","Mi chino no es muy bueno.","Il mio cinese non è un granché.","Mon chinois n'est pas terrible.","Çincem pek iyi değil."],
+  ["你叫什么名字?","Nǐ jiào shénme míngzi?","Qual é o seu nome?","What's your name?","¿Cómo te llamas?","Come ti chiami?","Comment tu t'appelles ?","Adın ne?"],
+  ["你从哪里来?","Nǐ cóng nǎlǐ lái?","De onde você é?","Where are you from?","¿De dónde eres?","Di dove sei?","Tu viens d'où ?","Nerelisin?"],
+  ["我来自巴西。","Wǒ láizì Bāxī.","Sou do Brasil.","I'm from Brazil.","Soy de Brasil.","Vengo dal Brasile.","Je viens du Brésil.","Brezilyalıyım."],
+  ["很高兴认识你。","Hěn gāoxìng rènshi nǐ.","Prazer em conhecer você.","Nice to meet you.","Encantado de conocerte.","Piacere di conoscerti.","Ravi de te rencontrer.","Tanıştığımıza memnun oldum."],
+  ["我们分成两队吧。","Wǒmen fēnchéng liǎng duì ba.","Vamos dividir em dois times.","Let's split into two teams.","Vamos a hacer dos equipos.","Dividiamoci in due squadre.","Faisons deux équipes.","İki takıma ayrılalım."],
+  ["你在哪一队?","Nǐ zài nǎ yī duì?","Em qual time você está?","Which team are you on?","¿En qué equipo estás?","In che squadra sei?","Tu es dans quelle équipe ?","Hangi takımdasın?"],
+  ["几个人一队?","Jǐ gè rén yī duì?","Quantos por time?","How many a side?","¿Cuántos por equipo?","Quanti per squadra?","Combien par équipe ?","Takımda kaç kişi var?"],
+  ["先进五球的赢。","Xiān jìn wǔ qiú de yíng.","Quem fizer cinco gols primeiro ganha.","First to five wins.","Gana el primero que marque cinco.","Vince chi arriva prima a cinque gol.","Le premier à cinq buts gagne.","İlk beş golü atan kazanır."],
+  ["再踢一场吧?","Zài tī yī chǎng ba?","Mais uma partida?","Fancy another game?","¿Echamos otro partido?","Facciamo un'altra partita?","On refait un match ?","Bir maç daha oynayalım mı?"],
+  ["今天踢得很开心。","Jīntiān tī de hěn kāixīn.","Me diverti muito hoje.","I really enjoyed that.","Hoy me lo he pasado genial jugando.","Mi sono divertito molto oggi.","Je me suis bien amusé aujourd'hui.","Bugün çok eğlendim."],
+  ["明天还踢吗?","Míngtiān hái tī ma?","Vai ter jogo amanhã?","Are you playing tomorrow?","¿Hay partido mañana?","Domani si gioca?","On joue demain ?","Yarın da oynuyor muyuz?"],
+  ["下次见!","Xiàcì jiàn!","Até a próxima!","See you next time!","¡Hasta la próxima!","Alla prossima!","À la prochaine !","Bir sonrakine görüşürüz!"]
 ]},
 { id:"nar", titulo:"Narração e placar", itens:[
-  ["球进了!","Qiú jìn le!","Gol!","Goal!"],
-  ["好球!","Hǎo qiú!","Belo lance!","Great ball! / Nice one!"],
-  ["二比一","èr bǐ yī","Dois a um (placar)","Two-one"]
+  ["球进了!","Qiú jìn le!","Gol!","Goal!","¡Gol!","Gol!","But !","Gol!"],
+  ["好球!","Hǎo qiú!","Belo lance!","Great ball! / Nice one!","¡Gran jugada!","Bel colpo!","Beau geste !","Harika vuruş!"],
+  ["二比一","èr bǐ yī","Dois a um (placar)","Two-one","Dos a uno","Due a uno","Deux à un","İki bir"]
 ]}
 ];
 
@@ -639,7 +655,9 @@ function toast(msg, actionLabel, onAction){
    ÁUDIO — Web Speech API (voz do aparelho)
    ===================================================================== */
 const synth = window.speechSynthesis;
-const L = { pt:{code:"pt-BR",i:2,nome:"Português (BR)"}, zh:{code:"zh-CN",i:0,nome:"中文 (zh-CN)"}, en:{code:"en-GB",i:3,nome:"English (UK)"} };
+const L = { pt:{code:"pt-BR",i:2,nome:"Português (BR)"}, zh:{code:"zh-CN",i:0,nome:"中文 (zh-CN)"}, en:{code:"en-GB",i:3,nome:"English (UK)"},
+            es:{code:"es-ES",i:4,nome:"Español (ES)"}, it:{code:"it-IT",i:5,nome:"Italiano"}, fr:{code:"fr-FR",i:6,nome:"Français"},
+            tr:{code:"tr-TR",i:7,nome:"Türkçe"} };
 const voices = {};
 let runId = 0;                                   // cada comando novo invalida filas antigas
 let rate = parseFloat(load("speed","0.8")) || 0.8;
@@ -663,6 +681,10 @@ function pickVoices(){
   voices.pt = best(/^pt-BR$/i, /^pt/i);
   voices.zh = best(/^zh-CN$/i, /^zh|^cmn/i, /chin|mandarin/i);
   voices.en = best(/^en-GB$/i, /^en/i);
+  voices.es = best(/^es-ES$/i, /^es/i);
+  voices.it = best(/^it-IT$/i, /^it/i);
+  voices.fr = best(/^fr-FR$/i, /^fr/i);
+  voices.tr = best(/^tr-TR$/i, /^tr/i);
   renderVoices(vs.length);
 }
 
@@ -733,7 +755,7 @@ async function playSection(id){
   const my = ++runId;
   synth.cancel();
   await sleep(60);
-  const modo = $("#mode").value.split(",");
+  const modo = seq.length ? seq : ["zh","en"];
   const els = $$(`#${id} .card`).filter(e => e.style.display !== "none");
   for(const el of els){
     if(my !== runId) return;
@@ -751,7 +773,7 @@ async function playSection(id){
 /* =====================================================================
    RENDER
    ===================================================================== */
-const norm2 = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const norm2 = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i");
 const svgUse = (id,w) => `<svg width="${w}" height="${w}"><use href="#${id}"/></svg>`;
 
 function render(){
@@ -774,12 +796,13 @@ function render(){
       <button class="playall" data-sec="${cat.id}">${svgUse("i-play",12)}Tocar seção</button></div>`;
 
     cat.itens.forEach(d => {
-      const [zh,py,pt,en] = d;
+      const [zh,py,pt,en,es,it,fr,tr] = d;
       const el = document.createElement("article");
       el.className = "card";
       el._d = d;
-      el.dataset.busca = norm2([zh,py,pt,en].join(" "));
-      const botao = (k,rot) => `<button class="lb" data-k="${k}" aria-label="Ouvir em ${rot}">
+      el.dataset.busca = norm2(d.join(" "));
+      const nomes = {zh:"chinês",en:"inglês",pt:"português",es:"espanhol",it:"italiano",fr:"francês",tr:"turco"};
+      const botao = (k,rot) => `<button class="lb" data-k="${k}" aria-label="Ouvir em ${nomes[k]}">
         <span class="ico"><span class="tri">${svgUse("i-play",12)}</span><span class="eq"><i></i><i></i><i></i></span></span>${rot}</button>`;
       el.innerHTML = `
         <button class="star" aria-pressed="false" aria-label="Favoritar">${svgUse("i-star",24)}</button>
@@ -787,7 +810,11 @@ function render(){
         <div class="py">${py}</div>
         <p class="pt"><b>PT</b>${pt}</p>
         <p class="en"><b>EN</b>${en}</p>
-        <div class="play">${botao("zh","中文")}${botao("en","English")}${botao("pt","Português")}</div>`;
+        <p class="es" lang="es"><b>ES</b>${es}</p>
+        <p class="it" lang="it"><b>IT</b>${it}</p>
+        <p class="fr" lang="fr"><b>FR</b>${fr}</p>
+        <p class="tr" lang="tr"><b>TR</b>${tr}</p>
+        <div class="play">${botao("zh","中文")}${botao("en","EN")}${botao("pt","PT")}${botao("es","ES")}${botao("it","IT")}${botao("fr","FR")}${botao("tr","TR")}</div>`;
       el.querySelectorAll(".lb").forEach(b => b.onclick = () => playOne(el, b.dataset.k));
       el.querySelector(".star").onclick = () => toggleFav(el);
       sec.appendChild(el);
@@ -930,9 +957,28 @@ function paintSpeed(){ $$("#segSpeed button").forEach(b => b.setAttribute("aria-
 $$("#segSpeed button").forEach(b => b.onclick = () => { rate = parseFloat(b.dataset.speed); save("speed", rate); paintSpeed(); });
 paintSpeed();
 
-// Modo do "Tocar seção"
-$("#mode").value = load("mode","zh,en");
-$("#mode").onchange = e => save("mode", e.target.value);
+// Sequência do "Tocar seção": toque nos idiomas na ordem desejada.
+// Compatível com o valor antigo salvo em "mode" (ex.: "pt,zh,en").
+const NOMES = {zh:"中文",en:"English",pt:"Português",es:"Español",it:"Italiano",fr:"Français",tr:"Türkçe"};
+let seq = load("mode","zh,en").split(",").filter(k => NOMES[k]);
+if(!seq.length) seq = ["zh","en"];
+function paintSeq(){
+  $$("#seq .chip").forEach(c => {
+    const i = seq.indexOf(c.dataset.k);
+    c.setAttribute("aria-pressed", i >= 0);
+    c.querySelector(".n")?.remove();
+    if(i >= 0) c.insertAdjacentHTML("beforeend", `<span class="n">${i+1}</span>`);
+  });
+  $("#seqNote").textContent = seq.map(k => NOMES[k]).join(" → ");
+}
+$$("#seq .chip").forEach(c => c.onclick = () => {
+  const k = c.dataset.k;
+  if(seq.includes(k)){ if(seq.length > 1) seq = seq.filter(x => x !== k); }   // mantém ao menos um
+  else seq = [...seq, k];
+  save("mode", seq.join(","));
+  paintSeq();
+});
+paintSeq();
 
 // Tema
 const themeColor = $("#themeColor");

@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Football Trilíngue — PT · 中文 · EN",
   "short_name": "Football 3L",
-  "description": "Vocabulário e frases de futebol em português, chinês e inglês britânico, com áudio. Funciona offline.",
+  "description": "Vocabulário e frases de futebol em português, chinês, inglês britânico, espanhol, italiano, francês e turco, com áudio. Funciona offline.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./?source=pwa",
