@@ -445,7 +445,7 @@ select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);ba
       <legend>Vozes encontradas</legend>
       <ul class="voices" id="voices"></ul>
       <p class="note" id="voiceLangs"></p>
-      <p class="note">Sem internet, só funcionam vozes instaladas no aparelho. No Android: Configurações › Gerenciamento geral › Idioma › Saída de texto para voz. Baixe os pacotes de chinês, inglês (Reino Unido), português (Brasil), inglês americano, espanhol, italiano, francês, turco e hebraico.</p>
+      <p class="note">Sem internet, só funcionam vozes instaladas no aparelho. No Samsung: Configurações › Gerenciamento geral › Conversão de texto em voz (o nome pode variar). Em “Mecanismo preferido”, escolha o do Google (Reconhecimento e síntese de fala), toque na engrenagem e baixe os dados de voz de cada idioma, inclusive hebraico. Depois feche e reabra o app.</p>
     </fieldset>
 
     <fieldset>
@@ -1019,7 +1019,7 @@ async function speak(key, el){
   const v = voices[key];
   if(!v && !avisouSemVoz.has(key) && synth.getVoices().length){
     avisouSemVoz.add(key);
-    toast("Sem voz de " + L[key].nome + " no aparelho. Instale o pacote em Configurações › Idioma › Saída de texto para voz.");
+    toast("Sem voz de " + L[key].nome + " no aparelho. Em Ajustes do Android › Gerenciamento geral › Conversão de texto em voz, use o mecanismo do Google e baixe o idioma.");
   }
   const tentativas = [];
   if(v) tentativas.push([v, (v.lang || L[key].code).replace("_","-")]);
@@ -1327,7 +1327,7 @@ function paintDiag(){
     ["Janela", innerWidth + " × " + innerHeight + (innerWidth > innerHeight ? " (horizontal)" : " (vertical)")],
     ["Manifest lido", orientManifest],
     ["Último erro de áudio", ultimoErroAudio],
-    ["Versão", (document.querySelector("footer")?.dataset.v) || "1.5.1"]
+    ["Versão", (document.querySelector("footer")?.dataset.v) || "1.5.2"]
   ];
   $("#diag").innerHTML = "";
   linhas.forEach(([k,v]) => { const li = document.createElement("li"); const b = document.createElement("b"); b.textContent = k; b.style.fontWeight = 600;
