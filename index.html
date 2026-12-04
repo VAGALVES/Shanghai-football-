@@ -988,21 +988,52 @@ function mark(el,key){
   document.body.classList.add("speaking");
 }
 
-// Fala o idioma `key` do cartão `el`; resolve quando termina
-function speak(key, el){
+// Uma tentativa de fala; resolve {ok} ou {err: código}. Nunca rejeita e nunca trava (timeout de 15 s).
+function tentar(texto, voz, lang){
   return new Promise(res => {
-    if(!synth){ res(); return; }
-    const u = new SpeechSynthesisUtterance(clean(el._d[L[key].i]));
-    u.lang = (voices[key] && voices[key].lang) || L[key].code;
-    if(voices[key]) u.voice = voices[key];
-    u.rate = rate;
-    mark(el,key);
-    let t, done = false;
-    const fin = () => { if(done) return; done = true; clearTimeout(t); res(); };
-    t = setTimeout(fin, 15000);                  // segurança: alguns Androids não disparam onend
-    u.onend = u.onerror = fin;
-    synth.speak(u);
+    let fim = false, t;
+    const fin = r => { if(fim) return; fim = true; clearTimeout(t); res(r); };
+    let u;
+    try{
+      u = new SpeechSynthesisUtterance(texto);
+      u.lang = lang; if(voz) u.voice = voz; u.rate = rate;
+      t = setTimeout(() => fin({ok:true}), 15000);   // segurança: alguns Androids não disparam onend
+      u.onend = () => fin({ok:true});
+      u.onerror = e => fin({err:(e && e.error) || "erro"});
+      synth.speak(u);
+    }catch(e){ fin({err:"exceção: " + ((e && e.message) || e)}); }
   });
+}
+
+let ultimoErroAudio = "nenhum";
+const avisouSemVoz = new Set();
+const LANGS_EXTRA = { he:["iw-IL"] };            // o Android antigo chama o hebraico de "iw"
+const ERROS_SILENCIOSOS = /interrupted|canceled|cancelled/i;
+
+// Fala o idioma `key` do cartão `el`; resolve quando termina.
+// Se a voz escolhida falhar, tenta de novo só com o código do idioma (e variantes) antes de desistir.
+async function speak(key, el){
+  if(!synth) return;
+  const texto = clean(el._d[L[key].i]);
+  mark(el,key);
+  const v = voices[key];
+  if(!v && !avisouSemVoz.has(key) && synth.getVoices().length){
+    avisouSemVoz.add(key);
+    toast("Sem voz de " + L[key].nome + " no aparelho. Instale o pacote em Configurações › Idioma › Saída de texto para voz.");
+  }
+  const tentativas = [];
+  if(v) tentativas.push([v, (v.lang || L[key].code).replace("_","-")]);
+  [L[key].code, ...(LANGS_EXTRA[key] || [])].forEach(l => tentativas.push([null, l]));
+  let r = {err:"sem tentativa"};
+  for(const [voz, lang] of tentativas){
+    r = await tentar(texto, voz, lang);
+    if(r.ok || ERROS_SILENCIOSOS.test(r.err)) break;      // sucesso, ou o usuário interrompeu
+  }
+  if(!r.ok && !ERROS_SILENCIOSOS.test(r.err)){
+    ultimoErroAudio = L[key].nome + ": " + r.err;
+    toast("Não consegui falar em " + L[key].nome + " (" + r.err + ").");
+    try{ paintDiag(); }catch(e){}
+  }
 }
 
 function stopAll(){ runId++; if(synth) synth.cancel(); unmark(); }
@@ -1295,7 +1326,8 @@ function paintDiag(){
     ["Orientação", o],
     ["Janela", innerWidth + " × " + innerHeight + (innerWidth > innerHeight ? " (horizontal)" : " (vertical)")],
     ["Manifest lido", orientManifest],
-    ["Versão", (document.querySelector("footer")?.dataset.v) || "1.5.0"]
+    ["Último erro de áudio", ultimoErroAudio],
+    ["Versão", (document.querySelector("footer")?.dataset.v) || "1.5.1"]
   ];
   $("#diag").innerHTML = "";
   linhas.forEach(([k,v]) => { const li = document.createElement("li"); const b = document.createElement("b"); b.textContent = k; b.style.fontWeight = 600;
