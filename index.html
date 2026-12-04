@@ -67,7 +67,7 @@ try{ var t=localStorage.getItem("fb3_theme"); if(t==="light"||t==="dark") docume
   --font-ui:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --font-display:"Barlow Condensed","Barlow",system-ui,sans-serif;
   --font-zh:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
-  --hh:150px;
+  --hh:150px; --w:640px;
 }
 :root[data-theme="light"]{
   color-scheme:light;
@@ -109,7 +109,7 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--go);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 svg{display:block}
-.wrap{max-width:640px;margin:0 auto}
+.wrap{max-width:var(--w);margin:0 auto}
 
 /* ================= CABEÇALHO ================= */
 .top{position:sticky;top:0;z-index:20;background:var(--bg-glass);
@@ -174,15 +174,15 @@ main .wrap{display:block}
 .group h2{margin:0;font:800 2rem/1 var(--font-display);letter-spacing:.005em}
 .group p{margin:0;font-size:.82rem;color:var(--dim)}
 
-section{margin:18px 0 8px;scroll-margin-top:calc(var(--hh) + 10px)}
-.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+section{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:10px 12px;margin:18px 0 8px;scroll-margin-top:calc(var(--hh) + 10px)}
+.sec-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:0}
 .sec-head h3{margin:0;font:600 1.3rem/1.15 var(--font-display);display:flex;align-items:baseline;gap:8px;min-width:0}
 .sec-head .count{font:600 .8rem var(--font-ui);color:var(--dim)}
 .playall{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px 0 11px;border-radius:999px;
   border:1px solid var(--go);background:transparent;color:var(--go);font-weight:600;font-size:.82rem}
 .playall:active{background:var(--go);color:var(--on-go)}
 
-.card{position:relative;display:grid;gap:2px;margin:0 0 10px;padding:14px 14px 12px;
+.card{position:relative;display:grid;align-content:start;gap:2px;margin:0;padding:14px 14px 12px;
   background:var(--surface);border:1px solid var(--line);border-radius:16px;
   scroll-margin-top:calc(var(--hh) + 14px);scroll-margin-bottom:120px;
   transition:border-color .18s,box-shadow .18s}
@@ -258,7 +258,9 @@ legend{padding:0;margin-bottom:8px;font-weight:600;font-size:.92rem}
 select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--raise);padding:0 12px}
 .voices{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:.88rem}
 .voices li{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;background:var(--raise)}
-.voices span{color:var(--dim);text-align:right}
+.voices li{align-items:center}
+.voices span{color:var(--dim);text-align:right;flex:1;min-width:0}
+.voices button{flex:none;height:32px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:.8rem}
 .voices .bad span{color:var(--warn)}
 .note{margin:10px 0 0;font-size:.82rem;color:var(--dim)}
 .done{margin-top:20px;width:100%;height:48px;border-radius:14px;border:0;background:var(--chalk);color:var(--on-chalk);font-weight:800;font-size:1rem}
@@ -267,10 +269,45 @@ select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);ba
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
+@media (max-width:480px){
+  #btnInstall .t{display:none}
+  #btnInstall{width:44px;height:44px;padding:0;justify-content:center}
+}
+/* Mouse: efeitos de passar o cursor */
+@media (hover:hover){
+  .card:hover{border-color:var(--line-strong)}
+  .lb:hover{border-color:currentColor}
+  .star:hover{background:var(--raise)}
+  .icon-btn:hover,.favbtn:hover,.chip:hover,.playall:hover{border-color:var(--line-strong)}
+  .playall:hover{background:var(--go);color:var(--on-go)}
+  nav a:hover{color:var(--ink);border-color:var(--line-strong)}
+  nav a.on:hover{color:var(--on-chalk)}
+}
+/* Tablet */
 @media (min-width:700px){
+  :root{--w:920px}
   .zh{font-size:2.1rem}
-  dialog{margin:auto}
-  dialog{border-radius:22px}
+  .finder{max-width:760px}
+  dialog{margin:auto;border-radius:22px;width:min(100%,620px)}
+  .group h2{font-size:2.3rem}
+}
+/* Computador: coluna lateral com as seções + cartões em duas colunas */
+@media (min-width:1100px){
+  :root{--w:1240px}
+  .top{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}   /* necessário para o nav fixo */
+  nav{position:fixed;top:calc(var(--hh) + 16px);left:max(14px,calc((100vw - var(--w)) / 2));width:218px;bottom:16px;
+    flex-direction:column;gap:3px;margin:0;padding:0 6px 0 0;overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;
+    scrollbar-width:thin}
+  nav a{border:0;border-radius:10px;padding:9px 12px;white-space:normal;line-height:1.25}
+  nav a:hover{background:var(--raise)}
+  nav a.on:hover{background:var(--chalk)}
+  main .wrap{padding-left:242px}
+  section{grid-template-columns:repeat(2,1fr)}
+  .zh{font-size:2.2rem}
+}
+@media (min-width:1500px){
+  :root{--w:1400px}
+  section{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
@@ -283,6 +320,8 @@ select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);ba
   <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></g></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.7 7.7 0 000-3l2-1.5-2-3.4-2.3.9a7.6 7.6 0 00-2.6-1.5L14 2.5h-4l-.5 2.5a7.6 7.6 0 00-2.6 1.5l-2.3-.9-2 3.4 2 1.5a7.7 7.7 0 000 3l-2 1.5 2 3.4 2.3-.9a7.6 7.6 0 002.6 1.5l.5 2.5h4l.5-2.5a7.6 7.6 0 002.6-1.5l2.3.9 2-3.4z"/></g></symbol>
   <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
   <symbol id="i-install" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></g></symbol>
 </svg>
 
@@ -300,7 +339,8 @@ select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);ba
       </h1>
       <span id="net">Offline</span>
       <div class="bar-actions">
-        <button class="pill" id="btnInstall" hidden><svg width="16" height="16"><use href="#i-install"/></svg>Instalar</button>
+        <button class="pill" id="btnInstall" aria-label="Instalar app" hidden><svg width="16" height="16"><use href="#i-install"/></svg><span class="t">Instalar</span></button>
+        <button class="icon-btn" id="btnTheme" aria-label="Alternar tema claro/escuro"><svg width="22" height="22"><use href="#i-sun"/></svg></button>
         <button class="icon-btn" id="btnSettings" aria-label="Ajustes" aria-haspopup="dialog">
           <svg width="22" height="22"><use href="#i-gear"/></svg><span class="dot"></span>
         </button>
@@ -384,6 +424,7 @@ select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);ba
     <fieldset>
       <legend>Vozes encontradas</legend>
       <ul class="voices" id="voices"></ul>
+      <p class="note" id="voiceLangs"></p>
       <p class="note">Sem internet, só funcionam vozes instaladas no aparelho. No Android: Configurações › Gerenciamento geral › Idioma › Saída de texto para voz. Baixe os pacotes de chinês, inglês (Reino Unido), português (Brasil), espanhol, italiano, francês e turco.</p>
     </fieldset>
 
@@ -667,28 +708,45 @@ function clean(t){
   return t.replace(/\s*\([^)]*\)/g,"").replace(/\s*\/\s*/g,". ").replace(/\s+/g," ").trim();
 }
 
+// Cada idioma: [variante preferida, prefixos aceitos (2 e 3 letras: alguns Androids usam "spa-ESP"), nome da voz como último recurso]
+const VM = {
+  pt:[/^pt-BR$/i, /^(pt|por)(-|$)/i, /portugu/i],
+  zh:[/^zh-CN$/i, /^(zh|cmn|zho|chi)(-|$)/i, /chin|mandarin|中文|普通话/i],
+  en:[/^en-GB$/i, /^(en|eng)(-|$)/i, null],
+  es:[/^es-ES$/i, /^(es|spa)(-|$)/i, /spanish|espa[nñ]ol|espanhol/i],
+  it:[/^it-IT$/i, /^(it|ita)(-|$)/i, /ital/i],
+  fr:[/^fr-FR$/i, /^(fr|fra|fre)(-|$)/i, /fran[cç]|french/i],
+  tr:[/^tr-TR$/i, /^(tr|tur)(-|$)/i, /t[uü]rk|turc/i]
+};
+
 function pickVoices(){
   if(!synth) return;
   const vs = synth.getVoices();
-  const lang = v => v.lang.replace("_","-");
-  // melhor voz: exata > mesmo idioma; entre iguais, prefere a instalada no aparelho (funciona offline)
+  const lang = v => (v.lang || "").replace("_","-");
+  // melhor voz: exata > mesmo idioma > pelo nome; entre iguais, prefere a instalada no aparelho (funciona offline)
   const best = (exact, prefix, nameRe) => {
     const pool = [ vs.filter(v => exact.test(lang(v))),
                    vs.filter(v => prefix.test(lang(v))),
                    nameRe ? vs.filter(v => nameRe.test(v.name)) : [] ].find(a => a.length) || [];
     return pool.find(v => v.localService) || pool[0] || null;
   };
-  voices.pt = best(/^pt-BR$/i, /^pt/i);
-  voices.zh = best(/^zh-CN$/i, /^zh|^cmn/i, /chin|mandarin/i);
-  voices.en = best(/^en-GB$/i, /^en/i);
-  voices.es = best(/^es-ES$/i, /^es/i);
-  voices.it = best(/^it-IT$/i, /^it/i);
-  voices.fr = best(/^fr-FR$/i, /^fr/i);
-  voices.tr = best(/^tr-TR$/i, /^tr/i);
-  renderVoices(vs.length);
+  Object.keys(VM).forEach(k => voices[k] = best(...VM[k]));
+  renderVoices(vs.length, [...new Set(vs.map(lang))].sort());
 }
 
-function renderVoices(total){
+const AMOSTRA = {pt:"Boa jogada!", zh:"好球!", en:"Great ball!", es:"¡Buena jugada!", it:"Bella giocata!", fr:"Belle action !", tr:"Güzel oyun!"};
+async function testVoice(k){
+  if(!synth) return;
+  if(!voices[k]) toast("Nenhuma voz de " + L[k].nome + " encontrada. Baixe o pacote nas configurações de texto para voz do Android.");
+  ++runId; synth.cancel(); await sleep(40);
+  const u = new SpeechSynthesisUtterance(AMOSTRA[k]);
+  u.lang = (voices[k] && voices[k].lang) || L[k].code;
+  if(voices[k]) u.voice = voices[k];
+  u.rate = rate;
+  synth.speak(u);
+}
+
+function renderVoices(total, langs){
   const ul = $("#voices"); ul.innerHTML = "";
   let falta = false;
   Object.keys(L).forEach(k => {
@@ -701,12 +759,15 @@ function renderVoices(total){
       const exata = v.lang.replace("_","-").toLowerCase() === L[k].code.toLowerCase();
       st.textContent = v.name + (exata ? "" : " (variante)") + (v.localService ? " · local" : " · online");
     }
-    li.append(nome, st); ul.appendChild(li);
+    const t = document.createElement("button"); t.textContent = "Testar"; t.setAttribute("aria-label","Testar voz: " + L[k].nome);
+    t.onclick = () => testVoice(k);
+    li.append(nome, st, t); ul.appendChild(li);
   });
+  $("#voiceLangs").textContent = total ? "Idiomas de voz que o aparelho informou: " + langs.join(", ") + "." : "";
   $("#btnSettings").classList.toggle("alert", falta && total > 0);
 }
 
-if(synth){ pickVoices(); synth.onvoiceschanged = pickVoices; }
+if(synth){ pickVoices(); synth.onvoiceschanged = pickVoices; setTimeout(pickVoices, 600); setTimeout(pickVoices, 2000); }
 else { $("#voices").innerHTML = '<li class="bad"><b>Áudio</b><span>este navegador não tem síntese de voz</span></li>'; }
 
 function unmark(){
@@ -727,7 +788,7 @@ function speak(key, el){
   return new Promise(res => {
     if(!synth){ res(); return; }
     const u = new SpeechSynthesisUtterance(clean(el._d[L[key].i]));
-    u.lang = L[key].code;
+    u.lang = (voices[key] && voices[key].lang) || L[key].code;
     if(voices[key]) u.voice = voices[key];
     u.rate = rate;
     mark(el,key);
@@ -917,6 +978,16 @@ const spy = new IntersectionObserver(entries => {
 }, { rootMargin:"-28% 0px -66% 0px" });
 $$("section").forEach(s => spy.observe(s));
 
+// Mouse: a roda rola a lista de seções na horizontal (tablet/janela estreita)
+$("#nav").addEventListener("wheel", e => {
+  const n = e.currentTarget;
+  if(getComputedStyle(n).flexDirection === "row" && Math.abs(e.deltaY) > Math.abs(e.deltaX)){ n.scrollLeft += e.deltaY; e.preventDefault(); }
+}, {passive:false});
+// Teclado: "/" foca a busca
+addEventListener("keydown", e => {
+  if(e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName) && !sheet.open){ e.preventDefault(); $("#q").focus(); }
+});
+
 $("#nav").addEventListener("click", e => {
   const a = e.target.closest("a"); if(!a) return;
   e.preventDefault();
@@ -986,9 +1057,14 @@ function applyTheme(t){
   document.documentElement.dataset.theme = t;
   const dark = t === "dark" || (t === "auto" && !matchMedia("(prefers-color-scheme: light)").matches);
   themeColor.content = dark ? "#0b1d13" : "#eef2e6";
+  const bt = $("#btnTheme");                      // mostra o ícone da ação: sol = ir para o claro, lua = ir para o escuro
+  bt.querySelector("use").setAttribute("href", dark ? "#i-sun" : "#i-moon");
+  bt.setAttribute("aria-label", dark ? "Mudar para tema claro" : "Mudar para tema escuro");
+  bt.dataset.dark = dark ? "1" : "0";
   $$("#segTheme button").forEach(b => b.setAttribute("aria-checked", b.dataset.theme === t));
 }
 $$("#segTheme button").forEach(b => b.onclick = () => { save("theme", b.dataset.theme); applyTheme(b.dataset.theme); });
+$("#btnTheme").onclick = e => { const t = e.currentTarget.dataset.dark === "1" ? "light" : "dark"; save("theme", t); applyTheme(t); };
 matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", () => applyTheme(load("theme","auto")));
 applyTheme(load("theme","auto"));
 

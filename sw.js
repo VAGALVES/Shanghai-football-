@@ -5,7 +5,7 @@
    • Fontes, ícones e manifest: cache primeiro (nunca mudam sem trocar de nome).
    • Para forçar renovação dos arquivos estáticos, aumente VERSION.
    ===================================================================== */
-const VERSION = "1.2.0";
+const VERSION = "1.3.0";
 const CACHE   = "fb3-" + VERSION;
 const SCOPE   = self.registration.scope;
 const INDEX   = new URL("./index.html", SCOPE).href;
